@@ -16,7 +16,6 @@ import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
 public final class ModPlacedFeatures {
-  @SuppressWarnings("null")
   public static final ResourceKey<PlacedFeature> SUPERIUM_ORE =
     ResourceKey.create(
       Registries.PLACED_FEATURE,
@@ -25,7 +24,6 @@ public final class ModPlacedFeatures {
 
   private ModPlacedFeatures() {}
 
-  @SuppressWarnings("null")
   public static void bootstrap(BootstrapContext<PlacedFeature> context) {
     HolderGetter<ConfiguredFeature<?, ?>> configured = context.lookup(
       Registries.CONFIGURED_FEATURE

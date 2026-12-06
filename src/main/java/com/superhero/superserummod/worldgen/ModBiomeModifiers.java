@@ -16,7 +16,6 @@ import net.neoforged.neoforge.common.world.BiomeModifiers;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 public final class ModBiomeModifiers {
-  @SuppressWarnings("null")
   public static final ResourceKey<BiomeModifier> ADD_SUPERIUM_ORE =
     ResourceKey.create(
       NeoForgeRegistries.Keys.BIOME_MODIFIERS,
@@ -28,7 +27,6 @@ public final class ModBiomeModifiers {
 
   private ModBiomeModifiers() {}
 
-  @SuppressWarnings("null")
   public static void bootstrap(BootstrapContext<BiomeModifier> context) {
     HolderGetter<PlacedFeature> placed = context.lookup(
       Registries.PLACED_FEATURE

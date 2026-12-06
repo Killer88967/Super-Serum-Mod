@@ -13,7 +13,6 @@ public final class ModBlocks {
   public static final DeferredRegister.Blocks BLOCKS =
     DeferredRegister.createBlocks(SuperSerumMod.MODID);
 
-  @SuppressWarnings("null")
   public static final DeferredBlock<DropExperienceBlock> SUPERIUM_ORE =
     BLOCKS.register("superium_ore", () ->
       new DropExperienceBlock(
@@ -22,7 +21,6 @@ public final class ModBlocks {
       )
     );
 
-  @SuppressWarnings("null")
   public static final DeferredBlock<
     DropExperienceBlock
   > DEEPSLATE_SUPERIUM_ORE = BLOCKS.register("deepslate_superium_ore", () ->
@@ -34,7 +32,6 @@ public final class ModBlocks {
 
   private ModBlocks() {}
 
-  @SuppressWarnings("null")
   public static void register(IEventBus bus) {
     BLOCKS.register(bus);
   }

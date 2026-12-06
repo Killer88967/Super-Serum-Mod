@@ -22,13 +22,12 @@ public class ModRecipeProvider extends RecipeProvider {
   }
 
   @Override
-  protected void buildRecipes(@SuppressWarnings("null") RecipeOutput output) {
+  protected void buildRecipes(RecipeOutput output) {
     cook(output, ModItems.RAW_SUPERIUM, ModItems.SUPERIUM_INGOT);
     cook(output, ModBlocks.SUPERIUM_ORE, ModItems.SUPERIUM_INGOT);
     cook(output, ModBlocks.DEEPSLATE_SUPERIUM_ORE, ModItems.SUPERIUM_INGOT);
   }
 
-  @SuppressWarnings("null")
   private static void cook(
     RecipeOutput output,
     ItemLike input,

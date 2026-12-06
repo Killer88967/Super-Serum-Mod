@@ -84,7 +84,7 @@
         "license.author": "Killer88967",
         "license.default": "apache-2.0",
         "java.configuration.updateBuildConfiguration": "automatic",
-        "java.compile.nullAnalysis.mode": "automatic",
+        "java.compile.nullAnalysis.mode": "disabled",
         "java.import.gradle.enabled": true,
         "java.format.enabled": true,
         "gradle.nestedProjects": true,

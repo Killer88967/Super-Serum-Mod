@@ -15,7 +15,6 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
 import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
 
 public final class ModConfiguredFeatures {
-  @SuppressWarnings("null")
   public static final ResourceKey<ConfiguredFeature<?, ?>> SUPERIUM_ORE =
     ResourceKey.create(
       Registries.CONFIGURED_FEATURE,
@@ -24,7 +23,6 @@ public final class ModConfiguredFeatures {
 
   private ModConfiguredFeatures() {}
 
-  @SuppressWarnings("null")
   public static void bootstrap(
     BootstrapContext<ConfiguredFeature<?, ?>> context
   ) {

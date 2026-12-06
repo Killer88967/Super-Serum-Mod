@@ -11,7 +11,6 @@ import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 public class ModWorldGenProvider extends DatapackBuiltinEntriesProvider {
-  @SuppressWarnings("null")
   public static final RegistrySetBuilder BUILDER = new RegistrySetBuilder()
     .add(Registries.CONFIGURED_FEATURE, ModConfiguredFeatures::bootstrap)
     .add(Registries.PLACED_FEATURE, ModPlacedFeatures::bootstrap)

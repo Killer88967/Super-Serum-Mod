@@ -18,7 +18,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
     cubeWithItem(ModBlocks.DEEPSLATE_SUPERIUM_ORE);
   }
 
-  @SuppressWarnings("null")
   private void cubeWithItem(DeferredBlock<?> block) {
     simpleBlockWithItem(block.get(), cubeAll(block.get()));
   }

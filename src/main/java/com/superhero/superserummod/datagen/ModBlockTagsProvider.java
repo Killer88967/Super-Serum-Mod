@@ -18,7 +18,6 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
     super(output, lookup, SuperSerumMod.MODID, efh);
   }
 
-  @SuppressWarnings("null")
   @Override
   protected void addTags(HolderLookup.Provider provider) {
     tag(BlockTags.MINEABLE_WITH_PICKAXE).add(

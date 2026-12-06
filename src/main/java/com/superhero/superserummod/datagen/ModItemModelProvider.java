@@ -11,7 +11,6 @@ public class ModItemModelProvider extends ItemModelProvider {
     super(output, SuperSerumMod.MODID, efh);
   }
 
-  @SuppressWarnings("null")
   @Override
   protected void registerModels() {
     basicItem(ModItems.RAW_SUPERIUM.get());

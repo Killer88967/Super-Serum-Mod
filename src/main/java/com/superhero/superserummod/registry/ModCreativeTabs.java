@@ -11,11 +11,9 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class ModCreativeTabs {
-  @SuppressWarnings("null")
   public static final DeferredRegister<CreativeModeTab> TABS =
     DeferredRegister.create(Registries.CREATIVE_MODE_TAB, SuperSerumMod.MODID);
 
-  @SuppressWarnings("null")
   public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MAIN =
     TABS.register("main", () ->
       CreativeModeTab.builder()
@@ -30,7 +28,6 @@ public final class ModCreativeTabs {
 
   private ModCreativeTabs() {}
 
-  @SuppressWarnings("null")
   public static void register(IEventBus bus) {
     TABS.register(bus);
   }

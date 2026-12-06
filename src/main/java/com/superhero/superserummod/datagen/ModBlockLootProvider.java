@@ -13,7 +13,6 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
     super(Set.of(), FeatureFlags.REGISTRY.allFlags(), registries);
   }
 
-  @SuppressWarnings("null")
   @Override
   protected void generate() {
     add(ModBlocks.SUPERIUM_ORE.get(), block ->

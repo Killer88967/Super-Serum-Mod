@@ -15,15 +15,10 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
-@SuppressWarnings("removal")
-@EventBusSubscriber(
-  modid = SuperSerumMod.MODID,
-  bus = EventBusSubscriber.Bus.MOD
-)
+@EventBusSubscriber(modid = SuperSerumMod.MODID)
 public final class DataGenerators {
   private DataGenerators() {}
 
-  @SuppressWarnings("null")
   @SubscribeEvent
   public static void gatherData(GatherDataEvent event) {
     DataGenerator generator = event.getGenerator();
