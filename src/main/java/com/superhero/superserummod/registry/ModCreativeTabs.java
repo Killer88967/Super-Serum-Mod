@@ -6,7 +6,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -22,7 +21,7 @@ public final class ModCreativeTabs {
       CreativeModeTab.builder()
         .title(Component.translatable("itemGroup.superserummod.main"))
         .withTabsBefore(CreativeModeTabs.COMBAT)
-        .icon(() -> new ItemStack(Items.POTION))
+        .icon(() -> new ItemStack(ModItems.SUPERIUM_INGOT.get()))
         .displayItems((params, output) ->
           ModItems.ITEMS.getEntries().forEach(item -> output.accept(item.get()))
         )
