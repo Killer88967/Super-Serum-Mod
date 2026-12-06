@@ -10,6 +10,7 @@ public final class ModItems {
 
   private ModItems() {}
 
+  @SuppressWarnings("null")
   public static void register(IEventBus bus) {
     ITEMS.register(bus);
   }

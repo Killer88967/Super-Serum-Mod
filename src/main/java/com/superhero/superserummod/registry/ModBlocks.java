@@ -10,6 +10,7 @@ public final class ModBlocks {
 
   private ModBlocks() {}
 
+  @SuppressWarnings("null")
   public static void register(IEventBus bus) {
     BLOCKS.register(bus);
   }
