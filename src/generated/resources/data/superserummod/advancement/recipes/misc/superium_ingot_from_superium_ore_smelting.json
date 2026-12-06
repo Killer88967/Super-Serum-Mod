@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_superium_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": "superserummod:superium_ore"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "superserummod:superium_ingot_from_superium_ore_smelting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_superium_ore"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "superserummod:superium_ingot_from_superium_ore_smelting"
+    ]
+  }
+}

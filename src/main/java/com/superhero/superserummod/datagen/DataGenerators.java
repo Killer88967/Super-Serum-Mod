@@ -1,6 +1,7 @@
 package com.superhero.superserummod.datagen;
 
 import com.superhero.superserummod.SuperSerumMod;
+import com.superhero.superserummod.worldgen.ModWorldGenProvider;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
@@ -20,7 +21,6 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
   bus = EventBusSubscriber.Bus.MOD
 )
 public final class DataGenerators {
-
   private DataGenerators() {}
 
   @SuppressWarnings("null")
@@ -61,6 +61,10 @@ public final class DataGenerators {
     generator.addProvider(
       event.includeServer(),
       new ModRecipeProvider(output, lookup)
+    );
+    generator.addProvider(
+      event.includeServer(),
+      new ModWorldGenProvider(output, lookup)
     );
   }
 }

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "superserummod:block/deepslate_superium_ore"
+  }
+}
