@@ -1,0 +1,13 @@
+{
+  "itemGroup.superserummod": "Example Mod Tab",
+  "block.superserummod.example_block": "Example Block",
+  "item.superserummod.example_item": "Example Item",
+
+  "superserummod.configuration.title": "Super Serum Mod Configs",
+  "superserummod.configuration.section.superserummod.common.toml": "Super Serum Mod Configs",
+  "superserummod.configuration.section.superserummod.common.toml.title": "Super Serum Mod Configs",
+  "superserummod.configuration.items": "Item List",
+  "superserummod.configuration.logDirtBlock": "Log Dirt Block",
+  "superserummod.configuration.magicNumberIntroduction": "Magic Number Text",
+  "superserummod.configuration.magicNumber": "Magic Number"
+}
