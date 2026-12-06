@@ -1,4 +1,3 @@
-
 {
   "name": "Java Development",
   "image": "mcr.microsoft.com/devcontainers/base:bookworm",
@@ -42,7 +41,8 @@
         "ultram4rine.vscode-choosealicense",
         "redhat.vscode-xml",
         "redhat.vscode-yaml",
-        "RedCMD.json-embedded-languages"
+        "RedCMD.json-embedded-languages",
+        "rudrapatel.prettier-plugin-java-vscode"
       ],
       "settings": {
         "workbench.colorTheme": "Dark Modern",
@@ -60,7 +60,6 @@
         "editor.guides.bracketPairs": "active",
         "editor.guides.bracketPairsHorizontal": true,
         "editor.formatOnSave": true,
-
         "editor.defaultFormatter": "esbenp.prettier-vscode",
         "editor.codeActionsOnSave": {
           "source.organizeImports": "explicit"
@@ -90,7 +89,7 @@
         "java.format.enabled": true,
         "gradle.nestedProjects": true,
         "[java]": {
-          "editor.defaultFormatter": "redhat.java",
+          "editor.defaultFormatter": "RudraPatel.prettier-plugin-java-vscode",
           "editor.formatOnSave": true,
           "editor.tabSize": 4,
           "editor.insertSpaces": true
