@@ -1,5 +1,39 @@
-What i want you to do is make a 256x256 canvas with the requirements below:
+HYDRAULIC PRESS GUI - textures/gui/hydraulic_press.png
+=======================================================
 
-• Background panel: 176×166 at (0, 0). Slots sit where a furnace's do: input (56, 17), fuel (56, 53), output (116, 35), with the player inventory at (8, 84).
-• Flame: 14×14 at (176, 0). It's drawn over (56, 36) and fills from the bottom up.
-• Progress arrow: 24×17 at (176, 14). It's drawn over (79, 34) and fills left to right.
+Canvas: 256 x 256 PNG (the code assumes this exact size)
+
+1. BACKGROUND PANEL
+   - Size: 176 x 166
+   - Position on canvas: (0, 0)
+   - Layout is the same as a vanilla furnace
+
+   Slot positions (top-left corner of the 16x16 item area,
+   draw the slot border 1px outside this):
+     Input slot ........ (56, 17)
+     Fuel slot ......... (56, 53)
+     Output slot ....... (116, 35)
+     Player inventory .. starts at (8, 84), 9 x 3 grid, 18px spacing
+     Hotbar ............ starts at (8, 142), 9 slots, 18px spacing
+
+   Text the game draws on top (leave this space clear):
+     Title "Hydraulic Press" ... centered at y = 6
+     "Inventory" label ......... (8, 72)
+
+   Leave these spots EMPTY or draw the "off" versions there:
+     Flame area ..... (56, 36), 14 x 14   (between input and fuel)
+     Arrow area ..... (79, 34), 24 x 17   (between input and output)
+
+2. FLAME SPRITE (burning fuel indicator)
+   - Size: 14 x 14
+   - Position on canvas: (176, 0)
+   - Fills from the BOTTOM UP as fuel burns
+   - Draw it fully "on" (lit)
+
+3. PROGRESS ARROW SPRITE (pressing progress)
+   - Size: 24 x 17
+   - Position on canvas: (176, 14)
+   - Fills from LEFT TO RIGHT as an item is pressed
+   - Draw it fully "on" (complete)
+
+Everything else on the canvas is unused, leave it transparent.

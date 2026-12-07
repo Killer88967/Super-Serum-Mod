@@ -1,4 +1,39 @@
-The model files for the new hydraulic press block are both located at:
-src/main/resources/assets/superserummod/models/block
+HYDRAULIC PRESS MODELS - models/block/
+======================================
 
-They are placeholder files that should be replaced when a Blockbench model is made in the future.
+The two JSON files in this folder are PLACEHOLDERS.
+Overwrite them with your Blockbench exports (same file names).
+
+Blockbench project type: "Java Block/Item"
+Both models must FACE NORTH (the game rotates them for other directions).
+Keep everything inside the 16 x 16 x 16 block space.
+
+1. hydraulic_press.json  - THE BASE
+   - Everything that does NOT move: bed, frame, pillars, top cap
+   - The current placeholder has:
+       Bed (bottom) ..... y 0 to 4
+       Top cap .......... y 12 to 16
+       4 corner pillars . y 4 to 12, 2x2 each
+
+2. hydraulic_press_head.json - THE MOVING PART
+   - ONLY the part that moves up and down
+   - Model it at its RESTING (TOP) position
+   - The code slides it straight down 4 pixels while pressing,
+     then lifts it back up
+   - At full travel the bottom of the head should touch the bed
+       placeholder: head bottom at y 8 -> moves down 4 -> y 4 (bed top)
+   - Anything sticking up (rod/piston shaft) must stay hidden
+     inside the base at BOTH the top and bottom of the stroke
+       placeholder: rod y 11 to 16, hidden inside the top cap
+
+   Need a different travel distance? Tell Killer.
+   It's one number in the code (TRAVEL in HydraulicPressRenderer).
+
+TEXTURES
+   Current texture names used by the models:
+     superserummod:block/hydraulic_press_side
+     superserummod:block/hydraulic_press_front
+     superserummod:block/hydraulic_press_top
+   You can use different or more textures. Just keep the PNGs in
+   textures/block/ and the "particle" texture set (used for the
+   block-breaking particles).
