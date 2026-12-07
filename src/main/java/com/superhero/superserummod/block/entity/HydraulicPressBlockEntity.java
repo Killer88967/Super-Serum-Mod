@@ -11,6 +11,10 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.util.Mth;
 import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.SimpleContainer;
@@ -74,6 +78,7 @@ public class HydraulicPressBlockEntity
   private int litTime;
   private int litDuration;
   private int progress;
+  private int prevProgress; // client only, for smooth interpolation
   private int maxProgress = 200;
 
   private final ContainerData data = new ContainerData() {
@@ -114,7 +119,6 @@ public class HydraulicPressBlockEntity
     BlockState state,
     HydraulicPressBlockEntity press
   ) {
-    boolean wasLit = press.isLit();
     boolean changed = false;
 
     if (press.isLit()) {
@@ -156,18 +160,49 @@ public class HydraulicPressBlockEntity
       changed = true;
     }
 
-    if (wasLit != press.isLit()) {
-      level.setBlock(
-        pos,
-        state.setValue(HydraulicPressBlock.LIT, press.isLit()),
-        Block.UPDATE_ALL
-      );
+    boolean pressingNow = press.isLit() && canPress;
+    BlockState newState = state
+      .setValue(HydraulicPressBlock.LIT, press.isLit())
+      .setValue(HydraulicPressBlock.PRESSING, pressingNow);
+    if (newState != state) {
+      level.setBlock(pos, newState, Block.UPDATE_ALL);
+      state = newState;
       changed = true;
     }
 
     if (changed) {
       setChanged(level, pos, state);
     }
+  }
+
+  public static void clientTick(
+    Level level,
+    BlockPos pos,
+    BlockState state,
+    HydraulicPressBlockEntity press
+  ) {
+    press.prevProgress = press.progress;
+    if (state.getValue(HydraulicPressBlock.PRESSING)) {
+      if (++press.progress >= press.maxProgress) {
+        press.progress = 0;
+        press.prevProgress = 0;
+      }
+    } else if (press.progress > 0) {
+      press.progress = Math.max(0, press.progress - 4);
+    }
+  }
+
+  /** 0 = head fully up, 1 = head fully down */
+  public float getPressAmount(float partialTick) {
+    if (maxProgress <= 0) {
+      return 0f;
+    }
+    float t = Mth.lerp(partialTick, prevProgress, progress) / maxProgress;
+    if (t < 0.8f) {
+      float down = t / 0.8f;
+      return down * down; // speeds up as it goes down
+    }
+    return 1f - (t - 0.8f) / 0.2f; // lifts back up
   }
 
   private Optional<RecipeHolder<PressingRecipe>> findRecipe(Level level) {
@@ -249,6 +284,19 @@ public class HydraulicPressBlockEntity
   }
 
   @Override
+  public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    CompoundTag tag = super.getUpdateTag(registries);
+    tag.putInt("progress", progress);
+    tag.putInt("max_progress", maxProgress);
+    return tag;
+  }
+
+  @Override
+  public Packet<ClientGamePacketListener> getUpdatePacket() {
+    return ClientboundBlockEntityDataPacket.create(this);
+  }
+
+  @Override
   protected void saveAdditional(
     CompoundTag tag,
     HolderLookup.Provider registries
@@ -267,7 +315,9 @@ public class HydraulicPressBlockEntity
     HolderLookup.Provider registries
   ) {
     super.loadAdditional(tag, registries);
-    items.deserializeNBT(registries, tag.getCompound("inventory"));
+    if (tag.contains("inventory")) {
+      items.deserializeNBT(registries, tag.getCompound("inventory"));
+    }
     litTime = tag.getInt("lit_time");
     litDuration = tag.getInt("lit_duration");
     progress = tag.getInt("progress");

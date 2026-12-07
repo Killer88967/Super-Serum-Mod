@@ -23,12 +23,16 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
 public class HydraulicPressBlock extends BaseEntityBlock {
+
   public static final MapCodec<HydraulicPressBlock> CODEC = simpleCodec(
     HydraulicPressBlock::new
   );
   public static final DirectionProperty FACING =
     BlockStateProperties.HORIZONTAL_FACING;
   public static final BooleanProperty LIT = BlockStateProperties.LIT;
+  public static final BooleanProperty PRESSING = BooleanProperty.create(
+    "pressing"
+  );
 
   public HydraulicPressBlock(Properties properties) {
     super(properties);
@@ -37,6 +41,7 @@ public class HydraulicPressBlock extends BaseEntityBlock {
         .any()
         .setValue(FACING, Direction.NORTH)
         .setValue(LIT, false)
+        .setValue(PRESSING, false)
     );
   }
 
@@ -49,7 +54,7 @@ public class HydraulicPressBlock extends BaseEntityBlock {
   protected void createBlockStateDefinition(
     StateDefinition.Builder<Block, BlockState> builder
   ) {
-    builder.add(FACING, LIT);
+    builder.add(FACING, LIT, PRESSING);
   }
 
   @Override
@@ -77,7 +82,11 @@ public class HydraulicPressBlock extends BaseEntityBlock {
     BlockEntityType<T> type
   ) {
     return level.isClientSide
-      ? null
+      ? createTickerHelper(
+          type,
+          ModBlockEntities.HYDRAULIC_PRESS.get(),
+          HydraulicPressBlockEntity::clientTick
+        )
       : createTickerHelper(
           type,
           ModBlockEntities.HYDRAULIC_PRESS.get(),

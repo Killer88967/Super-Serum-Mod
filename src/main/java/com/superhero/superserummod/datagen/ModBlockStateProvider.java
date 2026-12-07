@@ -15,12 +15,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
   @Override
   protected void registerStatesAndModels() {
-    ModelFile press = models().orientable(
-      "hydraulic_press",
-      modLoc("block/hydraulic_press_side"),
-      modLoc("block/hydraulic_press_front"),
-      modLoc("block/hydraulic_press_top")
-    );
+    ModelFile press = models().getExistingFile(modLoc("block/hydraulic_press"));
     cubeWithItem(ModBlocks.SUPERIUM_ORE);
     cubeWithItem(ModBlocks.DEEPSLATE_SUPERIUM_ORE);
     horizontalBlock(ModBlocks.HYDRAULIC_PRESS.get(), press);

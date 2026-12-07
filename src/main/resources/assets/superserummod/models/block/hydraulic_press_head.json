@@ -1,0 +1,31 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "superserummod:block/hydraulic_press_side",
+    "side": "superserummod:block/hydraulic_press_side"
+  },
+  "elements": [
+    {
+      "from": [3, 8, 3],
+      "to": [13, 11, 13],
+      "faces": {
+        "north": { "texture": "#side" },
+        "south": { "texture": "#side" },
+        "east": { "texture": "#side" },
+        "west": { "texture": "#side" },
+        "up": { "texture": "#side" },
+        "down": { "texture": "#side" }
+      }
+    },
+    {
+      "from": [7, 11, 7],
+      "to": [9, 16, 9],
+      "faces": {
+        "north": { "texture": "#side" },
+        "south": { "texture": "#side" },
+        "east": { "texture": "#side" },
+        "west": { "texture": "#side" }
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+The model files for the new hydraulic press block are both located at:
+src/main/resources/assets/superserummod/models/block
+
+They are placeholder files that should be replaced when a Blockbench model is made in the future.

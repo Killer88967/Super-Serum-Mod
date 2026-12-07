@@ -43,6 +43,7 @@ public final class ModBlocks {
           .requiresCorrectToolForDrops()
           .sound(SoundType.METAL)
           .lightLevel(state -> state.getValue(HydraulicPressBlock.LIT) ? 13 : 0)
+          .noOcclusion()
       )
     );
 

@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/orientable",
-  "textures": {
-    "front": "superserummod:block/hydraulic_press_front",
-    "side": "superserummod:block/hydraulic_press_side",
-    "top": "superserummod:block/hydraulic_press_top"
-  }
-}
