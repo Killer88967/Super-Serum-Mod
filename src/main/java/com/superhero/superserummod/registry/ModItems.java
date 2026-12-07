@@ -13,8 +13,10 @@ public final class ModItems {
 
   public static final DeferredItem<Item> RAW_SUPERIUM =
     ITEMS.registerSimpleItem("raw_superium");
-  public static final DeferredItem<Item> SUPERIUM_INGOT =
-    ITEMS.registerSimpleItem("superium_ingot"); // might replace with refining instead
+  public static final DeferredItem<Item> SUPERIUM_POWDER =
+    ITEMS.registerSimpleItem("superium_powder");
+  public static final DeferredItem<Item> REFINED_SUPERIUM =
+    ITEMS.registerSimpleItem("refined_superium");
 
   public static final DeferredItem<BlockItem> SUPERIUM_ORE =
     ITEMS.registerSimpleBlockItem(ModBlocks.SUPERIUM_ORE);

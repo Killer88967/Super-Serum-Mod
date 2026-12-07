@@ -14,6 +14,7 @@ public class ModItemModelProvider extends ItemModelProvider {
   @Override
   protected void registerModels() {
     basicItem(ModItems.RAW_SUPERIUM.get());
-    basicItem(ModItems.SUPERIUM_INGOT.get());
+    basicItem(ModItems.SUPERIUM_POWDER.get());
+    basicItem(ModItems.REFINED_SUPERIUM.get());
   }
 }

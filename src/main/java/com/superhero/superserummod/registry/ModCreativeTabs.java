@@ -19,7 +19,7 @@ public final class ModCreativeTabs {
       CreativeModeTab.builder()
         .title(Component.translatable("itemGroup.superserummod.main"))
         .withTabsBefore(CreativeModeTabs.COMBAT)
-        .icon(() -> new ItemStack(ModItems.SUPERIUM_INGOT.get()))
+        .icon(() -> new ItemStack(ModItems.REFINED_SUPERIUM.get()))
         .displayItems((params, output) ->
           ModItems.ITEMS.getEntries().forEach(item -> output.accept(item.get()))
         )
