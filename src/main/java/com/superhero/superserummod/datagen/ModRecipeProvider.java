@@ -1,20 +1,24 @@
 package com.superhero.superserummod.datagen;
 
 import com.superhero.superserummod.SuperSerumMod;
-// import com.superhero.superserummod.registry.ModBlocks;
-// import com.superhero.superserummod.registry.ModItems;
+import com.superhero.superserummod.recipe.PressingRecipe;
+import com.superhero.superserummod.registry.ModBlocks;
+import com.superhero.superserummod.registry.ModItems;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 
 public class ModRecipeProvider extends RecipeProvider {
-
   public ModRecipeProvider(
     PackOutput output,
     CompletableFuture<HolderLookup.Provider> registries
@@ -27,7 +31,31 @@ public class ModRecipeProvider extends RecipeProvider {
     // cook(output, ModItems.RAW_SUPERIUM, ModItems.SUPERIUM_INGOT);
     // cook(output, ModBlocks.SUPERIUM_ORE, ModItems.SUPERIUM_INGOT);
     // cook(output, ModBlocks.DEEPSLATE_SUPERIUM_ORE, ModItems.SUPERIUM_INGOT);
-  } // Add a new method of recipes
+
+    ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.HYDRAULIC_PRESS)
+      .pattern("III")
+      .pattern("IPI")
+      .pattern("SFS")
+      .define('I', Items.IRON_INGOT)
+      .define('P', Items.PISTON)
+      .define('S', Items.SMOOTH_STONE)
+      .define('F', Items.FURNACE)
+      .unlockedBy(getHasName(ModItems.RAW_SUPERIUM), has(ModItems.RAW_SUPERIUM))
+      .save(output);
+
+    output.accept(
+      ResourceLocation.fromNamespaceAndPath(
+        SuperSerumMod.MODID,
+        "pressing/superium_powder"
+      ),
+      new PressingRecipe(
+        Ingredient.of(ModItems.RAW_SUPERIUM),
+        new ItemStack(ModItems.SUPERIUM_POWDER.get(), 2),
+        200
+      ),
+      null
+    );
+  }
 
   /**
    * @deprecated This method is currently unused but may be reintroduced

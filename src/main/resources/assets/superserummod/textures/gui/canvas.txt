@@ -1,0 +1,5 @@
+What i want you to do is make a 256x256 canvas with the requirements below:
+
+• Background panel: 176×166 at (0, 0). Slots sit where a furnace's do: input (56, 17), fuel (56, 53), output (116, 35), with the player inventory at (8, 84).
+• Flame: 14×14 at (176, 0). It's drawn over (56, 36) and fills from the bottom up.
+• Progress arrow: 24×17 at (176, 14). It's drawn over (79, 34) and fills left to right.

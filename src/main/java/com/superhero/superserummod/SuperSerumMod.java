@@ -1,9 +1,12 @@
 package com.superhero.superserummod;
 
 import com.mojang.logging.LogUtils;
+import com.superhero.superserummod.registry.ModBlockEntities;
 import com.superhero.superserummod.registry.ModBlocks;
 import com.superhero.superserummod.registry.ModCreativeTabs;
 import com.superhero.superserummod.registry.ModItems;
+import com.superhero.superserummod.registry.ModMenuTypes;
+import com.superhero.superserummod.registry.ModRecipes;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import org.slf4j.Logger;
@@ -15,7 +18,11 @@ public class SuperSerumMod {
 
   public SuperSerumMod(IEventBus modEventBus) {
     ModBlocks.register(modEventBus);
+    ModBlockEntities.register(modEventBus);
+    ModMenuTypes.register(modEventBus);
     ModItems.register(modEventBus);
+    ModRecipes.register(modEventBus);
     ModCreativeTabs.register(modEventBus);
+    modEventBus.addListener(ModBlockEntities::registerCapabilities);
   }
 }

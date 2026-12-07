@@ -1,15 +1,19 @@
 package com.superhero.superserummod.registry;
 
 import com.superhero.superserummod.SuperSerumMod;
+import com.superhero.superserummod.block.HydraulicPressBlock;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DropExperienceBlock;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class ModBlocks {
+
   public static final DeferredRegister.Blocks BLOCKS =
     DeferredRegister.createBlocks(SuperSerumMod.MODID);
 
@@ -29,6 +33,18 @@ public final class ModBlocks {
       BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE_DIAMOND_ORE)
     )
   );
+
+  public static final DeferredBlock<HydraulicPressBlock> HYDRAULIC_PRESS =
+    BLOCKS.register("hydraulic_press", () ->
+      new HydraulicPressBlock(
+        BlockBehaviour.Properties.of()
+          .mapColor(MapColor.METAL)
+          .strength(3.5f)
+          .requiresCorrectToolForDrops()
+          .sound(SoundType.METAL)
+          .lightLevel(state -> state.getValue(HydraulicPressBlock.LIT) ? 13 : 0)
+      )
+    );
 
   private ModBlocks() {}
 

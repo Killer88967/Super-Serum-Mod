@@ -21,6 +21,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
     add(ModBlocks.DEEPSLATE_SUPERIUM_ORE.get(), block ->
       createOreDrop(block, ModItems.RAW_SUPERIUM.get())
     );
+    dropSelf(ModBlocks.HYDRAULIC_PRESS.get());
   }
 
   @Override

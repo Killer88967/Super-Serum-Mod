@@ -22,7 +22,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
   protected void addTags(HolderLookup.Provider provider) {
     tag(BlockTags.MINEABLE_WITH_PICKAXE).add(
       ModBlocks.SUPERIUM_ORE.get(),
-      ModBlocks.DEEPSLATE_SUPERIUM_ORE.get()
+      ModBlocks.DEEPSLATE_SUPERIUM_ORE.get(),
+      ModBlocks.HYDRAULIC_PRESS.get()
     );
     tag(BlockTags.NEEDS_IRON_TOOL).add(
       ModBlocks.SUPERIUM_ORE.get(),

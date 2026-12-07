@@ -11,6 +11,7 @@ public final class ModItems {
   public static final DeferredRegister.Items ITEMS =
     DeferredRegister.createItems(SuperSerumMod.MODID);
 
+  // Items
   public static final DeferredItem<Item> RAW_SUPERIUM =
     ITEMS.registerSimpleItem("raw_superium");
   public static final DeferredItem<Item> SUPERIUM_POWDER =
@@ -18,11 +19,13 @@ public final class ModItems {
   public static final DeferredItem<Item> REFINED_SUPERIUM =
     ITEMS.registerSimpleItem("refined_superium");
 
+  // Block Items
   public static final DeferredItem<BlockItem> SUPERIUM_ORE =
     ITEMS.registerSimpleBlockItem(ModBlocks.SUPERIUM_ORE);
-
   public static final DeferredItem<BlockItem> DEEPSLATE_SUPERIUM_ORE =
     ITEMS.registerSimpleBlockItem(ModBlocks.DEEPSLATE_SUPERIUM_ORE);
+  public static final DeferredItem<BlockItem> HYDRAULIC_PRESS =
+    ITEMS.registerSimpleBlockItem(ModBlocks.HYDRAULIC_PRESS);
 
   private ModItems() {}
 
