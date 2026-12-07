@@ -20,6 +20,12 @@ public class ModBlockStateProvider extends BlockStateProvider {
     cubeWithItem(ModBlocks.DEEPSLATE_SUPERIUM_ORE);
     horizontalBlock(ModBlocks.HYDRAULIC_PRESS.get(), press);
     simpleBlockItem(ModBlocks.HYDRAULIC_PRESS.get(), press);
+    simpleBlock(
+      ModBlocks.SUPERIUM_SOLUTION.get(),
+      models()
+        .getBuilder("superium_solution")
+        .texture("particle", mcLoc("block/water_still"))
+    );
   }
 
   private void cubeWithItem(DeferredBlock<?> block) {

@@ -5,6 +5,7 @@ import com.superhero.superserummod.block.HydraulicPressBlock;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DropExperienceBlock;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -13,7 +14,6 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class ModBlocks {
-
   public static final DeferredRegister.Blocks BLOCKS =
     DeferredRegister.createBlocks(SuperSerumMod.MODID);
 
@@ -44,6 +44,16 @@ public final class ModBlocks {
           .sound(SoundType.METAL)
           .lightLevel(state -> state.getValue(HydraulicPressBlock.LIT) ? 13 : 0)
           .noOcclusion()
+      )
+    );
+
+  public static final DeferredBlock<LiquidBlock> SUPERIUM_SOLUTION =
+    BLOCKS.register("superium_solution", () ->
+      new LiquidBlock(
+        ModFluids.SUPERIUM_SOLUTION.get(),
+        BlockBehaviour.Properties.ofFullCopy(Blocks.WATER)
+          .mapColor(MapColor.COLOR_PURPLE)
+          .lightLevel(state -> 8)
       )
     );
 

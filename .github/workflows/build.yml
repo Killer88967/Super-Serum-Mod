@@ -32,9 +32,9 @@ jobs:
       - name: Run GameTests
         run: ./gradlew runGameTestServer
 
-      # - name: Upload mod jar
-      #   uses: actions/upload-artifact@v7
-      #   with:
-      #     name: superserummod-${{ github.sha }}
-      #     path: build/libs/*.jar
-      #     if-no-files-found: error
+      - name: Upload mod jar
+        uses: actions/upload-artifact@v7
+        with:
+          name: superserummod-${{ github.sha }}
+          path: build/libs/*.jar
+          if-no-files-found: error

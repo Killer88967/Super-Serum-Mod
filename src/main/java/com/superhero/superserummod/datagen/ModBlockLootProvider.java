@@ -7,6 +7,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.LiquidBlock;
 
 public class ModBlockLootProvider extends BlockLootSubProvider {
   public ModBlockLootProvider(HolderLookup.Provider registries) {
@@ -28,6 +29,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
   protected Iterable<Block> getKnownBlocks() {
     return ModBlocks.BLOCKS.getEntries()
       .stream()
-      .map(holder -> (Block) holder.get())::iterator;
+      .map(holder -> (Block) holder.get())
+      .filter(block -> !(block instanceof LiquidBlock))::iterator;
   }
 }

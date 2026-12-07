@@ -11,6 +11,7 @@ import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
+import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -41,6 +42,20 @@ public class ModRecipeProvider extends RecipeProvider {
       .define('S', Items.SMOOTH_STONE)
       .define('F', Items.FURNACE)
       .unlockedBy(getHasName(ModItems.RAW_SUPERIUM), has(ModItems.RAW_SUPERIUM))
+      .save(output);
+
+    ShapelessRecipeBuilder.shapeless(
+      RecipeCategory.MISC,
+      ModItems.SUPERIUM_CATALYST,
+      2
+    )
+      .requires(Items.AMETHYST_SHARD)
+      .requires(Items.REDSTONE, 2)
+      .requires(Items.GLOWSTONE_DUST)
+      .unlockedBy(
+        getHasName(ModItems.SUPERIUM_POWDER),
+        has(ModItems.SUPERIUM_POWDER)
+      )
       .save(output);
 
     output.accept(

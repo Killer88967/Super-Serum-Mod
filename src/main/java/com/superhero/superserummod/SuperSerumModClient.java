@@ -2,14 +2,24 @@ package com.superhero.superserummod;
 
 import com.superhero.superserummod.client.renderer.HydraulicPressRenderer;
 import com.superhero.superserummod.registry.ModBlockEntities;
+import com.superhero.superserummod.registry.ModFluids;
+import com.superhero.superserummod.registry.ModItems;
 import com.superhero.superserummod.registry.ModMenuTypes;
 import com.superhero.superserummod.screen.HydraulicPressScreen;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.neoforged.neoforge.client.model.DynamicFluidContainerModel;
 
 @Mod(value = SuperSerumMod.MODID, dist = Dist.CLIENT)
 public class SuperSerumModClient {
@@ -17,6 +27,9 @@ public class SuperSerumModClient {
     modEventBus.addListener(SuperSerumModClient::registerScreens);
     modEventBus.addListener(SuperSerumModClient::registerRenderers);
     modEventBus.addListener(SuperSerumModClient::registerModels);
+    modEventBus.addListener(SuperSerumModClient::clientSetup);
+    modEventBus.addListener(SuperSerumModClient::registerClientExtensions);
+    modEventBus.addListener(SuperSerumModClient::registerItemColors);
   }
 
   private static void registerScreens(RegisterMenuScreensEvent event) {
@@ -37,5 +50,63 @@ public class SuperSerumModClient {
 
   private static void registerModels(ModelEvent.RegisterAdditional event) {
     event.register(HydraulicPressRenderer.HEAD_MODEL); // not used by any blockstate, so load it manually
+  }
+
+  private static void clientSetup(FMLClientSetupEvent event) {
+    // see-through like water
+    ItemBlockRenderTypes.setRenderLayer(
+      ModFluids.SUPERIUM_SOLUTION.get(),
+      RenderType.translucent()
+    );
+    ItemBlockRenderTypes.setRenderLayer(
+      ModFluids.FLOWING_SUPERIUM_SOLUTION.get(),
+      RenderType.translucent()
+    );
+  }
+
+  private static void registerClientExtensions(
+    RegisterClientExtensionsEvent event
+  ) {
+    event.registerFluidType(
+      new IClientFluidTypeExtensions() {
+        private final ResourceLocation still =
+          ResourceLocation.withDefaultNamespace("block/water_still");
+        private final ResourceLocation flowing =
+          ResourceLocation.withDefaultNamespace("block/water_flow");
+        private final ResourceLocation overlay =
+          ResourceLocation.withDefaultNamespace("block/water_overlay");
+
+        @Override
+        public ResourceLocation getStillTexture() {
+          return still;
+        }
+
+        @Override
+        public ResourceLocation getFlowingTexture() {
+          return flowing;
+        }
+
+        @Override
+        public ResourceLocation getOverlayTexture() {
+          return overlay;
+        }
+
+        @Override
+        public int getTintColor() {
+          return ModFluids.SOLUTION_COLOR;
+        }
+      },
+      ModFluids.SUPERIUM_SOLUTION_TYPE.get()
+    );
+  }
+
+  private static void registerItemColors(
+    RegisterColorHandlersEvent.Item event
+  ) {
+    // tints the fluid inside the dynamic bucket model
+    event.register(
+      new DynamicFluidContainerModel.Colors(),
+      ModItems.SUPERIUM_SOLUTION_BUCKET.get()
+    );
   }
 }

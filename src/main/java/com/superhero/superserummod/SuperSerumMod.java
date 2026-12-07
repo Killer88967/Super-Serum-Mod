@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import com.superhero.superserummod.registry.ModBlockEntities;
 import com.superhero.superserummod.registry.ModBlocks;
 import com.superhero.superserummod.registry.ModCreativeTabs;
+import com.superhero.superserummod.registry.ModFluids;
 import com.superhero.superserummod.registry.ModItems;
 import com.superhero.superserummod.registry.ModMenuTypes;
 import com.superhero.superserummod.registry.ModRecipes;
@@ -21,6 +22,7 @@ public class SuperSerumMod {
     ModBlockEntities.register(modEventBus);
     ModMenuTypes.register(modEventBus);
     ModItems.register(modEventBus);
+    ModFluids.register(modEventBus);
     ModRecipes.register(modEventBus);
     ModCreativeTabs.register(modEventBus);
     modEventBus.addListener(ModBlockEntities::registerCapabilities);

@@ -79,8 +79,8 @@ public final class HydraulicPressTests {
         "Press should be lit"
       );
       helper.assertTrue(
-        helper.getBlockState(PRESS).getValue(HydraulicPressBlock.PRESSING),
-        "Press should be pressing"
+        helper.getBlockState(PRESS).getValue(HydraulicPressBlock.WORKING),
+        "Press should be working"
       );
     });
   }
