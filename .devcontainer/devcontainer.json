@@ -97,6 +97,9 @@
         "[json]": {
           "editor.defaultFormatter": "esbenp.prettier-vscode"
         },
+        "[markdown]": {
+          "editor.wordWrap": "off"
+        },
         "todohighlight.keywords": [
           {
             "text": "FINDME",
