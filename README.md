@@ -31,6 +31,26 @@ A NeoForge mod for Minecraft 1.21.1 about mining a rare ore and refining it into
   </tr>
 </table>
 
+### Mixer recipe
+
+<table>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
+    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Air" title="Air"></td> <!-- This needs to be AIR -->
+    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
+    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/cauldron_side.png" width="32" alt="Cauldron" title="Cauldron"></td>
+    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/smooth_stone.png" width="32" alt="Smooth Stone" title="Smooth Stone"></td>
+    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/furnace_front.png" width="32" alt="Furnace" title="Furnace"></td>
+    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/smooth_stone.png" width="32" alt="Smooth Stone" title="Smooth Stone"></td>
+  </tr>
+</table>
+
 ## Building
 
 Requires Java 21.

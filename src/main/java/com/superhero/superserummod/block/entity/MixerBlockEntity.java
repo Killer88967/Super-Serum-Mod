@@ -1,5 +1,6 @@
 package com.superhero.superserummod.block.entity;
 
+import com.superhero.superserummod.menu.MixerMenu;
 import com.superhero.superserummod.recipe.MixingInput;
 import com.superhero.superserummod.recipe.MixingRecipe;
 import com.superhero.superserummod.registry.ModBlockEntities;
@@ -225,7 +226,7 @@ public class MixerBlockEntity
     Inventory inventory,
     Player player
   ) {
-    return null; // TODO: MixerMenu in step 3b
+    return new MixerMenu(id, inventory, this, data);
   }
 
   @Override

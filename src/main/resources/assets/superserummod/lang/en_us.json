@@ -13,5 +13,8 @@
   "item.superserummod.superium_powder": "Superium Powder",
   "item.superserummod.superium_catalyst": "Superium Catalyst",
   "item.superserummod.superium_solution_bucket": "Superium Solution Bucket",
-  "item.superserummod.refined_superium": "Refined Superium"
+  "item.superserummod.refined_superium": "Refined Superium",
+
+  "gui.superserummod.mixer.water": "Water: %s / %s mB",
+  "gui.superserummod.mixer.solution": "Superium Solution: %s / %s mB"
 }

@@ -2,6 +2,7 @@ package com.superhero.superserummod.registry;
 
 import com.superhero.superserummod.SuperSerumMod;
 import com.superhero.superserummod.menu.HydraulicPressMenu;
+import com.superhero.superserummod.menu.MixerMenu;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
 import net.neoforged.bus.api.IEventBus;
@@ -19,6 +20,9 @@ public final class ModMenuTypes {
   > HYDRAULIC_PRESS = MENUS.register("hydraulic_press", () ->
     IMenuTypeExtension.create(HydraulicPressMenu::new)
   );
+
+  public static final DeferredHolder<MenuType<?>, MenuType<MixerMenu>> MIXER =
+    MENUS.register("mixer", () -> IMenuTypeExtension.create(MixerMenu::new));
 
   private ModMenuTypes() {}
 

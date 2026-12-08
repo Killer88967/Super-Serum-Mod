@@ -1,0 +1,46 @@
+MIXER GUI - textures/gui/mixer.png
+==================================
+
+Canvas: 256 x 256 PNG (the code assumes this exact size)
+
+1. BACKGROUND PANEL
+   - Size: 176 x 166
+   - Position on canvas: (0, 0)
+
+   Slot positions (top-left of the 16x16 item area,
+   draw the slot border 1px outside this):
+     Ingredient slots ... (50, 17), (68, 17), (86, 17)   [top row]
+     Fuel slot .......... (68, 53)
+     Water bucket slot .. (28, 53)
+     Empty bucket in .... (154, 17)  [top right]
+     Filled bucket out .. (154, 53)  [bottom right]
+     Player inventory ... starts at (8, 84), 9 x 3 grid, 18px spacing
+     Hotbar ............. starts at (8, 142), 9 slots, 18px spacing
+
+   Fluid gauges (draw an empty/dark tank background here):
+     Water gauge ....... (8, 17),   16 x 52   [left edge]
+     Solution gauge .... (134, 17), 16 x 52   [right side]
+
+   Text the game draws on top (leave this space clear):
+     Title "Mixer" ........ centered at y = 6
+     "Inventory" label .... (8, 72)
+
+   Leave these spots EMPTY or draw the "off" versions there:
+     Flame area ..... (69, 36), 14 x 14   (between ingredients and fuel)
+     Arrow area ..... (106, 35), 24 x 17  (points at the solution gauge)
+
+2. FLAME SPRITE (burning fuel)
+   - Size: 14 x 14, position on canvas: (176, 0)
+   - Fills from the BOTTOM UP, draw it fully lit
+
+3. PROGRESS ARROW SPRITE (mixing progress)
+   - Size: 24 x 17, position on canvas: (176, 14)
+   - Fills LEFT TO RIGHT, draw it fully complete
+
+4. GAUGE OVERLAY (tick marks / glass shine over the fluid)
+   - Size: 16 x 52, position on canvas: (176, 31)
+   - Drawn ON TOP of the fluid in both gauges
+   - Must be mostly TRANSPARENT so the fluid shows through,
+     only draw the markings/highlights
+
+Everything else on the canvas is unused, leave it transparent.

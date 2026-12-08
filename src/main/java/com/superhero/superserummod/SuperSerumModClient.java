@@ -6,6 +6,7 @@ import com.superhero.superserummod.registry.ModFluids;
 import com.superhero.superserummod.registry.ModItems;
 import com.superhero.superserummod.registry.ModMenuTypes;
 import com.superhero.superserummod.screen.HydraulicPressScreen;
+import com.superhero.superserummod.screen.MixerScreen;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
@@ -37,6 +38,7 @@ public class SuperSerumModClient {
       ModMenuTypes.HYDRAULIC_PRESS.get(),
       HydraulicPressScreen::new
     );
+    event.register(ModMenuTypes.MIXER.get(), MixerScreen::new);
   }
 
   private static void registerRenderers(
