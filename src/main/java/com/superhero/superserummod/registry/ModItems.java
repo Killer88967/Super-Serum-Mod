@@ -39,6 +39,8 @@ public final class ModItems {
     ITEMS.registerSimpleBlockItem(ModBlocks.DEEPSLATE_SUPERIUM_ORE);
   public static final DeferredItem<BlockItem> HYDRAULIC_PRESS =
     ITEMS.registerSimpleBlockItem(ModBlocks.HYDRAULIC_PRESS);
+  public static final DeferredItem<BlockItem> MIXER =
+    ITEMS.registerSimpleBlockItem(ModBlocks.MIXER);
 
   private ModItems() {}
 

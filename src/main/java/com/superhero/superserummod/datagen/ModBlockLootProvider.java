@@ -23,6 +23,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
       createOreDrop(block, ModItems.RAW_SUPERIUM.get())
     );
     dropSelf(ModBlocks.HYDRAULIC_PRESS.get());
+    dropSelf(ModBlocks.MIXER.get());
   }
 
   @Override

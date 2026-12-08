@@ -28,7 +28,7 @@ public class HydraulicPressRenderer
       )
     );
 
-  private static final float TRAVEL = 4f;
+  private static final float TRAVEL = 4f / 16f; // 4 pixels
 
   private final BlockRenderDispatcher blockRenderer;
 

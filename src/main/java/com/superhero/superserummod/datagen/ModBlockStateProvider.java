@@ -16,10 +16,18 @@ public class ModBlockStateProvider extends BlockStateProvider {
   @Override
   protected void registerStatesAndModels() {
     ModelFile press = models().getExistingFile(modLoc("block/hydraulic_press"));
+    ModelFile mixer = models().orientable(
+      "mixer",
+      modLoc("block/mixer_side"),
+      modLoc("block/mixer_front"),
+      modLoc("block/mixer_top")
+    );
     cubeWithItem(ModBlocks.SUPERIUM_ORE);
     cubeWithItem(ModBlocks.DEEPSLATE_SUPERIUM_ORE);
     horizontalBlock(ModBlocks.HYDRAULIC_PRESS.get(), press);
     simpleBlockItem(ModBlocks.HYDRAULIC_PRESS.get(), press);
+    horizontalBlock(ModBlocks.MIXER.get(), mixer);
+    simpleBlockItem(ModBlocks.MIXER.get(), mixer);
     simpleBlock(
       ModBlocks.SUPERIUM_SOLUTION.get(),
       models()

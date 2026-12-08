@@ -1,6 +1,7 @@
 package com.superhero.superserummod.registry;
 
 import com.superhero.superserummod.SuperSerumMod;
+import com.superhero.superserummod.recipe.MixingRecipe;
 import com.superhero.superserummod.recipe.PressingRecipe;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -31,6 +32,26 @@ public final class ModRecipes {
       @Override
       public String toString() {
         return SuperSerumMod.MODID + ":pressing";
+      }
+    }
+  );
+
+  public static final DeferredHolder<
+    RecipeSerializer<?>,
+    MixingRecipe.Serializer
+  > MIXING_SERIALIZER = SERIALIZERS.register(
+    "mixing",
+    MixingRecipe.Serializer::new
+  );
+
+  public static final DeferredHolder<
+    RecipeType<?>,
+    RecipeType<MixingRecipe>
+  > MIXING_TYPE = TYPES.register("mixing", () ->
+    new RecipeType<MixingRecipe>() {
+      @Override
+      public String toString() {
+        return SuperSerumMod.MODID + ":mixing";
       }
     }
   );

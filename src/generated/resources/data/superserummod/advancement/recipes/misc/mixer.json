@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_superium_powder": {
+      "conditions": {
+        "items": [
+          {
+            "items": "superserummod:superium_powder"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "superserummod:mixer"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_superium_powder"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "superserummod:mixer"
+    ]
+  }
+}

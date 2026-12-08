@@ -1,0 +1,21 @@
+{
+  "type": "superserummod:mixing",
+  "fluid": {
+    "amount": 250,
+    "fluid": "minecraft:water"
+  },
+  "ingredients": [
+    {
+      "count": 2,
+      "item": "superserummod:superium_powder"
+    },
+    {
+      "count": 1,
+      "item": "superserummod:superium_catalyst"
+    }
+  ],
+  "result": {
+    "amount": 250,
+    "id": "superserummod:superium_solution"
+  }
+}

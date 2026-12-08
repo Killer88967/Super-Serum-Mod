@@ -1,9 +1,12 @@
 package com.superhero.superserummod.datagen;
 
 import com.superhero.superserummod.SuperSerumMod;
+import com.superhero.superserummod.recipe.MixingRecipe;
 import com.superhero.superserummod.recipe.PressingRecipe;
 import com.superhero.superserummod.registry.ModBlocks;
+import com.superhero.superserummod.registry.ModFluids;
 import com.superhero.superserummod.registry.ModItems;
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -18,6 +21,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.common.crafting.SizedIngredient;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 
 public class ModRecipeProvider extends RecipeProvider {
   public ModRecipeProvider(
@@ -44,6 +51,20 @@ public class ModRecipeProvider extends RecipeProvider {
       .unlockedBy(getHasName(ModItems.RAW_SUPERIUM), has(ModItems.RAW_SUPERIUM))
       .save(output);
 
+    ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.MIXER)
+      .pattern("I I")
+      .pattern("ICI")
+      .pattern("SFS")
+      .define('I', Items.IRON_INGOT)
+      .define('C', Items.CAULDRON)
+      .define('S', Items.SMOOTH_STONE)
+      .define('F', Items.FURNACE)
+      .unlockedBy(
+        getHasName(ModItems.SUPERIUM_POWDER),
+        has(ModItems.SUPERIUM_POWDER)
+      )
+      .save(output);
+
     ShapelessRecipeBuilder.shapeless(
       RecipeCategory.MISC,
       ModItems.SUPERIUM_CATALYST,
@@ -66,6 +87,23 @@ public class ModRecipeProvider extends RecipeProvider {
       new PressingRecipe(
         Ingredient.of(ModItems.RAW_SUPERIUM),
         new ItemStack(ModItems.SUPERIUM_POWDER.get(), 2),
+        200
+      ),
+      null
+    );
+
+    output.accept(
+      ResourceLocation.fromNamespaceAndPath(
+        SuperSerumMod.MODID,
+        "mixing/superium_solution"
+      ),
+      new MixingRecipe(
+        List.of(
+          SizedIngredient.of(ModItems.SUPERIUM_POWDER.get(), 2),
+          SizedIngredient.of(ModItems.SUPERIUM_CATALYST.get(), 1)
+        ),
+        SizedFluidIngredient.of(Fluids.WATER, 250),
+        new FluidStack(ModFluids.SUPERIUM_SOLUTION.get(), 250),
         200
       ),
       null

@@ -2,6 +2,7 @@ package com.superhero.superserummod.registry;
 
 import com.superhero.superserummod.SuperSerumMod;
 import com.superhero.superserummod.block.entity.HydraulicPressBlockEntity;
+import com.superhero.superserummod.block.entity.MixerBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
@@ -24,6 +25,16 @@ public final class ModBlockEntities {
     ).build(null)
   );
 
+  public static final DeferredHolder<
+    BlockEntityType<?>,
+    BlockEntityType<MixerBlockEntity>
+  > MIXER = BLOCK_ENTITIES.register("mixer", () ->
+    BlockEntityType.Builder.of(
+      MixerBlockEntity::new,
+      ModBlocks.MIXER.get()
+    ).build(null)
+  );
+
   private ModBlockEntities() {}
 
   public static void register(IEventBus bus) {
@@ -35,6 +46,11 @@ public final class ModBlockEntities {
       Capabilities.ItemHandler.BLOCK,
       HYDRAULIC_PRESS.get(),
       HydraulicPressBlockEntity::getItemHandler
+    );
+    event.registerBlockEntity(
+      Capabilities.ItemHandler.BLOCK,
+      MIXER.get(),
+      MixerBlockEntity::getItemHandler
     );
   }
 }

@@ -2,6 +2,7 @@ package com.superhero.superserummod.registry;
 
 import com.superhero.superserummod.SuperSerumMod;
 import com.superhero.superserummod.block.HydraulicPressBlock;
+import com.superhero.superserummod.block.MixerBlock;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DropExperienceBlock;
@@ -46,6 +47,20 @@ public final class ModBlocks {
           .noOcclusion()
       )
     );
+
+  public static final DeferredBlock<MixerBlock> MIXER = BLOCKS.register(
+    "mixer",
+    () ->
+      new MixerBlock(
+        BlockBehaviour.Properties.of()
+          .mapColor(MapColor.METAL)
+          .strength(3.5f)
+          .requiresCorrectToolForDrops()
+          .sound(SoundType.METAL)
+          .noOcclusion()
+          .lightLevel(state -> state.getValue(MixerBlock.LIT) ? 13 : 0)
+      )
+  );
 
   public static final DeferredBlock<LiquidBlock> SUPERIUM_SOLUTION =
     BLOCKS.register("superium_solution", () ->
