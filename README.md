@@ -36,7 +36,7 @@ A NeoForge mod for Minecraft 1.21.1 about mining a rare ore and refining it into
 <table>
   <tr>
     <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
-    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Air" title="Air"></td> <!-- This needs to be AIR -->
+    <td></td>
     <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
   </tr>
   <tr>
