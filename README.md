@@ -8,7 +8,8 @@ A NeoForge mod for Minecraft 1.21.1 about mining a rare ore and refining it into
 2. **Hydraulic Press**: burns furnace fuel to crush 1 Raw Superium into 2 **Superium Powder**.
    - Hoppers: top feeds input, sides feed fuel, bottom pulls output.
 3. **Mixer** _(planned)_: combines Superium Powder, water and other ingredients into **Refined Superium**.
-4. **Serums** _(planned)_
+4. **Centrifuge** _(planned)_: TBD
+5. **Serums** _(planned)_
 
 ### Hydraulic Press recipe
 
