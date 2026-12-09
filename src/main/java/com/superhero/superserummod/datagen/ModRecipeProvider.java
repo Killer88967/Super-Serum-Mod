@@ -1,6 +1,7 @@
 package com.superhero.superserummod.datagen;
 
 import com.superhero.superserummod.SuperSerumMod;
+import com.superhero.superserummod.recipe.CrystallizingRecipe;
 import com.superhero.superserummod.recipe.MixingRecipe;
 import com.superhero.superserummod.recipe.PressingRecipe;
 import com.superhero.superserummod.registry.ModBlocks;
@@ -65,6 +66,21 @@ public class ModRecipeProvider extends RecipeProvider {
       )
       .save(output);
 
+    ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.CRYSTALLIZER)
+      .pattern("IGI")
+      .pattern("GAG")
+      .pattern("SFS")
+      .define('I', Items.IRON_INGOT)
+      .define('G', Items.GLASS)
+      .define('A', Items.AMETHYST_BLOCK)
+      .define('S', Items.SMOOTH_STONE)
+      .define('F', Items.FURNACE)
+      .unlockedBy(
+        getHasName(ModItems.SUPERIUM_SOLUTION_BUCKET),
+        has(ModItems.SUPERIUM_SOLUTION_BUCKET)
+      )
+      .save(output);
+
     ShapelessRecipeBuilder.shapeless(
       RecipeCategory.MISC,
       ModItems.SUPERIUM_CATALYST,
@@ -104,6 +120,19 @@ public class ModRecipeProvider extends RecipeProvider {
         ),
         SizedFluidIngredient.of(Fluids.WATER, 250),
         new FluidStack(ModFluids.SUPERIUM_SOLUTION.get(), 250),
+        200
+      ),
+      null
+    );
+
+    output.accept(
+      ResourceLocation.fromNamespaceAndPath(
+        SuperSerumMod.MODID,
+        "crystallizing/refined_superium"
+      ),
+      new CrystallizingRecipe(
+        SizedFluidIngredient.of(ModFluids.SUPERIUM_SOLUTION.get(), 250),
+        new ItemStack(ModItems.REFINED_SUPERIUM.get()),
         200
       ),
       null

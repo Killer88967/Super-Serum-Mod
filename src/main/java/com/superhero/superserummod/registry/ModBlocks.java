@@ -1,6 +1,7 @@
 package com.superhero.superserummod.registry;
 
 import com.superhero.superserummod.SuperSerumMod;
+import com.superhero.superserummod.block.CrystallizerBlock;
 import com.superhero.superserummod.block.HydraulicPressBlock;
 import com.superhero.superserummod.block.MixerBlock;
 import net.minecraft.util.valueproviders.UniformInt;
@@ -61,6 +62,19 @@ public final class ModBlocks {
           .lightLevel(state -> state.getValue(MixerBlock.LIT) ? 13 : 0)
       )
   );
+
+  public static final DeferredBlock<CrystallizerBlock> CRYSTALLIZER =
+    BLOCKS.register("crystallizer", () ->
+      new CrystallizerBlock(
+        BlockBehaviour.Properties.of()
+          .mapColor(MapColor.METAL)
+          .strength(3.5f)
+          .requiresCorrectToolForDrops()
+          .sound(SoundType.METAL)
+          .noOcclusion()
+          .lightLevel(state -> state.getValue(CrystallizerBlock.LIT) ? 13 : 0)
+      )
+    );
 
   public static final DeferredBlock<LiquidBlock> SUPERIUM_SOLUTION =
     BLOCKS.register("superium_solution", () ->

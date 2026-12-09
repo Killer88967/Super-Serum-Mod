@@ -1,0 +1,11 @@
+{
+  "type": "superserummod:crystallizing",
+  "fluid": {
+    "amount": 250,
+    "fluid": "superserummod:superium_solution"
+  },
+  "result": {
+    "count": 1,
+    "id": "superserummod:refined_superium"
+  }
+}

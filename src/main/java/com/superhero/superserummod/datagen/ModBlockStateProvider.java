@@ -22,12 +22,20 @@ public class ModBlockStateProvider extends BlockStateProvider {
       modLoc("block/mixer_front"),
       modLoc("block/mixer_top")
     );
+    ModelFile crystallizer = models().orientable(
+      "crystallizer",
+      modLoc("block/crystallizer_side"),
+      modLoc("block/crystallizer_front"),
+      modLoc("block/crystallizer_top")
+    );
     cubeWithItem(ModBlocks.SUPERIUM_ORE);
     cubeWithItem(ModBlocks.DEEPSLATE_SUPERIUM_ORE);
     horizontalBlock(ModBlocks.HYDRAULIC_PRESS.get(), press);
     simpleBlockItem(ModBlocks.HYDRAULIC_PRESS.get(), press);
     horizontalBlock(ModBlocks.MIXER.get(), mixer);
     simpleBlockItem(ModBlocks.MIXER.get(), mixer);
+    horizontalBlock(ModBlocks.CRYSTALLIZER.get(), crystallizer);
+    simpleBlockItem(ModBlocks.CRYSTALLIZER.get(), crystallizer);
     simpleBlock(
       ModBlocks.SUPERIUM_SOLUTION.get(),
       models()

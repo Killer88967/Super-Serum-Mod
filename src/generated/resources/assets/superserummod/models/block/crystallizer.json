@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "superserummod:block/crystallizer_front",
+    "side": "superserummod:block/crystallizer_side",
+    "top": "superserummod:block/crystallizer_top"
+  }
+}

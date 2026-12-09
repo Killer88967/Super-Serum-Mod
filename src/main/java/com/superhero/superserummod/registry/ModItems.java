@@ -41,6 +41,8 @@ public final class ModItems {
     ITEMS.registerSimpleBlockItem(ModBlocks.HYDRAULIC_PRESS);
   public static final DeferredItem<BlockItem> MIXER =
     ITEMS.registerSimpleBlockItem(ModBlocks.MIXER);
+  public static final DeferredItem<BlockItem> CRYSTALLIZER =
+    ITEMS.registerSimpleBlockItem(ModBlocks.CRYSTALLIZER);
 
   private ModItems() {}
 

@@ -1,6 +1,7 @@
 package com.superhero.superserummod.registry;
 
 import com.superhero.superserummod.SuperSerumMod;
+import com.superhero.superserummod.block.entity.CrystallizerBlockEntity;
 import com.superhero.superserummod.block.entity.HydraulicPressBlockEntity;
 import com.superhero.superserummod.block.entity.MixerBlockEntity;
 import net.minecraft.core.registries.Registries;
@@ -35,6 +36,16 @@ public final class ModBlockEntities {
     ).build(null)
   );
 
+  public static final DeferredHolder<
+    BlockEntityType<?>,
+    BlockEntityType<CrystallizerBlockEntity>
+  > CRYSTALLIZER = BLOCK_ENTITIES.register("crystallizer", () ->
+    BlockEntityType.Builder.of(
+      CrystallizerBlockEntity::new,
+      ModBlocks.CRYSTALLIZER.get()
+    ).build(null)
+  );
+
   private ModBlockEntities() {}
 
   public static void register(IEventBus bus) {
@@ -51,6 +62,11 @@ public final class ModBlockEntities {
       Capabilities.ItemHandler.BLOCK,
       MIXER.get(),
       MixerBlockEntity::getItemHandler
+    );
+    event.registerBlockEntity(
+      Capabilities.ItemHandler.BLOCK,
+      CRYSTALLIZER.get(),
+      CrystallizerBlockEntity::getItemHandler
     );
   }
 }
