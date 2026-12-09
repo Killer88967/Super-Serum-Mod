@@ -52,7 +52,7 @@ A NeoForge mod for Minecraft 1.21.1 about mining a rare ore and refining it into
         <tr>
           <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/smooth_stone.png" width="32" alt="Smooth Stone" title="Smooth Stone"></td>
           <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/raw_superium.png" width="32" alt="Furnace" title="Furnace"></td> <!-- PLACEHOLDER -->
-          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/smooth_stone.png" title="Smooth Stone"></td>
+          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/smooth_stone.png" width="32" alt="Smooth Stone" title="Smooth Stone"></td>
         </tr>
       </table>
       <p align="center">Crafting recipe for the Mixer.</p>
