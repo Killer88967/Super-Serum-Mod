@@ -51,6 +51,26 @@ A NeoForge mod for Minecraft 1.21.1 about mining a rare ore and refining it into
   </tr>
 </table>
 
+### Crystallizer recipe
+
+<table>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
+    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/glass.png" width="32" alt="Glass" title="Glass"></td>
+    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/glass.png" width="32" alt="Glass" title="Glass"></td>
+    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/amethyst_block.png" width="32" alt="Amethyst Block" title="Amethyst Block"></td>
+    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/glass.png" width="32" alt="Glass" title="Glass"></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/smooth_stone.png" width="32" alt="Smooth Stone" title="Smooth Stone"></td>
+    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/furnace_front.png" width="32" alt="Furnace" title="Furnace"></td>
+    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/smooth_stone.png" width="32" alt="Smooth Stone" title="Smooth Stone"></td>
+  </tr>
+</table>
+
 ## Building
 
 Requires Java 21.
