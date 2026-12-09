@@ -11,6 +11,12 @@ A NeoForge mod for Minecraft 1.21.1 about mining a rare ore and refining it into
 4. **Centrifuge** _(planned)_: TBD
 5. **Serums** _(planned)_
 
+## Gameplay test
+
+[![Gameplay test video](media/gameplay-test-preview.jpg)](media/gameplay-test.mp4)
+
+Click the picture to watch the test (2:14): mining Superium Ore, the Hydraulic Press and the Mixer in game.
+
 ## Recipes
 
 <table>
