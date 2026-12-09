@@ -11,63 +11,79 @@ A NeoForge mod for Minecraft 1.21.1 about mining a rare ore and refining it into
 4. **Centrifuge** _(planned)_: TBD
 5. **Serums** _(planned)_
 
-### Hydraulic Press recipe
+## Recipes
 
 <table>
   <tr>
-    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
-    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
-    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
+    <td align="center" valign="top" width="50%">
+      <h3 align="center">Hydraulic Press</h3>
+      <table>
+        <tr>
+          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
+          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
+          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
+        </tr>
+        <tr>
+          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
+          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/piston_top.png" width="32" alt="Piston" title="Piston"></td>
+          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
+        </tr>
+        <tr>
+          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/smooth_stone.png" width="32" alt="Smooth Stone" title="Smooth Stone"></td>
+          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/furnace_front.png" width="32" alt="Furnace" title="Furnace"></td>
+          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/smooth_stone.png" width="32" alt="Smooth Stone" title="Smooth Stone"></td>
+        </tr>
+      </table>
+      <p align="center">Crafting recipe for the Hydraulic Press.</p>
+    </td>
+    <td align="center" valign="top" width="50%">
+      <h3 align="center">Mixer</h3>
+      <table>
+        <tr>
+          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
+          <td></td>
+          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
+        </tr>
+        <tr>
+          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
+          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/cauldron_side.png" width="32" alt="Cauldron" title="Cauldron"></td>
+          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
+        </tr>
+        <tr>
+          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/smooth_stone.png" width="32" alt="Smooth Stone" title="Smooth Stone"></td>
+          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/furnace_front.png" width="32" alt="Furnace" title="Furnace"></td>
+          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/smooth_stone.png" width="32" alt="Smooth Stone" title="Smooth Stone"></td>
+        </tr>
+      </table>
+      <p align="center">Crafting recipe for the Mixer.</p>
+    </td>
   </tr>
   <tr>
-    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
-    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/piston_side.png" width="32" alt="Piston" title="Piston"></td>
-    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
-  </tr>
-  <tr>
-    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/smooth_stone.png" width="32" alt="Smooth Stone" title="Smooth Stone"></td>
-    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/furnace_front.png" width="32" alt="Furnace" title="Furnace"></td>
-    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/smooth_stone.png" width="32" alt="Smooth Stone" title="Smooth Stone"></td>
-  </tr>
-</table>
-
-### Mixer recipe
-
-<table>
-  <tr>
-    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
-    <td></td>
-    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
-  </tr>
-  <tr>
-    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
-    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/cauldron_side.png" width="32" alt="Cauldron" title="Cauldron"></td>
-    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
-  </tr>
-  <tr>
-    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/smooth_stone.png" width="32" alt="Smooth Stone" title="Smooth Stone"></td>
-    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/furnace_front.png" width="32" alt="Furnace" title="Furnace"></td>
-    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/smooth_stone.png" width="32" alt="Smooth Stone" title="Smooth Stone"></td>
-  </tr>
-</table>
-
-### Crystallizer recipe
-
-<table>
-  <tr>
-    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
-    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/glass.png" width="32" alt="Glass" title="Glass"></td>
-    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
-  </tr>
-  <tr>
-    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/glass.png" width="32" alt="Glass" title="Glass"></td>
-    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/amethyst_block.png" width="32" alt="Amethyst Block" title="Amethyst Block"></td>
-    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/glass.png" width="32" alt="Glass" title="Glass"></td>
-  </tr>
-  <tr>
-    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/smooth_stone.png" width="32" alt="Smooth Stone" title="Smooth Stone"></td>
-    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/furnace_front.png" width="32" alt="Furnace" title="Furnace"></td>
-    <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/smooth_stone.png" width="32" alt="Smooth Stone" title="Smooth Stone"></td>
+    <td align="center" valign="top" width="50%">
+      <h3 align="center">Crystallizer</h3>
+      <table>
+        <tr>
+          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
+          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/glass.png" width="32" alt="Glass" title="Glass"></td>
+          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
+        </tr>
+        <tr>
+          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/glass.png" width="32" alt="Glass" title="Glass"></td>
+          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/amethyst_block.png" width="32" alt="Amethyst Block" title="Amethyst Block"></td>
+          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/glass.png" width="32" alt="Glass" title="Glass"></td>
+        </tr>
+        <tr>
+          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/smooth_stone.png" width="32" alt="Smooth Stone" title="Smooth Stone"></td>
+          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/furnace_front.png" width="32" alt="Furnace" title="Furnace"></td>
+          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/smooth_stone.png" width="32" alt="Smooth Stone" title="Smooth Stone"></td>
+        </tr>
+      </table>
+      <p align="center">Crafting recipe for the Crystallizer.</p>
+    </td>
+    <td align="center" valign="top" width="50%">
+      <h3 align="center">Coming Soon</h3>
+      <p align="center">Another machinge coming soon!</p>
+    </td>
   </tr>
 </table>
 
