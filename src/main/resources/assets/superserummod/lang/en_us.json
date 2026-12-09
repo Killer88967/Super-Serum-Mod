@@ -17,5 +17,6 @@
   "item.superserummod.refined_superium": "Refined Superium",
 
   "gui.superserummod.mixer.water": "Water: %s / %s mB",
-  "gui.superserummod.mixer.solution": "Superium Solution: %s / %s mB"
+  "gui.superserummod.mixer.solution": "Superium Solution: %s / %s mB",
+  "gui.superserummod.crystallizer.solution": "Superium Solution: %s / %s mB"
 }

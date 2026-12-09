@@ -1,7 +1,7 @@
-MIXER GUI - textures/gui/mixer.png
-==================================
+CRYSTALLIZER GUI - textures/gui/crystallizer.png
+================================================
 
-Canvas: 256 x 256 PNG (the code assumes this exact size)
+Canvas: 256 x 256 PNG (same setup as the mixer GUI)
 
 1. BACKGROUND PANEL
    - Size: 176 x 166
@@ -9,38 +9,32 @@ Canvas: 256 x 256 PNG (the code assumes this exact size)
 
    Slot positions (top-left of the 16x16 item area,
    draw the slot border 1px outside this):
-     Ingredient slots ... (50, 17), (68, 17), (86, 17)   [top row]
-     Fuel slot .......... (68, 53)
-     Water bucket slot .. (28, 53)
-     Empty bucket in .... (154, 17)  [top right]
-     Filled bucket out .. (154, 53)  [bottom right]
-     Player inventory ... starts at (8, 84), 9 x 3 grid, 18px spacing
-     Hotbar ............. starts at (8, 142), 9 slots, 18px spacing
+     Solution bucket slot .. (28, 53)   [next to the gauge]
+     Fuel slot ............. (56, 53)
+     Output slot ........... (116, 35)  [can be the big furnace-style
+                                         output slot like the press GUI]
+     Player inventory ...... starts at (8, 84), 9 x 3 grid, 18px spacing
+     Hotbar ................ starts at (8, 142), 9 slots, 18px spacing
 
-   Fluid gauges (draw an empty/dark tank background here):
-     Water gauge ....... (8, 17),   16 x 52   [left edge]
-     Solution gauge .... (134, 17), 16 x 52   [right side]
+   Fluid gauge (draw an empty/dark tank background here):
+     Solution gauge ........ (8, 17), 16 x 52   [left edge]
 
    Text the game draws on top (leave this space clear):
-     Title "Mixer" ........ centered at y = 6
-     "Inventory" label .... (8, 72)
+     Title "Crystallizer" .. centered at y = 6
+     "Inventory" label ..... (8, 72)
 
    Leave these spots EMPTY or draw the "off" versions there:
-     Flame area ..... (69, 36), 14 x 14   (between ingredients and fuel)
-     Arrow area ..... (106, 35), 24 x 17  (points at the solution gauge)
+     Flame area ..... (56, 36), 14 x 14   (above the fuel slot)
+     Arrow area ..... (79, 34), 24 x 17   (points at the output slot)
 
-2. FLAME SPRITE (burning fuel)
-   - Size: 14 x 14, position on canvas: (176, 0)
-   - Fills from the BOTTOM UP, draw it fully lit
+   The area above the flame around (56, 17) is free, so it's a good
+   spot for decoration like a crystal icon.
 
-3. PROGRESS ARROW SPRITE (mixing progress)
-   - Size: 24 x 17, position on canvas: (176, 14)
-   - Fills LEFT TO RIGHT, draw it fully complete
+2. FLAME SPRITE ........ 14 x 14 at (176, 0), fills bottom up, draw fully lit
+3. PROGRESS ARROW ...... 24 x 17 at (176, 14), fills left to right, draw complete
+4. GAUGE OVERLAY ....... 16 x 52 at (176, 31), drawn ON TOP of the fluid,
+                         mostly transparent (markings/shine only)
 
-4. GAUGE OVERLAY (tick marks / glass shine over the fluid)
-   - Size: 16 x 52, position on canvas: (176, 31)
-   - Drawn ON TOP of the fluid in both gauges
-   - Must be mostly TRANSPARENT so the fluid shows through,
-     only draw the markings/highlights
+   Sprites 2-4 can be copied straight from the mixer GUI.
 
 Everything else on the canvas is unused, leave it transparent.

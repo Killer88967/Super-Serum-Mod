@@ -1,6 +1,7 @@
 package com.superhero.superserummod.registry;
 
 import com.superhero.superserummod.SuperSerumMod;
+import com.superhero.superserummod.menu.CrystallizerMenu;
 import com.superhero.superserummod.menu.HydraulicPressMenu;
 import com.superhero.superserummod.menu.MixerMenu;
 import net.minecraft.core.registries.Registries;
@@ -23,6 +24,13 @@ public final class ModMenuTypes {
 
   public static final DeferredHolder<MenuType<?>, MenuType<MixerMenu>> MIXER =
     MENUS.register("mixer", () -> IMenuTypeExtension.create(MixerMenu::new));
+
+  public static final DeferredHolder<
+    MenuType<?>,
+    MenuType<CrystallizerMenu>
+  > CRYSTALLIZER = MENUS.register("crystallizer", () ->
+    IMenuTypeExtension.create(CrystallizerMenu::new)
+  );
 
   private ModMenuTypes() {}
 

@@ -1,5 +1,6 @@
 package com.superhero.superserummod.block.entity;
 
+import com.superhero.superserummod.menu.CrystallizerMenu;
 import com.superhero.superserummod.recipe.CrystallizingInput;
 import com.superhero.superserummod.recipe.CrystallizingRecipe;
 import com.superhero.superserummod.registry.ModBlockEntities;
@@ -186,7 +187,7 @@ public class CrystallizerBlockEntity
     Inventory inventory,
     Player player
   ) {
-    return null; // TODO: CrystallizerMenu soon
+    return new CrystallizerMenu(id, inventory, this, data);
   }
 
   @Override

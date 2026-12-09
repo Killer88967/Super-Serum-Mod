@@ -6,13 +6,10 @@ import com.superhero.superserummod.menu.MixerMenu;
 import com.superhero.superserummod.registry.ModFluids;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 public class MixerScreen extends AbstractContainerScreen<MixerMenu> {
@@ -55,11 +52,19 @@ public class MixerScreen extends AbstractContainerScreen<MixerMenu> {
     graphics.blit(TEXTURE, x, y, 0, 0, imageWidth, imageHeight);
 
     // fluids, then the gauge markings drawn on top
-    renderFluid(graphics, WATER, menu.getWater(), x + WATER_X, y + GAUGE_Y);
-    renderFluid(
+    FluidGauge.render(
+      graphics,
+      WATER,
+      menu.getWater(),
+      MixerBlockEntity.TANK_CAPACITY,
+      x + WATER_X,
+      y + GAUGE_Y
+    );
+    FluidGauge.render(
       graphics,
       solution,
       menu.getSolution(),
+      MixerBlockEntity.TANK_CAPACITY,
       x + SOLUTION_X,
       y + GAUGE_Y
     );
@@ -89,53 +94,6 @@ public class MixerScreen extends AbstractContainerScreen<MixerMenu> {
 
     int arrow = menu.getProgressScaled(24);
     graphics.blit(TEXTURE, x + 106, y + 35, 176, 14, arrow + 1, 16);
-  }
-
-  /**
-   * Draws a fluid filling a gauge from the bottom up, tiled in 16px chunks
-   */
-  private void renderFluid(
-    GuiGraphics graphics,
-    FluidStack fluid,
-    int amount,
-    int x,
-    int y
-  ) {
-    if (amount <= 0) {
-      return;
-    }
-    IClientFluidTypeExtensions ext = IClientFluidTypeExtensions.of(
-      fluid.getFluid()
-    );
-    TextureAtlasSprite sprite = minecraft
-      .getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
-      .apply(ext.getStillTexture(fluid));
-    int color = ext.getTintColor(fluid);
-    float r = ((color >> 16) & 0xFF) / 255f;
-    float g = ((color >> 8) & 0xFF) / 255f;
-    float b = (color & 0xFF) / 255f;
-
-    int filled = Math.min(
-      GAUGE_H,
-      (amount * GAUGE_H) / MixerBlockEntity.TANK_CAPACITY
-    );
-    int drawn = 0;
-    while (drawn < filled) {
-      int segment = Math.min(16, filled - drawn);
-      graphics.blit(
-        x,
-        y + GAUGE_H - drawn - segment,
-        0,
-        GAUGE_W,
-        segment,
-        sprite,
-        r,
-        g,
-        b,
-        1f
-      );
-      drawn += segment;
-    }
   }
 
   @Override

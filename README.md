@@ -82,7 +82,7 @@ A NeoForge mod for Minecraft 1.21.1 about mining a rare ore and refining it into
     </td>
     <td align="center" valign="top" width="50%">
       <h3 align="center">Coming Soon</h3>
-      <p align="center">Another machinge coming soon!</p>
+      <p align="center">Another machine coming soon!</p>
     </td>
   </tr>
 </table>

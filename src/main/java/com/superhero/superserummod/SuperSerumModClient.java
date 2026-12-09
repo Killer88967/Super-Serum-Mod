@@ -5,6 +5,7 @@ import com.superhero.superserummod.registry.ModBlockEntities;
 import com.superhero.superserummod.registry.ModFluids;
 import com.superhero.superserummod.registry.ModItems;
 import com.superhero.superserummod.registry.ModMenuTypes;
+import com.superhero.superserummod.screen.CrystallizerScreen;
 import com.superhero.superserummod.screen.HydraulicPressScreen;
 import com.superhero.superserummod.screen.MixerScreen;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
@@ -39,6 +40,7 @@ public class SuperSerumModClient {
       HydraulicPressScreen::new
     );
     event.register(ModMenuTypes.MIXER.get(), MixerScreen::new);
+    event.register(ModMenuTypes.CRYSTALLIZER.get(), CrystallizerScreen::new);
   }
 
   private static void registerRenderers(
