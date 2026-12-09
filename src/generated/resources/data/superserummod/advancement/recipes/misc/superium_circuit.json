@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_refined_superium": {
+      "conditions": {
+        "items": [
+          {
+            "items": "superserummod:refined_superium"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "superserummod:superium_circuit"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_refined_superium"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "superserummod:superium_circuit"
+    ]
+  }
+}

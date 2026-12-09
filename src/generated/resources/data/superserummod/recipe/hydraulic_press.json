@@ -2,22 +2,25 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
+    "C": {
+      "item": "superserummod:machine_casing"
+    },
     "F": {
       "item": "minecraft:furnace"
     },
-    "I": {
-      "item": "minecraft:iron_ingot"
+    "G": {
+      "item": "superserummod:iron_gear"
     },
     "P": {
-      "item": "minecraft:piston"
+      "item": "superserummod:pressure_piston"
     },
     "S": {
       "item": "minecraft:smooth_stone"
     }
   },
   "pattern": [
-    "III",
-    "IPI",
+    " P ",
+    "GCG",
     "SFS"
   ],
   "result": {

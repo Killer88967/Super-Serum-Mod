@@ -10,6 +10,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class ModItems {
+
   public static final DeferredRegister.Items ITEMS =
     DeferredRegister.createItems(SuperSerumMod.MODID);
 
@@ -22,6 +23,20 @@ public final class ModItems {
     ITEMS.registerSimpleItem("superium_catalyst");
   public static final DeferredItem<Item> REFINED_SUPERIUM =
     ITEMS.registerSimpleItem("refined_superium");
+  public static final DeferredItem<Item> IRON_GEAR =
+    ITEMS.registerSimpleItem("iron_gear");
+  public static final DeferredItem<Item> COPPER_COIL =
+    ITEMS.registerSimpleItem("copper_coil");
+  public static final DeferredItem<Item> HEATING_ELEMENT =
+    ITEMS.registerSimpleItem("heating_element");
+  public static final DeferredItem<Item> PRESSURE_PISTON =
+    ITEMS.registerSimpleItem("pressure_piston");
+  public static final DeferredItem<Item> MACHINE_CASING =
+    ITEMS.registerSimpleItem("machine_casing");
+  public static final DeferredItem<Item> SUPERIUM_CIRCUIT =
+    ITEMS.registerSimpleItem("superium_circuit");
+  public static final DeferredItem<Item> GLASS_VIAL =
+    ITEMS.registerSimpleItem("glass_vial");
 
   // Bucket Item
   public static final DeferredItem<BucketItem> SUPERIUM_SOLUTION_BUCKET =

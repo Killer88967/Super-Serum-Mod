@@ -19,19 +19,19 @@ A NeoForge mod for Minecraft 1.21.1 about mining a rare ore and refining it into
       <h3 align="center">Hydraulic Press</h3>
       <table>
         <tr>
-          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
-          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
-          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
+          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/raw_superium.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td> <!-- PLACEHOLDER -->
+          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/raw_superium.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td> <!-- PLACEHOLDER -->
+          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/raw_superium.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td> <!-- PLACEHOLDER -->
         </tr>
         <tr>
-          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
-          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/piston_top.png" width="32" alt="Piston" title="Piston"></td>
-          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
+          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/raw_superium.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td> <!-- PLACEHOLDER -->
+          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/raw_superium.png" width="32" alt="Piston" title="Piston"></td> <!-- PLACEHOLDER -->
+          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/raw_superium.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td> <!-- PLACEHOLDER -->
         </tr>
         <tr>
-          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/smooth_stone.png" width="32" alt="Smooth Stone" title="Smooth Stone"></td>
-          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/furnace_front.png" width="32" alt="Furnace" title="Furnace"></td>
-          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/smooth_stone.png" width="32" alt="Smooth Stone" title="Smooth Stone"></td>
+          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/raw_superium.png" width="32" alt="Smooth Stone" title="Smooth Stone"></td> <!-- PLACEHOLDER -->
+          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/raw_superium.png" width="32" alt="Furnace" title="Furnace"></td> <!-- PLACEHOLDER -->
+          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/raw_superium.png" width="32" alt="Smooth Stone" title="Smooth Stone"></td> <!-- PLACEHOLDER -->
         </tr>
       </table>
       <p align="center">Crafting recipe for the Hydraulic Press.</p>
@@ -40,19 +40,19 @@ A NeoForge mod for Minecraft 1.21.1 about mining a rare ore and refining it into
       <h3 align="center">Mixer</h3>
       <table>
         <tr>
-          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
-          <td></td>
-          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
+          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/raw_superium.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td> <!-- PLACEHOLDER -->
+          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/raw_superium.png" width="32" alth="PLACEHOLDER" title="Placeholder"></td> <!-- PLACEHOLDER -->
+          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/raw_superium.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
         </tr>
         <tr>
-          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
-          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/cauldron_side.png" width="32" alt="Cauldron" title="Cauldron"></td>
-          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
+          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/raw_superium.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td> <!-- PLACEHOLDER -->
+          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/raw_superium.png" width="32" alt="Cauldron" title="Cauldron"></td> <!-- PLACEHOLDER -->
+          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/raw_superium.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td> <!-- PLACEHOLDER -->
         </tr>
         <tr>
-          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/smooth_stone.png" width="32" alt="Smooth Stone" title="Smooth Stone"></td>
-          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/furnace_front.png" width="32" alt="Furnace" title="Furnace"></td>
-          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/smooth_stone.png" width="32" alt="Smooth Stone" title="Smooth Stone"></td>
+          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/raw_superium.png" width="32" alt="Smooth Stone" title="Smooth Stone"></td> <!-- PLACEHOLDER -->
+          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/raw_superium.png" width="32" alt="Furnace" title="Furnace"></td> <!-- PLACEHOLDER -->
+          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/raw_superium.png" width="32" alt="Smooth Stone" title="Smooth Stone"></td> <!-- PLACEHOLDER -->
         </tr>
       </table>
       <p align="center">Crafting recipe for the Mixer.</p>
@@ -63,9 +63,9 @@ A NeoForge mod for Minecraft 1.21.1 about mining a rare ore and refining it into
       <h3 align="center">Crystallizer</h3>
       <table>
         <tr>
-          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
+          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/raw_superium.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
           <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/glass.png" width="32" alt="Glass" title="Glass"></td>
-          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/item/iron_ingot.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
+          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/raw_superium.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td>
         </tr>
         <tr>
           <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/glass.png" width="32" alt="Glass" title="Glass"></td>
@@ -73,9 +73,9 @@ A NeoForge mod for Minecraft 1.21.1 about mining a rare ore and refining it into
           <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/glass.png" width="32" alt="Glass" title="Glass"></td>
         </tr>
         <tr>
-          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/smooth_stone.png" width="32" alt="Smooth Stone" title="Smooth Stone"></td>
-          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/furnace_front.png" width="32" alt="Furnace" title="Furnace"></td>
-          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/smooth_stone.png" width="32" alt="Smooth Stone" title="Smooth Stone"></td>
+          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/raw_superium.png" width="32" alt="Smooth Stone" title="Smooth Stone"></td>
+          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/raw_superium.png" width="32" alt="Furnace" title="Furnace"></td>
+          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/raw_superium.png" width="32" alt="Smooth Stone" title="Smooth Stone"></td>
         </tr>
       </table>
       <p align="center">Crafting recipe for the Crystallizer.</p>

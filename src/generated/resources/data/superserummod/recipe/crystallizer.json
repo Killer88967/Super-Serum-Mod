@@ -5,23 +5,26 @@
     "A": {
       "item": "minecraft:amethyst_block"
     },
-    "F": {
-      "item": "minecraft:furnace"
+    "C": {
+      "item": "superserummod:machine_casing"
     },
     "G": {
       "item": "minecraft:glass"
     },
-    "I": {
-      "item": "minecraft:iron_ingot"
+    "H": {
+      "item": "superserummod:heating_element"
+    },
+    "O": {
+      "item": "superserummod:copper_coil"
     },
     "S": {
       "item": "minecraft:smooth_stone"
     }
   },
   "pattern": [
-    "IGI",
     "GAG",
-    "SFS"
+    "OCO",
+    "SHS"
   ],
   "result": {
     "count": 1,

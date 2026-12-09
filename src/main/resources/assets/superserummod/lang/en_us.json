@@ -15,6 +15,13 @@
   "item.superserummod.superium_catalyst": "Superium Catalyst",
   "item.superserummod.superium_solution_bucket": "Superium Solution Bucket",
   "item.superserummod.refined_superium": "Refined Superium",
+  "item.superserummod.iron_gear": "Iron Gear",
+  "item.superserummod.copper_coil": "Copper Coil",
+  "item.superserummod.heating_element": "Heating Element",
+  "item.superserummod.pressure_piston": "Pressure Piston",
+  "item.superserummod.machine_casing": "Machine Casing",
+  "item.superserummod.superium_circuit": "Superium Circuit",
+  "item.superserummod.glass_vial": "Glass Vial",
 
   "gui.superserummod.mixer.water": "Water: %s / %s mB",
   "gui.superserummod.mixer.solution": "Superium Solution: %s / %s mB",

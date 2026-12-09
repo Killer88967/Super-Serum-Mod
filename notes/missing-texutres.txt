@@ -1,3 +1,4 @@
+================================================
 CRYSTALLIZER GUI - textures/gui/crystallizer.png
 ================================================
 
@@ -38,3 +39,65 @@ Canvas: 256 x 256 PNG (same setup as the mixer GUI)
    Sprites 2-4 can be copied straight from the mixer GUI.
 
 Everything else on the canvas is unused, leave it transparent.
+
+==================================
+NEW ITEM TEXTURES - textures/item/
+==================================
+
+All 16 x 16 PNG, transparent background, vanilla-style pixel art.
+File names must match exactly (lowercase, underscores).
+Superium parts should use the same purple palette as
+raw_superium / refined_superium so the mod feels consistent.
+
+1. iron_gear.png - "Iron Gear"
+   - A small grey cog/gear with visible teeth and a hole in the center
+   - Same grey tones as vanilla iron ingots/nuggets
+   - Basic crafting part, keep it simple and readable
+
+2. copper_coil.png - "Copper Coil"
+   - Copper wire wrapped around a short stick/rod (spring or spool look)
+   - Copper orange/brown, same tones as vanilla copper ingots
+   - Optional: slight green tint on a few pixels for oxidized copper
+
+3. heating_element.png - "Heating Element"
+   - A zig-zag or spiral of copper coil that is glowing hot
+   - Orange/red glow in the middle (made with blaze powder)
+   - Could sit on a small dark metal plate or frame
+   - Can be animated (glowing pulse) with a .mcmeta like the catalyst
+
+4. pressure_piston.png - "Pressure Piston"
+   - A hydraulic cylinder: iron tube with a piston rod sticking out
+   - Iron grey with a hint of vanilla piston wood/stone
+   - Used to build the Hydraulic Press, should look "industrial"
+
+5. machine_casing.png - "Machine Casing"
+   - The base of every machine: an iron frame/box seen at an angle
+     or straight on, with bolts or rivets in the corners
+   - A small red redstone dot or line in the middle (it uses redstone)
+   - Neutral grey so it fits all machines
+
+6. superium_circuit.png - "Superium Circuit"
+   - A circuit board: dark green or dark purple board with gold traces
+   - A glowing purple Superium chip/gem in the center
+   - The most advanced part in the mod, should look high-tech
+   - Can be animated (glowing chip) with a .mcmeta like the catalyst
+
+7. glass_vial.png - "Glass Vial"
+   - A small, thin, EMPTY glass tube/vial with a cork or metal cap
+   - Mostly transparent/light blue-white glass like vanilla glass bottles
+   - Thinner and more "lab-like" than the vanilla glass bottle
+   - Filled serum vials come later, so keep the inside empty and
+     leave room to show liquid inside, since the same shape
+     will be reused with colored serum
+
+
+STILL NEEDED FROM BEFORE
+========================
+
+textures/block/ (16 x 16, Crystallizer machine):
+   crystallizer_side.png    - machine side, should match the mixer/press style
+   crystallizer_front.png   - front face, e.g. a window showing purple
+                              crystals growing (can be animated like mixer_front)
+   crystallizer_top.png     - top face, e.g. vents or a glass dome
+
+textures/gui/crystallizer.png - see the separate Crystallizer GUI notes

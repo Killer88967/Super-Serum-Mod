@@ -20,6 +20,13 @@ public class ModItemModelProvider extends ItemModelProvider {
     basicItem(ModItems.SUPERIUM_POWDER.get());
     basicItem(ModItems.SUPERIUM_CATALYST.get());
     basicItem(ModItems.REFINED_SUPERIUM.get());
+    basicItem(ModItems.IRON_GEAR.get());
+    basicItem(ModItems.COPPER_COIL.get());
+    basicItem(ModItems.HEATING_ELEMENT.get());
+    basicItem(ModItems.PRESSURE_PISTON.get());
+    basicItem(ModItems.MACHINE_CASING.get());
+    basicItem(ModItems.SUPERIUM_CIRCUIT.get());
+    basicItem(ModItems.GLASS_VIAL.get());
 
     withExistingParent(
       ModItems.SUPERIUM_SOLUTION_BUCKET.getId().getPath(),

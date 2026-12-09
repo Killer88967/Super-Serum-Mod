@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "superserummod:copper_coil"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "S": {
+      "item": "superserummod:refined_superium"
+    }
+  },
+  "pattern": [
+    "RGR",
+    "CSC",
+    "RGR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "superserummod:superium_circuit"
+  }
+}

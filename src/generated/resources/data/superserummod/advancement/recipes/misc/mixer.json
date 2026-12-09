@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_superium_powder": {
+    "has_machine_casing": {
       "conditions": {
         "items": [
           {
-            "items": "superserummod:superium_powder"
+            "items": "superserummod:machine_casing"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_superium_powder"
+      "has_machine_casing"
     ]
   ],
   "rewards": {

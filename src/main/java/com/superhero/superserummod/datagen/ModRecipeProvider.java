@@ -41,43 +41,120 @@ public class ModRecipeProvider extends RecipeProvider {
     // cook(output, ModBlocks.SUPERIUM_ORE, ModItems.SUPERIUM_INGOT);
     // cook(output, ModBlocks.DEEPSLATE_SUPERIUM_ORE, ModItems.SUPERIUM_INGOT);
 
-    ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.HYDRAULIC_PRESS)
-      .pattern("III")
-      .pattern("IPI")
-      .pattern("SFS")
+    // ---- components ----
+    ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.IRON_GEAR)
+      .pattern(" I ")
+      .pattern("INI")
+      .pattern(" I ")
       .define('I', Items.IRON_INGOT)
-      .define('P', Items.PISTON)
-      .define('S', Items.SMOOTH_STONE)
-      .define('F', Items.FURNACE)
-      .unlockedBy(getHasName(ModItems.RAW_SUPERIUM), has(ModItems.RAW_SUPERIUM))
+      .define('N', Items.IRON_NUGGET)
+      .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
       .save(output);
 
-    ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.MIXER)
-      .pattern("I I")
-      .pattern("ICI")
-      .pattern("SFS")
+    ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.COPPER_COIL)
+      .pattern(" C ")
+      .pattern("CSC")
+      .pattern(" C ")
+      .define('C', Items.COPPER_INGOT)
+      .define('S', Items.STICK)
+      .unlockedBy(getHasName(Items.COPPER_INGOT), has(Items.COPPER_INGOT))
+      .save(output);
+
+    ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.HEATING_ELEMENT)
+      .pattern(" B ")
+      .pattern("CRC")
+      .pattern(" B ")
+      .define('B', Items.BLAZE_POWDER)
+      .define('C', ModItems.COPPER_COIL)
+      .define('R', Items.REDSTONE)
+      .unlockedBy(getHasName(ModItems.COPPER_COIL), has(ModItems.COPPER_COIL));
+
+    ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.PRESSURE_PISTON)
+      .pattern(" I ")
+      .pattern("IPI")
+      .pattern(" B ")
       .define('I', Items.IRON_INGOT)
-      .define('C', Items.CAULDRON)
+      .define('P', Items.PISTON)
+      .define('B', Items.BUCKET)
+      .unlockedBy(getHasName(Items.PISTON), has(Items.PISTON))
+      .save(output);
+
+    ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.MACHINE_CASING)
+      .pattern("IGI")
+      .pattern("IRI")
+      .pattern("IGI")
+      .define('I', Items.IRON_INGOT)
+      .define('G', ModItems.IRON_GEAR)
+      .define('R', Items.REDSTONE)
+      .unlockedBy(getHasName(ModItems.IRON_GEAR), has(ModItems.IRON_GEAR))
+      .save(output);
+
+    ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.SUPERIUM_CIRCUIT)
+      .pattern("RGR")
+      .pattern("CSC")
+      .pattern("RGR")
+      .define('R', Items.REDSTONE)
+      .define('G', Items.GOLD_INGOT)
+      .define('C', ModItems.COPPER_COIL)
+      .define('S', ModItems.REFINED_SUPERIUM)
+      .unlockedBy(
+        getHasName(ModItems.REFINED_SUPERIUM),
+        has(ModItems.REFINED_SUPERIUM)
+      )
+      .save(output);
+
+    ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.GLASS_VIAL, 3)
+      .pattern("P P")
+      .pattern(" P ")
+      .define('P', Items.GLASS_PANE)
+      .unlockedBy(getHasName(Items.GLASS_PANE), has(Items.GLASS_PANE))
+      .save(output);
+
+    // ---- machinery ----
+    ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.HYDRAULIC_PRESS)
+      .pattern(" P ")
+      .pattern("GCG")
+      .pattern("SFS")
+      .define('P', ModItems.PRESSURE_PISTON)
+      .define('G', ModItems.IRON_GEAR)
+      .define('C', ModItems.MACHINE_CASING)
       .define('S', Items.SMOOTH_STONE)
       .define('F', Items.FURNACE)
       .unlockedBy(
-        getHasName(ModItems.SUPERIUM_POWDER),
-        has(ModItems.SUPERIUM_POWDER)
+        getHasName(ModItems.MACHINE_CASING),
+        has(ModItems.MACHINE_CASING)
+      )
+      .save(output);
+
+    ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.MIXER)
+      .pattern("GKG")
+      .pattern("OCO")
+      .pattern("SHS")
+      .define('G', ModItems.IRON_GEAR)
+      .define('K', Items.CAULDRON)
+      .define('O', ModItems.COPPER_COIL)
+      .define('C', ModItems.MACHINE_CASING)
+      .define('S', Items.SMOOTH_STONE)
+      .define('H', ModItems.HEATING_ELEMENT)
+      .unlockedBy(
+        getHasName(ModItems.MACHINE_CASING),
+        has(ModItems.MACHINE_CASING)
       )
       .save(output);
 
     ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.CRYSTALLIZER)
-      .pattern("IGI")
       .pattern("GAG")
-      .pattern("SFS")
-      .define('I', Items.IRON_INGOT)
+      .pattern("OCO")
+      .pattern("SHS")
       .define('G', Items.GLASS)
       .define('A', Items.AMETHYST_BLOCK)
+      .define('O', ModItems.COPPER_COIL)
+      .define('C', ModItems.MACHINE_CASING)
       .define('S', Items.SMOOTH_STONE)
-      .define('F', Items.FURNACE)
+      .define('H', ModItems.HEATING_ELEMENT)
       .unlockedBy(
-        getHasName(ModItems.SUPERIUM_SOLUTION_BUCKET),
-        has(ModItems.SUPERIUM_SOLUTION_BUCKET)
+        getHasName(ModItems.MACHINE_CASING),
+        has(ModItems.MACHINE_CASING)
       )
       .save(output);
 
@@ -143,7 +220,7 @@ public class ModRecipeProvider extends RecipeProvider {
    * @deprecated This method is currently unused but may be reintroduced
    *             for future recipe generation.
    */
-  @Deprecated(since = "0.1.0", forRemoval = false)
+  @Deprecated(since = "0.0.1", forRemoval = false)
   @SuppressWarnings("unused")
   private static void cook(
     RecipeOutput output,

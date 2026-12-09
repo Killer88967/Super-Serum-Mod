@@ -3,22 +3,28 @@
   "category": "misc",
   "key": {
     "C": {
+      "item": "superserummod:machine_casing"
+    },
+    "G": {
+      "item": "superserummod:iron_gear"
+    },
+    "H": {
+      "item": "superserummod:heating_element"
+    },
+    "K": {
       "item": "minecraft:cauldron"
     },
-    "F": {
-      "item": "minecraft:furnace"
-    },
-    "I": {
-      "item": "minecraft:iron_ingot"
+    "O": {
+      "item": "superserummod:copper_coil"
     },
     "S": {
       "item": "minecraft:smooth_stone"
     }
   },
   "pattern": [
-    "I I",
-    "ICI",
-    "SFS"
+    "GKG",
+    "OCO",
+    "SHS"
   ],
   "result": {
     "count": 1,
