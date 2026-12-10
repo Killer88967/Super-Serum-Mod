@@ -36,7 +36,7 @@ public final class AbilityHud implements LayeredDraw.Layer {
 
       Component line = Component.literal("[")
         .append(ModKeyMappings.SLOTS[i].getTranslatedKeyMessage())
-        .append("]")
+        .append("] ")
         .append(slot.map(Power::displayName).orElse(Component.literal("-")));
       graphics.drawString(mc.font, line, x, y + i * 11, color);
     }
