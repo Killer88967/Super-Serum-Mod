@@ -26,17 +26,17 @@ Click the picture to watch the test (2:14): mining Superium Ore, the Hydraulic P
       <table>
         <tr>
           <td></td>
-          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/raw_superium.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td> <!-- PLACEHOLDER -->
+          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/pressure_piston.png" width="32" alt="Pressure Piston" title="Pressure Piston"></td>
           <td></td>
         </tr>
         <tr>
-          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/raw_superium.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td> <!-- PLACEHOLDER -->
-          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/raw_superium.png" width="32" alt="Piston" title="Piston"></td> <!-- PLACEHOLDER -->
-          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/raw_superium.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td> <!-- PLACEHOLDER -->
+          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/iron_gear.png" width="32" alt="Iron Gear" title="Iron Gear"></td>
+          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/machine_casing.png" width="32" alt="Machine Casing" title="Machine Casing"></td>
+          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/iron_gear.png" width="32" alt="Iron Gear" title="Iron Gear"></td>
         </tr>
         <tr>
           <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/smooth_stone.png" width="32" alt="Smooth Stone" title="Smooth Stone"></td>
-          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/raw_superium.png" width="32" alt="Furnace" title="Furnace"></td> <!-- PLACEHOLDER -->
+          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/furnace.png" width="32" alt="Furnace" title="Furnace"></td>
           <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/smooth_stone.png" width="32" alt="Smooth Stone" title="Smooth Stone"></td>
         </tr>
       </table>
@@ -46,18 +46,18 @@ Click the picture to watch the test (2:14): mining Superium Ore, the Hydraulic P
       <h3 align="center">Mixer</h3>
       <table>
         <tr>
-          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/raw_superium.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td> <!-- PLACEHOLDER -->
-          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/cauldron_side.png" width="32" alth="Cauldron" title="Cauldron"></td>
-          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/raw_superium.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td> <!-- PLACEHOLDER -->
+          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/iron_gear.png" width="32" alt="Iron Gear" title="Iron Gear"></td>
+          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/cauldron_side.png" width="32" alt="Cauldron" title="Cauldron"></td>
+          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/iron_gear.png" width="32" alt="Iron Gear" title="Iron Gear"></td>
         </tr>
         <tr>
-          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/raw_superium.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td> <!-- PLACEHOLDER -->
-          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/raw_superium.png" width="32" alt="Cauldron" title="Cauldron"></td> <!-- PLACEHOLDER -->
-          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/raw_superium.png" width="32" alt="Iron Ingot" title="Iron Ingot"></td> <!-- PLACEHOLDER -->
+          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/copper_coil.png" width="32" alt="Copper Coil" title="Copper Coil"></td>
+          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/machine_casing.png" width="32" alt="Machine Casing" title="Machine Casing"></td>
+          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/copper_coil.png" width="32" alt="Copper Coil" title="Copper Coil"></td>
         </tr>
         <tr>
           <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/smooth_stone.png" width="32" alt="Smooth Stone" title="Smooth Stone"></td>
-          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/raw_superium.png" width="32" alt="Furnace" title="Furnace"></td> <!-- PLACEHOLDER -->
+          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/heating_element.png" width="32" alt="Heating Element" title="Heating Element"></td>
           <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/smooth_stone.png" width="32" alt="Smooth Stone" title="Smooth Stone"></td>
         </tr>
       </table>
@@ -74,13 +74,13 @@ Click the picture to watch the test (2:14): mining Superium Ore, the Hydraulic P
           <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/glass.png" width="32" alt="Glass" title="Glass"></td>
         </tr>
         <tr>
-          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/raw_superium.png" width="32" alt="Glass" title="Glass"></td> <!-- PLACEHOLDER -->
-          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/raw_superium.png" width="32" alt="Amethyst Block" title="Amethyst Block"></td> <!-- PLACEHOLDER -->
-          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/raw_superium.png" width="32" alt="Glass" title="Glass"></td> <!-- PLACEHOLDER -->
+          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/copper_coil.png" width="32" alt="Copper Coil" title="Copper Coil"></td>
+          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/machine_casing.png" width="32" alt="Machine Casing" title="Machine Casing"></td>
+          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/copper_coil.png" width="32" alt="Copper Coil" title="Copper Coil"></td>
         </tr>
         <tr>
           <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/smooth_stone.png" width="32" alt="Smooth Stone" title="Smooth Stone"></td>
-          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/raw_superium.png" width="32" alt="Furnace" title="Furnace"></td> <!-- PLACEHOLDER -->
+          <td><img src="https://raw.githubusercontent.com/Killer88967/Super-Serum-Mod/main/src/main/resources/assets/superserummod/textures/item/heating_element.png" width="32" alt="Heating Element" title="Heating Element"></td>
           <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/smooth_stone.png" width="32" alt="Smooth Stone" title="Smooth Stone"></td>
         </tr>
       </table>
@@ -119,6 +119,7 @@ Every push runs the build and GameTests on GitHub Actions. To grab a jar without
 
 <img src="https://wsrv.nl/?url=github.com/Killer88967.png&w=40&h=40&fit=cover&mask=circle" width="20" height="20" alt=""> <a href="https://github.com/Killer88967"><b>Killer88967</b></a>: code<br>
 <img src="https://wsrv.nl/?url=github.com/donik2973-crypto.png&w=40&h=40&fit=cover&mask=circle" width="20" height="20" alt=""> <a href="https://github.com/donik2973-crypto"><b>Donik</b></a>: textures and models
+<img src="https://wsrv.nl/?url=github.com/claude.png&w=40&h=40&fit=cover&mask=circle" width="20" height="20" alt=""> <a href="https://github.com/claude"><b>Claude</b></a>: operated by Donik
 
 ## License
 

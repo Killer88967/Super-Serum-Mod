@@ -1,6 +1,8 @@
 package com.superhero.superserummod;
 
 import com.mojang.logging.LogUtils;
+import com.superhero.superserummod.network.ModNetworking;
+import com.superhero.superserummod.registry.ModAttachments;
 import com.superhero.superserummod.registry.ModBlockEntities;
 import com.superhero.superserummod.registry.ModBlocks;
 import com.superhero.superserummod.registry.ModCreativeTabs;
@@ -14,10 +16,12 @@ import org.slf4j.Logger;
 
 @Mod(SuperSerumMod.MODID)
 public class SuperSerumMod {
+
   public static final String MODID = "superserummod";
   public static final Logger LOGGER = LogUtils.getLogger();
 
   public SuperSerumMod(IEventBus modEventBus) {
+    ModAttachments.register(modEventBus);
     ModBlocks.register(modEventBus);
     ModBlockEntities.register(modEventBus);
     ModMenuTypes.register(modEventBus);
@@ -25,6 +29,7 @@ public class SuperSerumMod {
     ModFluids.register(modEventBus);
     ModRecipes.register(modEventBus);
     ModCreativeTabs.register(modEventBus);
+    modEventBus.addListener(ModNetworking::register);
     modEventBus.addListener(ModBlockEntities::registerCapabilities);
   }
 }

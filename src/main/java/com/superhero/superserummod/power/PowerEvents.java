@@ -1,0 +1,62 @@
+package com.superhero.superserummod.power;
+
+import com.superhero.superserummod.SuperSerumMod;
+import com.superhero.superserummod.network.ModNetworking;
+import com.superhero.superserummod.registry.ModAttachments;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
+
+@EventBusSubscriber(modid = SuperSerumMod.MODID)
+public final class PowerEvents {
+
+  private PowerEvents() {}
+
+  @SubscribeEvent
+  public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+    if (event.getEntity() instanceof ServerPlayer player) {
+      player.getData(ModAttachments.POWERS).clearActive(); // log in with everything switched off
+      ModNetworking.syncPowers(player);
+    }
+  }
+
+  @SubscribeEvent
+  public static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
+    if (event.getEntity() instanceof ServerPlayer player) {
+      player.getData(ModAttachments.POWERS).clearActive();
+      ModNetworking.syncPowers(player);
+    }
+  }
+
+  @SubscribeEvent
+  public static void onChangeDimension(
+    PlayerEvent.PlayerChangedDimensionEvent event
+  ) {
+    if (event.getEntity() instanceof ServerPlayer player) {
+      ModNetworking.syncPowers(player);
+    }
+  }
+
+  // when someone comes into view, send them that player's powers (for visuals)
+  @SubscribeEvent
+  public static void onStartTracking(PlayerEvent.StartTracking event) {
+    if (
+      event.getTarget() instanceof Player target &&
+      event.getEntity() instanceof ServerPlayer viewer
+    ) {
+      PacketDistributor.sendToPlayer(
+        viewer,
+        ModNetworking.powersPayload(target)
+      );
+    }
+  }
+
+  @SubscribeEvent
+  public static void onRegisterCommands(RegisterCommandsEvent event) {
+    PowerCommand.register(event.getDispatcher());
+  }
+}

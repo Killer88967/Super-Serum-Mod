@@ -1,6 +1,12 @@
 {
   "itemGroup.superserummod.main": "Super Serum Mod",
 
+  "power.superserummod.flight": "Flight",
+  "power.superserummod.super_speed": "Super Speed",
+  "power.superserummod.super_jump": "Super Jump",
+  "power.superserummod.super_strength": "Super Strength",
+  "power.superserummod.laser_eyes": "Laser Eyes",
+
   "block.superserummod.superium_ore": "Superium Ore",
   "block.superserummod.deepslate_superium_ore": "Deepslate Superium Ore",
   "block.superserummod.hydraulic_press": "Hydraulic Press",
