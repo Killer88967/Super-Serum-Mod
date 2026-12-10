@@ -94,6 +94,9 @@ public final class PowerCommand {
     int changed = 0;
     for (ServerPlayer player : targets) {
       PlayerPowers powers = player.getData(ModAttachments.POWERS);
+      if (!add) {
+        PowerActivation.setActive(player, power, false);
+      }
       if (add ? powers.grant(power) : powers.revoke(power)) {
         ModNetworking.syncPowers(player);
         changed++;
@@ -155,6 +158,7 @@ public final class PowerCommand {
       "targets"
     );
     for (ServerPlayer player : targets) {
+      PowerActivation.deactivateAll(player);
       player.getData(ModAttachments.POWERS).clear();
       ModNetworking.syncPowers(player);
     }

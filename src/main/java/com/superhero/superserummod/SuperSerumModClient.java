@@ -1,5 +1,8 @@
 package com.superhero.superserummod;
 
+import com.superhero.superserummod.client.AbilityHud;
+import com.superhero.superserummod.client.ModKeyMappings;
+import com.superhero.superserummod.client.PowerKeyHandler;
 import com.superhero.superserummod.client.renderer.HydraulicPressRenderer;
 import com.superhero.superserummod.registry.ModBlockEntities;
 import com.superhero.superserummod.registry.ModFluids;
@@ -18,10 +21,13 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.client.model.DynamicFluidContainerModel;
+import net.neoforged.neoforge.common.NeoForge;
 
 @Mod(value = SuperSerumMod.MODID, dist = Dist.CLIENT)
 public class SuperSerumModClient {
@@ -32,6 +38,9 @@ public class SuperSerumModClient {
     modEventBus.addListener(SuperSerumModClient::clientSetup);
     modEventBus.addListener(SuperSerumModClient::registerClientExtensions);
     modEventBus.addListener(SuperSerumModClient::registerItemColors);
+    modEventBus.addListener(ModKeyMappings::register);
+    modEventBus.addListener(SuperSerumModClient::registerGuiLayers);
+    NeoForge.EVENT_BUS.addListener(PowerKeyHandler::onClientTick);
   }
 
   private static void registerScreens(RegisterMenuScreensEvent event) {
@@ -111,6 +120,14 @@ public class SuperSerumModClient {
     event.register(
       new DynamicFluidContainerModel.Colors(),
       ModItems.SUPERIUM_SOLUTION_BUCKET.get()
+    );
+  }
+
+  private static void registerGuiLayers(RegisterGuiLayersEvent event) {
+    event.registerAbove(
+      VanillaGuiLayers.HOTBAR,
+      ResourceLocation.fromNamespaceAndPath(SuperSerumMod.MODID, "abilities"),
+      new AbilityHud()
     );
   }
 }

@@ -4,8 +4,10 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.EnumMap;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
@@ -31,6 +33,7 @@ public final class PlayerPowers {
   private final List<Power> owned = new ArrayList<>();
   private final Power[] slots = new Power[SLOT_COUNT];
   private final Set<Power> active = EnumSet.noneOf(Power.class);
+  private final Map<Power, Integer> chargeStart = new EnumMap<>(Power.class); // not saved
 
   public PlayerPowers() {}
 
@@ -146,6 +149,14 @@ public final class PlayerPowers {
 
   public Set<Power> active() {
     return Collections.unmodifiableSet(active);
+  }
+
+  public void startCharge(Power power, int tick) {
+    chargeStart.put(power, tick);
+  }
+
+  public int chargeStart(Power power) {
+    return chargeStart.getOrDefault(power, 0);
   }
 
   // ---- client sync ----

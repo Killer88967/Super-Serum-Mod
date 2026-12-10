@@ -8,12 +8,13 @@ import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 @EventBusSubscriber(modid = SuperSerumMod.MODID)
 public final class PowerEvents {
-
   private PowerEvents() {}
 
   @SubscribeEvent
@@ -29,6 +30,27 @@ public final class PowerEvents {
     if (event.getEntity() instanceof ServerPlayer player) {
       player.getData(ModAttachments.POWERS).clearActive();
       ModNetworking.syncPowers(player);
+    }
+  }
+
+  @SubscribeEvent
+  public static void onPlayerTick(PlayerTickEvent.Post event) {
+    if (event.getEntity() instanceof ServerPlayer player) {
+      PowerActivation.tick(player);
+    }
+  }
+
+  @SubscribeEvent
+  public static void onDeath(LivingDeathEvent event) {
+    if (event.getEntity() instanceof ServerPlayer player) {
+      PowerActivation.deactivateAll(player);
+    }
+  }
+
+  @SubscribeEvent
+  public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+    if (event.getEntity() instanceof ServerPlayer player) {
+      PowerActivation.deactivateAll(player);
     }
   }
 

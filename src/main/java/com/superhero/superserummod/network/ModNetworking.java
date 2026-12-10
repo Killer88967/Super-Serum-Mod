@@ -10,6 +10,7 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 public final class ModNetworking {
+
   private ModNetworking() {}
 
   public static void register(RegisterPayloadHandlersEvent event) {
@@ -18,6 +19,11 @@ public final class ModNetworking {
       SyncPowersPayload.TYPE,
       SyncPowersPayload.STREAM_CODEC,
       SyncPowersPayload::handle
+    );
+    registrar.playToServer(
+      PowerKeyPayload.TYPE,
+      PowerKeyPayload.STREAM_CODEC,
+      PowerKeyPayload::handle
     );
   }
 

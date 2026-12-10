@@ -1,0 +1,44 @@
+package com.superhero.superserummod.client;
+
+import com.superhero.superserummod.power.PlayerPowers;
+import com.superhero.superserummod.power.Power;
+import com.superhero.superserummod.registry.ModAttachments;
+import java.util.Optional;
+import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.LayeredDraw;
+import net.minecraft.network.chat.Component;
+
+/** Simple text list of the 3 ability slots, right of the hotbar. Gets a proper design later. */
+public final class AbilityHud implements LayeredDraw.Layer {
+  private static final int ACTIVE = 0xFFB040FF;
+  private static final int READY = 0xFFAAAAAA;
+  private static final int EMPTY = 0xFF555555;
+
+  @Override
+  public void render(GuiGraphics graphics, DeltaTracker deltaTracker) {
+    Minecraft mc = Minecraft.getInstance();
+    if (mc.player == null || mc.options.hideGui) {
+      return;
+    }
+    PlayerPowers powers = mc.player.getData(ModAttachments.POWERS);
+    if (powers.owned().isEmpty()) {
+      return;
+    }
+
+    int x = graphics.guiWidth() / 2 + 98;
+    int y = graphics.guiHeight() - 34;
+    for (int i = 0; i < PlayerPowers.SLOT_COUNT; i++) {
+      Optional<Power> slot = powers.slot(i);
+      boolean active = slot.map(powers::isActive).orElse(false);
+      int color = slot.isEmpty() ? EMPTY : active ? ACTIVE : READY;
+
+      Component line = Component.literal("[")
+        .append(ModKeyMappings.SLOTS[i].getTranslatedKeyMessage())
+        .append("]")
+        .append(slot.map(Power::displayName).orElse(Component.literal("-")));
+      graphics.drawString(mc.font, line, x, y + i * 11, color);
+    }
+  }
+}

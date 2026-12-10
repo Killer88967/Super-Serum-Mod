@@ -31,5 +31,15 @@
 
   "gui.superserummod.mixer.water": "Water: %s / %s mB",
   "gui.superserummod.mixer.solution": "Superium Solution: %s / %s mB",
-  "gui.superserummod.crystallizer.solution": "Superium Solution: %s / %s mB"
+  "gui.superserummod.crystallizer.solution": "Superium Solution: %s / %s mB",
+
+  "key.categories.superserummod": "Super Serum",
+  "key.superserummod.ability_1": "Ability Slot 1",
+  "key.superserummod.ability_2": "Ability Slot 2",
+  "key.superserummod.ability_3": "Ability Slot 3",
+
+  "message.superserummod.power_on": "%s ON",
+  "message.superserummod.power_off": "%s OFF",
+  "message.superserummod.charging": "Charging %s...",
+  "message.superserummod.released": "%s released at %s%% charge"
 }
