@@ -122,19 +122,16 @@ public final class PowerTests {
 
   @GameTest(template = "empty")
   public static void flightAllowsFloatingAndCleansUp(GameTestHelper helper) {
-    ServerPlayer player = helper.makeMockServerPlayerInLevel(); // deprecated: patch soon
+    ServerPlayer player = helper.makeMockServerPlayerInLevel();
     player.setGameMode(GameType.SURVIVAL);
     player.getData(ModAttachments.POWERS).grant(Power.FLIGHT);
 
     PowerActivation.setActive(player, Power.FLIGHT, true);
-    helper.assertTrue(
-      player.getAbilities().mayfly, // deprecated: patch soon
-      "Flight should allow floating"
-    );
+    helper.assertTrue(player.mayFly(), "Flight should allow floating");
 
     PowerActivation.setActive(player, Power.FLIGHT, false);
     helper.assertTrue(
-      !player.getAbilities().mayfly, // deprecated: patch soon
+      !player.mayFly(),
       "Turning flight off should remove it in survival"
     );
     helper.assertTrue(

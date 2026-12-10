@@ -41,7 +41,9 @@ public final class FlightPose {
   public static boolean isFlying(Player player) {
     return (
       player.getData(ModAttachments.POWERS).isActive(Power.FLIGHT) &&
-      !player.isSpectator()
+      !player.isSpectator() &&
+      !player.isPassenger() &&
+      !player.isFallFlying()
     );
   }
 

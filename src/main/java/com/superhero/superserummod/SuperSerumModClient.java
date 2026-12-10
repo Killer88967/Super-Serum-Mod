@@ -17,6 +17,7 @@ import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
@@ -46,7 +47,10 @@ public class SuperSerumModClient {
     NeoForge.EVENT_BUS.addListener(FlightController::onPlayerTick);
     NeoForge.EVENT_BUS.addListener(FlightController::onComputeFov);
     NeoForge.EVENT_BUS.addListener(FlightPose::onClientTick);
-    NeoForge.EVENT_BUS.addListener(FlightPose::onRenderPre);
+    NeoForge.EVENT_BUS.addListener(
+      EventPriority.LOWEST,
+      FlightPose::onRenderPre
+    );
     NeoForge.EVENT_BUS.addListener(FlightPose::onRenderPost);
   }
 

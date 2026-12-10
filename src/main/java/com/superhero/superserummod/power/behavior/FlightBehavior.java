@@ -1,15 +1,20 @@
 package com.superhero.superserummod.power.behavior;
 
+import com.superhero.superserummod.SuperSerumMod;
 import com.superhero.superserummod.power.PowerBehavior;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.NeoForgeMod;
 
 /**
  * Server side of flight: allows floating, cancels fall damage and spawns the effects other players see.
@@ -18,6 +23,8 @@ import net.minecraft.world.phys.Vec3;
 public final class FlightBehavior implements PowerBehavior {
   private static final double TRAIL_SPEED = 1.0; // blocks/tick (~20 m/s) - cloud trails above this
   private static final double BOOM_SPEED = 2.0; // blocks/tick (~40 m/s) - sonic boom when crossing this
+  private static final ResourceLocation FLIGHT_MODIFIER =
+    ResourceLocation.fromNamespaceAndPath(SuperSerumMod.MODID, "flight_power");
 
   private final Set<UUID> boomed = new HashSet<>();
 
@@ -158,15 +165,30 @@ public final class FlightBehavior implements PowerBehavior {
     );
   }
 
-  /** Stops the server kicking the player for floating. Creative/spectator are left alone. */
+  /** Stops the server kicking the player for floating, via NeoForge's creative flight attribute */
   private static void setMayFly(ServerPlayer player, boolean on) {
-    if (player.isCreative() || player.isSpectator()) {
+    AttributeInstance creativeFlight = player.getAttribute(
+      NeoForgeMod.CREATIVE_FLIGHT
+    );
+    if (creativeFlight == null) {
       return;
     }
-    player.getAbilities().mayfly = on; // deprecated: patch soon
-    if (!on) {
-      player.getAbilities().flying = false;
+    if (on) {
+      if (!creativeFlight.hasModifier(FLIGHT_MODIFIER)) {
+        creativeFlight.addTransientModifier(
+          new AttributeModifier(
+            FLIGHT_MODIFIER,
+            1,
+            AttributeModifier.Operation.ADD_VALUE
+          )
+        );
+      }
+    } else {
+      creativeFlight.removeModifier(FLIGHT_MODIFIER);
+      if (!player.mayFly() && player.getAbilities().flying) {
+        player.getAbilities().flying = false; // not left in vanilla flight
+        player.onUpdateAbilities();
+      }
     }
-    player.onUpdateAbilities();
   }
 }

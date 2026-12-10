@@ -9,7 +9,7 @@ import org.lwjgl.glfw.GLFW;
 public final class ModKeyMappings {
   public static final String CATEGORY = "key.categories.superserummod";
 
-  // Z / V / B: unused by vanilla (X ad C are the creative hotbar keys)
+  // Z / V / B: unused by vanilla (X and C are the creative hotbar keys)
   public static final KeyMapping[] SLOTS = {
     slot(0, GLFW.GLFW_KEY_Z),
     slot(1, GLFW.GLFW_KEY_V),

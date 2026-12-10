@@ -38,7 +38,9 @@ public final class FlightController {
     }
     boolean flying =
       player.getData(ModAttachments.POWERS).isActive(Power.FLIGHT) &&
-      !player.isSpectator();
+      !player.isSpectator() &&
+      !player.isPassenger() &&
+      !player.isFallFlying();
 
     if (flying != wasFlying) {
       wasFlying = flying;
@@ -51,9 +53,10 @@ public final class FlightController {
       return;
     }
 
-    // our flight, not vanilla's (mayfly is on so the server doesn't kick us)
+    // our flight, not vanilla's (mayFly is on so the server doesn't kick us)
     if (player.getAbilities().flying && !player.isCreative()) {
       player.getAbilities().flying = false;
+      player.onUpdateAbilities(); // tell the server too
     }
     player.setNoGravity(true);
     player.resetFallDistance();

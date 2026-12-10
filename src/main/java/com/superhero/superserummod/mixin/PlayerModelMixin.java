@@ -24,6 +24,12 @@ public class PlayerModelMixin {
     float headPitch,
     CallbackInfo ci
   ) {
+    // first-person hand rendering calls setupAnim with all zeros - leave that alone
+    if (
+      ageInTicks == 0f && limbSwing == 0f && netHeadYaw == 0f && headPitch == 0f
+    ) {
+      return;
+    }
     FlightPose.applyPose((PlayerModel<?>) (Object) this, entity, ageInTicks);
   }
 }
