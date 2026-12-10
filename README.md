@@ -118,7 +118,7 @@ Every push runs the build and GameTests on GitHub Actions. To grab a jar without
 ## Credits
 
 <img src="https://wsrv.nl/?url=github.com/Killer88967.png&w=40&h=40&fit=cover&mask=circle" width="20" height="20" alt=""> <a href="https://github.com/Killer88967"><b>Killer88967</b></a>: code<br>
-<img src="https://wsrv.nl/?url=github.com/donik2973-crypto.png&w=40&h=40&fit=cover&mask=circle" width="20" height="20" alt=""> <a href="https://github.com/donik2973-crypto"><b>Donik</b></a>: textures and models
+<img src="https://wsrv.nl/?url=github.com/donik2973-crypto.png&w=40&h=40&fit=cover&mask=circle" width="20" height="20" alt=""> <a href="https://github.com/donik2973-crypto"><b>Donik</b></a>: textures and models<br>
 <img src="https://wsrv.nl/?url=github.com/claude.png&w=40&h=40&fit=cover&mask=circle" width="20" height="20" alt=""> <a href="https://github.com/claude"><b>Claude</b></a>: operated by Donik
 
 ## License
