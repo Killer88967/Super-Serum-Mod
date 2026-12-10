@@ -3,6 +3,8 @@ package com.superhero.superserummod.network;
 import com.superhero.superserummod.power.PlayerPowers;
 import com.superhero.superserummod.registry.ModAttachments;
 import java.util.List;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -10,7 +12,6 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 public final class ModNetworking {
-
   private ModNetworking() {}
 
   public static void register(RegisterPayloadHandlersEvent event) {
@@ -37,11 +38,26 @@ public final class ModNetworking {
     );
   }
 
-  /** Sends a player's powers to themselves and everyone who can see them */
+  /** Sends a player's powers to themselves and everyone near enough to see them */
   public static void syncPowers(ServerPlayer player) {
-    PacketDistributor.sendToPlayersTrackingEntityAndSelf(
-      player,
-      powersPayload(player)
-    );
+    SyncPowersPayload payload = powersPayload(player);
+    ServerLevel level = player.serverLevel();
+    // everyone with this chunk loaded, including the player themselves
+    for (ServerPlayer viewer : level
+      .getChunkSource()
+      .chunkMap.getPlayers(player.chunkPosition(), false)) {
+      sendIfSupported(viewer, payload);
+    }
+    sendIfSupported(player, payload); // in case they aren't in the list yet (just logged in)
+  }
+
+  /** Only sends to connections that have our mod (skips mock/fake players and vanilla clients) */
+  public static void sendIfSupported(
+    ServerPlayer player,
+    CustomPacketPayload payload
+  ) {
+    if (player.connection != null && player.connection.hasChannel(payload)) {
+      PacketDistributor.sendToPlayer(player, payload);
+    }
   }
 }

@@ -70,7 +70,7 @@ public final class PowerEvents {
       event.getTarget() instanceof Player target &&
       event.getEntity() instanceof ServerPlayer viewer
     ) {
-      PacketDistributor.sendToPlayer(
+      ModNetworking.sendIfSupported(
         viewer,
         ModNetworking.powersPayload(target)
       );
