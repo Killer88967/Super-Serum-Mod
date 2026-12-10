@@ -1,0 +1,215 @@
+package com.superhero.superserummod.client;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.superhero.superserummod.power.Power;
+import com.superhero.superserummod.registry.ModAttachments;
+import java.util.Map;
+import java.util.WeakHashMap;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RenderPlayerEvent;
+import org.joml.Quaternionf;
+
+/** Flying body lean + arm/leg poses, for every flying player you can see */
+public final class FlightPose {
+  // ---- tuning ----
+  private static final float MAX_TILT = 100f; // degrees, a little past horizontal for dives
+  private static final float TILT_START_SPEED = 0.3f; // blocks/tick, starts leaning
+  private static final float TILT_FULL_SPEED = 1.2f; // fully leaned
+  private static final float SUPERMAN_START = 1.0f; // superman arms blend in between these speeds
+  private static final float SUPERMAN_FULL = 2.0f;
+  private static final float PIVOT = 0.9f; // rotate around the middle of the body
+  private static final float WINDUP_LEAN = 20f;
+  private static final float WINDUP_SQUAT = 0.25f;
+
+  private static final class State {
+
+    float prevTilt, tilt, prevSprint, sprint;
+  }
+
+  private static final Map<Player, State> STATES = new WeakHashMap<>();
+  private static boolean pushed;
+
+  private FlightPose() {}
+
+  public static boolean isFlying(Player player) {
+    return (
+      player.getData(ModAttachments.POWERS).isActive(Power.FLIGHT) &&
+      !player.isSpectator()
+    );
+  }
+
+  // ---- per tick: work out how leaned / superman each flying player should be ----
+
+  public static void onClientTick(ClientTickEvent.Post event) {
+    ClientLevel level = Minecraft.getInstance().level;
+    if (level == null) {
+      STATES.clear();
+      return;
+    }
+    STATES.keySet().removeIf(player -> player.isRemoved() || !isFlying(player));
+
+    for (Player player : level.players()) {
+      if (!isFlying(player)) {
+        continue;
+      }
+      State state = STATES.computeIfAbsent(player, p -> new State());
+
+      Vec3 motion = player.position().subtract(player.xo, player.yo, player.zo);
+      float speed = (float) motion.length();
+      // 0 = moving straight up, 90 = level, 180 = straight down
+      float motionPitch = (float) Math.toDegrees(
+        Math.atan2(motion.horizontalDistance(), motion.y)
+      );
+
+      float tiltTarget =
+        smoothstep(TILT_START_SPEED, TILT_FULL_SPEED, speed) *
+        Math.min(motionPitch, MAX_TILT);
+      float sprintTarget = smoothstep(SUPERMAN_START, SUPERMAN_FULL, speed);
+
+      state.prevTilt = state.tilt;
+      state.tilt += (tiltTarget - state.tilt) * 0.25f;
+      state.prevSprint = state.sprint;
+      state.sprint += (sprintTarget - state.sprint) * 0.2f;
+
+      player.yBodyRot = player.getYHeadRot(); // body faces where you look
+    }
+  }
+
+  // ---- render: lean the whole body ----
+
+  public static void onRenderPre(RenderPlayerEvent.Pre event) {
+    Player player = event.getEntity();
+    State state = STATES.get(player);
+    if (state == null) {
+      return;
+    }
+    float partial = event.getPartialTick();
+    float tilt = Mth.lerp(partial, state.prevTilt, state.tilt);
+    float squat = 0f;
+    if (player == Minecraft.getInstance().player) {
+      float windup = FlightController.windupProgress(partial);
+      tilt += windup * WINDUP_LEAN;
+      squat = windup * WINDUP_SQUAT;
+    }
+    if (tilt < 0.01f && squat == 0f) {
+      return;
+    }
+
+    // lean forward around the axis pointing out of the player's left side
+    float yaw =
+      Mth.rotLerp(partial, player.yBodyRotO, player.yBodyRot) * Mth.DEG_TO_RAD;
+    PoseStack pose = event.getPoseStack();
+    pose.pushPose();
+    pushed = true;
+    pose.translate(0, PIVOT - squat, 0);
+    pose.mulPose(
+      new Quaternionf().rotateAxis(
+        tilt * Mth.DEG_TO_RAD,
+        Mth.cos(yaw),
+        0,
+        Mth.sin(yaw)
+      )
+    );
+    pose.translate(0, -PIVOT, 0);
+  }
+
+  public static void onRenderPost(RenderPlayerEvent.Post event) {
+    if (pushed) {
+      event.getPoseStack().popPose();
+      pushed = false;
+    }
+  }
+
+  // ---- model: arms and legs (called from PlayerModelMixin) ----
+
+  public static void applyPose(
+    PlayerModel<?> model,
+    LivingEntity entity,
+    float ageInTicks
+  ) {
+    if (!(entity instanceof Player player)) {
+      return;
+    }
+    State state = STATES.get(player);
+    if (state == null) {
+      return;
+    }
+    float partial = ageInTicks - player.tickCount;
+    float tilt = Mth.lerp(partial, state.prevTilt, state.tilt) * Mth.DEG_TO_RAD;
+    float sprint = Mth.lerp(partial, state.prevSprint, state.sprint);
+    float level = Mth.clamp(tilt / Mth.HALF_PI, 0f, 1f); // 0 upright, 1 horizontal
+    float sway = Mth.sin(ageInTicks * 0.1f);
+
+    if (player.isCrouching()) {
+      resetCrouch(model); // sneak = descend while flying, don't show the crouch pose
+    }
+
+    // head keeps looking forward while the body leans
+    model.head.xRot -= tilt;
+
+    // legs: together, mostly straight, gentle drift that fades as you go horizontal
+    model.rightLeg.xRot = 0.05f + 0.1f * sway * (1f - level);
+    model.leftLeg.xRot = 0.05f - 0.1f * sway * (1f - level);
+    model.rightLeg.yRot = 0f;
+    model.leftLeg.yRot = 0f;
+    model.rightLeg.zRot = 0.03f;
+    model.leftLeg.zRot = -0.03f;
+
+    // arms: hover = relaxed and slightly out, cruise = angled back along the body, sprint = superman
+    float relaxedX = Mth.lerp(level, 0.1f * sway, 0.35f);
+    float armOut = Mth.lerp(level, 0.25f, 0.15f);
+    model.rightArm.xRot = Mth.lerp(sprint, relaxedX, -Mth.PI + 0.15f); // right fist forward
+    model.rightArm.zRot = Mth.lerp(sprint, armOut, 0.05f);
+    model.leftArm.xRot = Mth.lerp(sprint, relaxedX, 0.2f); // left arm along the side
+    model.leftArm.zRot = -Mth.lerp(sprint, armOut, 0.1f);
+    model.rightArm.yRot = 0f;
+    model.leftArm.yRot = 0f;
+
+    // launch: wind-up (arms swing back), then right fist raised overhead
+    if (player == Minecraft.getInstance().player) {
+      float windup = FlightController.windupProgress(partial);
+      if (windup > 0f) {
+        model.rightArm.xRot = 0.8f * windup;
+        model.leftArm.xRot = 0.8f * windup;
+      } else if (FlightController.isLaunching()) {
+        model.rightArm.xRot = -Mth.PI + 0.1f;
+        model.rightArm.zRot = 0.1f;
+        model.leftArm.xRot = 0.1f;
+        model.leftArm.zRot = -0.1f;
+      }
+    }
+
+    // the outer skin layers copy the parts they sit on
+    model.hat.copyFrom(model.head);
+    model.jacket.copyFrom(model.body);
+    model.rightSleeve.copyFrom(model.rightArm);
+    model.leftSleeve.copyFrom(model.leftArm);
+    model.rightPants.copyFrom(model.rightLeg);
+    model.leftPants.copyFrom(model.leftLeg);
+  }
+
+  /** Puts the parts back where vanilla has them when standing */
+  private static void resetCrouch(PlayerModel<?> model) {
+    model.body.xRot = 0f;
+    model.body.y = 0f;
+    model.head.y = 0f;
+    model.rightArm.y = 2f;
+    model.leftArm.y = 2f;
+    model.rightLeg.y = 12f;
+    model.leftLeg.y = 12f;
+    model.rightLeg.z = 0.1f;
+    model.leftLeg.z = 0.1f;
+  }
+
+  private static float smoothstep(float edge0, float edge1, float x) {
+    float t = Mth.clamp((x - edge0) / (edge1 - edge0), 0f, 1f);
+    return t * t * (3f - 2f * t);
+  }
+}

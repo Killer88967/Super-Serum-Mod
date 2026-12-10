@@ -1,6 +1,8 @@
 package com.superhero.superserummod;
 
 import com.superhero.superserummod.client.AbilityHud;
+import com.superhero.superserummod.client.FlightController;
+import com.superhero.superserummod.client.FlightPose;
 import com.superhero.superserummod.client.ModKeyMappings;
 import com.superhero.superserummod.client.PowerKeyHandler;
 import com.superhero.superserummod.client.renderer.HydraulicPressRenderer;
@@ -41,6 +43,11 @@ public class SuperSerumModClient {
     modEventBus.addListener(ModKeyMappings::register);
     modEventBus.addListener(SuperSerumModClient::registerGuiLayers);
     NeoForge.EVENT_BUS.addListener(PowerKeyHandler::onClientTick);
+    NeoForge.EVENT_BUS.addListener(FlightController::onPlayerTick);
+    NeoForge.EVENT_BUS.addListener(FlightController::onComputeFov);
+    NeoForge.EVENT_BUS.addListener(FlightPose::onClientTick);
+    NeoForge.EVENT_BUS.addListener(FlightPose::onRenderPre);
+    NeoForge.EVENT_BUS.addListener(FlightPose::onRenderPost);
   }
 
   private static void registerScreens(RegisterMenuScreensEvent event) {

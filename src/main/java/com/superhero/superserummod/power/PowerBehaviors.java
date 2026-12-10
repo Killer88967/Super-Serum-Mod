@@ -1,12 +1,12 @@
 package com.superhero.superserummod.power;
 
+import com.superhero.superserummod.power.behavior.FlightBehavior;
 import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
 public final class PowerBehaviors {
-
   private static final Map<Power, PowerBehavior> BEHAVIORS = new EnumMap<>(
     Power.class
   );
@@ -16,6 +16,7 @@ public final class PowerBehaviors {
     for (Power power : Power.values()) {
       BEHAVIORS.put(power, new DebugBehavior(power));
     }
+    BEHAVIORS.put(Power.FLIGHT, new FlightBehavior());
   }
 
   private PowerBehaviors() {}

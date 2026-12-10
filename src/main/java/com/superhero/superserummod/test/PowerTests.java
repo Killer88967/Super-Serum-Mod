@@ -3,10 +3,14 @@ package com.superhero.superserummod.test;
 import com.superhero.superserummod.SuperSerumMod;
 import com.superhero.superserummod.power.PlayerPowers;
 import com.superhero.superserummod.power.Power;
+import com.superhero.superserummod.power.PowerActivation;
+import com.superhero.superserummod.registry.ModAttachments;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.GameType;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -112,6 +116,30 @@ public final class PowerTests {
     helper.assertTrue(
       !loaded.isActive(Power.FLIGHT),
       "Active state should not be saved"
+    );
+    helper.succeed();
+  }
+
+  @GameTest(template = "empty")
+  public static void flightAllowsFloatingAndCleansUp(GameTestHelper helper) {
+    ServerPlayer player = helper.makeMockServerPlayerInLevel(); // deprecated: patch soon
+    player.setGameMode(GameType.SURVIVAL);
+    player.getData(ModAttachments.POWERS).grant(Power.FLIGHT);
+
+    PowerActivation.setActive(player, Power.FLIGHT, true);
+    helper.assertTrue(
+      player.getAbilities().mayfly, // deprecated: patch soon
+      "Flight should allow floating"
+    );
+
+    PowerActivation.setActive(player, Power.FLIGHT, false);
+    helper.assertTrue(
+      !player.getAbilities().mayfly, // deprecated: patch soon
+      "Turning flight off should remove it in survival"
+    );
+    helper.assertTrue(
+      !player.getAbilities().flying,
+      "Should not be left in vanilla flight"
     );
     helper.succeed();
   }
