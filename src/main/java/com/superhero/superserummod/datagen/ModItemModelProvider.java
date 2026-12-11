@@ -27,6 +27,9 @@ public class ModItemModelProvider extends ItemModelProvider {
     basicItem(ModItems.MACHINE_CASING.get());
     basicItem(ModItems.SUPERIUM_CIRCUIT.get());
     basicItem(ModItems.GLASS_VIAL.get());
+    basicItem(ModItems.SUPERIUM_SERUM.get());
+    basicItem(ModItems.NEUTRALIZER_SERUM.get());
+    basicItem(ModItems.INJECTOR.get());
 
     withExistingParent(
       ModItems.SUPERIUM_SOLUTION_BUCKET.getId().getPath(),

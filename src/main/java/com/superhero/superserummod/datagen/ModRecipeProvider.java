@@ -110,6 +110,16 @@ public class ModRecipeProvider extends RecipeProvider {
       .unlockedBy(getHasName(Items.GLASS_PANE), has(Items.GLASS_PANE))
       .save(output);
 
+    ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.INJECTOR)
+      .pattern("  N")
+      .pattern(" V ")
+      .pattern("I  ")
+      .define('N', Items.IRON_NUGGET)
+      .define('V', ModItems.GLASS_VIAL)
+      .define('I', Items.IRON_INGOT)
+      .unlockedBy(getHasName(ModItems.GLASS_VIAL), has(ModItems.GLASS_VIAL))
+      .save(output);
+
     // ---- machinery ----
     ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.HYDRAULIC_PRESS)
       .pattern(" P ")

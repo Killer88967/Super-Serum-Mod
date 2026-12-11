@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "N": {
+      "item": "minecraft:iron_nugget"
+    },
+    "V": {
+      "item": "superserummod:glass_vial"
+    }
+  },
+  "pattern": [
+    "  N",
+    " V ",
+    "I  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "superserummod:injector"
+  }
+}

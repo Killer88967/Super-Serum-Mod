@@ -1,6 +1,8 @@
 package com.superhero.superserummod.registry;
 
 import com.superhero.superserummod.SuperSerumMod;
+import com.superhero.superserummod.item.SerumItem;
+import com.superhero.superserummod.power.Power;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -21,7 +23,15 @@ public final class ModCreativeTabs {
         .withTabsBefore(CreativeModeTabs.COMBAT)
         .icon(() -> new ItemStack(ModItems.REFINED_SUPERIUM.get()))
         .displayItems((params, output) ->
-          ModItems.ITEMS.getEntries().forEach(item -> output.accept(item.get()))
+          ModItems.ITEMS.getEntries().forEach(item -> {
+            if (item.get() == ModItems.SUPERIUM_SERUM.get()) {
+              for (Power power : Power.values()) {
+                output.accept(SerumItem.create(power));
+              }
+            } else {
+              output.accept(item.get());
+            }
+          })
         )
         .build()
     );

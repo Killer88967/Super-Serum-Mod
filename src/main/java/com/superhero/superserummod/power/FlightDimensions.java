@@ -1,8 +1,6 @@
 package com.superhero.superserummod.power;
 
 import com.superhero.superserummod.registry.ModAttachments;
-import java.util.Map;
-import java.util.WeakHashMap;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.event.entity.EntityEvent;
@@ -18,9 +16,6 @@ public final class FlightDimensions {
   private static final EntityDimensions FLIGHT_DIMENSIONS =
     EntityDimensions.scalable(0.9F, 0.9F);
 
-  private static final Map<Player, Boolean> LAST_FLIGHT_STATE =
-    new WeakHashMap<>();
-
   private FlightDimensions() {}
 
   public static void onPlayerTick(PlayerTickEvent.Post event) {
@@ -29,7 +24,7 @@ public final class FlightDimensions {
       return;
     }
     boolean hasFlightSize =
-      Math.abs(player.getBbHeight() - FLIGHT_DIMENSIONS.height()) > 1.0E-3F;
+      Math.abs(player.getBbHeight() - FLIGHT_DIMENSIONS.height()) < 1.0E-3F;
     if (isFlying(player) != hasFlightSize) {
       player.refreshDimensions();
     }

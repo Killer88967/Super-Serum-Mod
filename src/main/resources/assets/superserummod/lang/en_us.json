@@ -28,6 +28,10 @@
   "item.superserummod.machine_casing": "Machine Casing",
   "item.superserummod.superium_circuit": "Superium Circuit",
   "item.superserummod.glass_vial": "Glass Vial",
+  "item.superserummod.superium_serum": "Superium Serum",
+  "item.superserummod.superium_serum.with_power": "%s Serum",
+  "item.superserummod.neutralizer_serum": "Neutralizer Serum",
+  "item.superserummod.injector": "Injector",
 
   "gui.superserummod.mixer.water": "Water: %s / %s mB",
   "gui.superserummod.mixer.solution": "Superium Solution: %s / %s mB",
@@ -37,9 +41,16 @@
   "key.superserummod.ability_1": "Ability Slot 1",
   "key.superserummod.ability_2": "Ability Slot 2",
   "key.superserummod.ability_3": "Ability Slot 3",
+  "tooltip.superserummod.serum": "Inject with an Injector (serum in offhand)",
 
   "message.superserummod.power_on": "%s ON",
   "message.superserummod.power_off": "%s OFF",
   "message.superserummod.charging": "Charging %s...",
-  "message.superserummod.released": "%s released at %s%% charge"
+  "message.superserummod.released": "%s released at %s%% charge",
+  "message.superserummod.injector.no_serum": "Hold a serum in your offhand",
+  "message.superserummod.serum.gained": "You gained %s!",
+  "message.superserummod.serum.already_have": "You already have %s",
+  "message.superserummod.serum.botched": "The serum was unstable...",
+  "message.superserummod.serum.overload": "Serum Overload! Your body rejects it",
+  "message.superserummod.serum.neutralized": "Your powers fade away"
 }

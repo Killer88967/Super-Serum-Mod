@@ -7,6 +7,7 @@ import com.superhero.superserummod.registry.ModAttachments;
 import com.superhero.superserummod.registry.ModBlockEntities;
 import com.superhero.superserummod.registry.ModBlocks;
 import com.superhero.superserummod.registry.ModCreativeTabs;
+import com.superhero.superserummod.registry.ModDataComponents;
 import com.superhero.superserummod.registry.ModFluids;
 import com.superhero.superserummod.registry.ModItems;
 import com.superhero.superserummod.registry.ModMenuTypes;
@@ -30,6 +31,7 @@ public class SuperSerumMod {
     ModFluids.register(modEventBus);
     ModRecipes.register(modEventBus);
     ModCreativeTabs.register(modEventBus);
+    ModDataComponents.register(modEventBus);
     modEventBus.addListener(ModNetworking::register);
     modEventBus.addListener(ModBlockEntities::registerCapabilities);
     NeoForge.EVENT_BUS.addListener(FlightDimensions::onPlayerTick);
