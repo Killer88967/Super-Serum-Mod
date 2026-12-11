@@ -2,6 +2,7 @@ package com.superhero.superserummod;
 
 import com.mojang.logging.LogUtils;
 import com.superhero.superserummod.network.ModNetworking;
+import com.superhero.superserummod.power.FlightDimensions;
 import com.superhero.superserummod.registry.ModAttachments;
 import com.superhero.superserummod.registry.ModBlockEntities;
 import com.superhero.superserummod.registry.ModBlocks;
@@ -12,11 +13,11 @@ import com.superhero.superserummod.registry.ModMenuTypes;
 import com.superhero.superserummod.registry.ModRecipes;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
 import org.slf4j.Logger;
 
 @Mod(SuperSerumMod.MODID)
 public class SuperSerumMod {
-
   public static final String MODID = "superserummod";
   public static final Logger LOGGER = LogUtils.getLogger();
 
@@ -31,5 +32,7 @@ public class SuperSerumMod {
     ModCreativeTabs.register(modEventBus);
     modEventBus.addListener(ModNetworking::register);
     modEventBus.addListener(ModBlockEntities::registerCapabilities);
+    NeoForge.EVENT_BUS.addListener(FlightDimensions::onPlayerTick);
+    NeoForge.EVENT_BUS.addListener(FlightDimensions::onEntitySize);
   }
 }

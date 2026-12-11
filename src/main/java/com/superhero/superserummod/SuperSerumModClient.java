@@ -6,6 +6,7 @@ import com.superhero.superserummod.client.FlightPose;
 import com.superhero.superserummod.client.ModKeyMappings;
 import com.superhero.superserummod.client.PowerKeyHandler;
 import com.superhero.superserummod.client.renderer.HydraulicPressRenderer;
+import com.superhero.superserummod.client.renderer.SonicBoomRenderer;
 import com.superhero.superserummod.registry.ModBlockEntities;
 import com.superhero.superserummod.registry.ModFluids;
 import com.superhero.superserummod.registry.ModItems;
@@ -43,15 +44,20 @@ public class SuperSerumModClient {
     modEventBus.addListener(SuperSerumModClient::registerItemColors);
     modEventBus.addListener(ModKeyMappings::register);
     modEventBus.addListener(SuperSerumModClient::registerGuiLayers);
+
     NeoForge.EVENT_BUS.addListener(PowerKeyHandler::onClientTick);
     NeoForge.EVENT_BUS.addListener(FlightController::onPlayerTick);
     NeoForge.EVENT_BUS.addListener(FlightController::onComputeFov);
     NeoForge.EVENT_BUS.addListener(FlightPose::onClientTick);
+
     NeoForge.EVENT_BUS.addListener(
       EventPriority.LOWEST,
       FlightPose::onRenderPre
     );
     NeoForge.EVENT_BUS.addListener(FlightPose::onRenderPost);
+
+    // Continuous vapor cone and initial sonic-boom shockwave.
+    NeoForge.EVENT_BUS.addListener(SonicBoomRenderer::onRenderLevelStage);
   }
 
   private static void registerScreens(RegisterMenuScreensEvent event) {
@@ -73,11 +79,10 @@ public class SuperSerumModClient {
   }
 
   private static void registerModels(ModelEvent.RegisterAdditional event) {
-    event.register(HydraulicPressRenderer.HEAD_MODEL); // not used by any blockstate, so load it manually
+    event.register(HydraulicPressRenderer.HEAD_MODEL);
   }
 
   private static void clientSetup(FMLClientSetupEvent event) {
-    // see-through like water
     ItemBlockRenderTypes.setRenderLayer(
       ModFluids.SUPERIUM_SOLUTION.get(),
       RenderType.translucent()
@@ -95,8 +100,10 @@ public class SuperSerumModClient {
       new IClientFluidTypeExtensions() {
         private final ResourceLocation still =
           ResourceLocation.withDefaultNamespace("block/water_still");
+
         private final ResourceLocation flowing =
           ResourceLocation.withDefaultNamespace("block/water_flow");
+
         private final ResourceLocation overlay =
           ResourceLocation.withDefaultNamespace("block/water_overlay");
 
@@ -127,7 +134,6 @@ public class SuperSerumModClient {
   private static void registerItemColors(
     RegisterColorHandlersEvent.Item event
   ) {
-    // tints the fluid inside the dynamic bucket model
     event.register(
       new DynamicFluidContainerModel.Colors(),
       ModItems.SUPERIUM_SOLUTION_BUCKET.get()
