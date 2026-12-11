@@ -1,4 +1,3 @@
-
 package com.superhero.superserummod.power;
 
 import com.superhero.superserummod.registry.ModAttachments;
@@ -16,26 +15,22 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * a shorter, wider collision box without changing their rendered pose.
  */
 public final class FlightDimensions {
-
   private static final EntityDimensions FLIGHT_DIMENSIONS =
-          EntityDimensions.scalable(0.9F, 0.9F);
+    EntityDimensions.scalable(0.9F, 0.9F);
 
   private static final Map<Player, Boolean> LAST_FLIGHT_STATE =
-          new WeakHashMap<>();
+    new WeakHashMap<>();
 
   private FlightDimensions() {}
 
   public static void onPlayerTick(PlayerTickEvent.Post event) {
     Player player = event.getEntity();
-
     if (!player.isAddedToLevel()) {
       return;
     }
-
-    boolean flying = isFlying(player);
-    Boolean previous = LAST_FLIGHT_STATE.put(player, flying);
-
-    if (previous == null || previous != flying) {
+    boolean hasFlightSize =
+      Math.abs(player.getBbHeight() - FLIGHT_DIMENSIONS.height()) > 1.0E-3F;
+    if (isFlying(player) != hasFlightSize) {
       player.refreshDimensions();
     }
   }
@@ -54,10 +49,10 @@ public final class FlightDimensions {
 
   private static boolean isFlying(Player player) {
     return (
-            player.getData(ModAttachments.POWERS).isActive(Power.FLIGHT) &&
-                    !player.isSpectator() &&
-                    !player.isPassenger() &&
-                    !player.isFallFlying()
+      player.getData(ModAttachments.POWERS).isActive(Power.FLIGHT) &&
+      !player.isSpectator() &&
+      !player.isPassenger() &&
+      !player.isFallFlying()
     );
   }
 }

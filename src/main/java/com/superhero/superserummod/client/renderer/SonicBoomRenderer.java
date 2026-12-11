@@ -58,6 +58,7 @@ public final class SonicBoomRenderer {
     }
 
     PoseStack poseStack = event.getPoseStack();
+    float partial = event.getPartialTick().getGameTimeDeltaPartialTick(true);
     Vec3 cameraPosition = event.getCamera().getPosition();
 
     poseStack.pushPose();
@@ -95,7 +96,7 @@ public final class SonicBoomRenderer {
         continue;
       }
 
-      Vec3 motion = player.getDeltaMovement();
+      Vec3 motion = player.position().subtract(player.xo, player.yo, player.zo);
       double speed = motion.length();
 
       if (speed < RESET_SPEED) {
@@ -116,7 +117,9 @@ public final class SonicBoomRenderer {
           vertices = buffers.getBuffer(renderType);
         }
 
-        Vec3 origin = player.position().add(0, player.getBbHeight() * 0.55, 0);
+        Vec3 origin = player
+          .getPosition(partial)
+          .add(0, player.getBbHeight() * 0.55, 0);
 
         // Continuous vapor cone while above the sonic-speed threshold.
         SonicBoomMesh.renderCone(poseStack, vertices, origin, motion, speed);
@@ -131,10 +134,10 @@ public final class SonicBoomRenderer {
             vertices = buffers.getBuffer(renderType);
           }
 
-          float progress = age / (float) SHOCKWAVE_DURATION;
+          float progress = (age + partial) / SHOCKWAVE_DURATION;
 
           Vec3 origin = player
-            .position()
+            .getPosition(partial)
             .add(0, player.getBbHeight() * 0.55, 0);
 
           SonicBoomMesh.renderShockwave(

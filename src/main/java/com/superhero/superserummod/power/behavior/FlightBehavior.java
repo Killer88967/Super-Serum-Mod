@@ -48,10 +48,6 @@ public final class FlightBehavior implements PowerBehavior {
   public void tickServer(ServerPlayer player) {
     player.resetFallDistance();
 
-    if (!player.getAbilities().mayfly) {
-      setMayFly(player, true);
-    }
-
     Vec3 motion = player.getKnownMovement();
     double speed = motion.length();
 

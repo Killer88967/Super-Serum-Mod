@@ -128,10 +128,16 @@ public final class SonicBoomMesh {
     Vec3 d,
     int alpha
   ) {
+    // front
     emitVertex(vertices, pose, a, alpha);
     emitVertex(vertices, pose, b, alpha);
     emitVertex(vertices, pose, c, alpha);
     emitVertex(vertices, pose, d, alpha);
+    // back (lightning render type culls back faces)
+    emitVertex(vertices, pose, d, alpha);
+    emitVertex(vertices, pose, c, alpha);
+    emitVertex(vertices, pose, b, alpha);
+    emitVertex(vertices, pose, a, alpha);
   }
 
   private static void emitVertex(

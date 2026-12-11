@@ -44,19 +44,15 @@ public class SuperSerumModClient {
     modEventBus.addListener(SuperSerumModClient::registerItemColors);
     modEventBus.addListener(ModKeyMappings::register);
     modEventBus.addListener(SuperSerumModClient::registerGuiLayers);
-
     NeoForge.EVENT_BUS.addListener(PowerKeyHandler::onClientTick);
     NeoForge.EVENT_BUS.addListener(FlightController::onPlayerTick);
     NeoForge.EVENT_BUS.addListener(FlightController::onComputeFov);
     NeoForge.EVENT_BUS.addListener(FlightPose::onClientTick);
-
     NeoForge.EVENT_BUS.addListener(
       EventPriority.LOWEST,
       FlightPose::onRenderPre
     );
     NeoForge.EVENT_BUS.addListener(FlightPose::onRenderPost);
-
-    // Continuous vapor cone and initial sonic-boom shockwave.
     NeoForge.EVENT_BUS.addListener(SonicBoomRenderer::onRenderLevelStage);
   }
 
