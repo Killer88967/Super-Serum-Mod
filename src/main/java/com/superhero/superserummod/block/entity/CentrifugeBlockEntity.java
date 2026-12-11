@@ -1,6 +1,7 @@
 package com.superhero.superserummod.block.entity;
 
 import com.superhero.superserummod.component.SerumContents;
+import com.superhero.superserummod.menu.CentrifugeMenu;
 import com.superhero.superserummod.recipe.CentrifugingInput;
 import com.superhero.superserummod.recipe.CentrifugingRecipe;
 import com.superhero.superserummod.registry.ModBlockEntities;
@@ -152,6 +153,6 @@ public class CentrifugeBlockEntity
     Inventory inventory,
     Player player
   ) {
-    return null; // TODO: CentrifugeMenu soon
+    return new CentrifugeMenu(id, inventory, this, data);
   }
 }

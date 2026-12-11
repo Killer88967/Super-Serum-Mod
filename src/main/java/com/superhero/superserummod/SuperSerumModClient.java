@@ -11,6 +11,7 @@ import com.superhero.superserummod.registry.ModBlockEntities;
 import com.superhero.superserummod.registry.ModFluids;
 import com.superhero.superserummod.registry.ModItems;
 import com.superhero.superserummod.registry.ModMenuTypes;
+import com.superhero.superserummod.screen.CentrifugeScreen;
 import com.superhero.superserummod.screen.CrystallizerScreen;
 import com.superhero.superserummod.screen.HydraulicPressScreen;
 import com.superhero.superserummod.screen.MixerScreen;
@@ -63,6 +64,7 @@ public class SuperSerumModClient {
     );
     event.register(ModMenuTypes.MIXER.get(), MixerScreen::new);
     event.register(ModMenuTypes.CRYSTALLIZER.get(), CrystallizerScreen::new);
+    event.register(ModMenuTypes.CENTRIFUGE.get(), CentrifugeScreen::new);
   }
 
   private static void registerRenderers(

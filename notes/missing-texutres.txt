@@ -157,3 +157,42 @@ It spins vials of Refined Superium to make the serums.
 
 textures/gui/centrifuge.png - layout notes will follow once the
                               machine's slots are decided
+
+==============================================
+CENTRIFUGE GUI - textures/gui/centrifuge.png
+==============================================
+
+Canvas: 256 x 256 PNG (same setup as the other machine GUIs)
+
+1. BACKGROUND PANEL
+   - Size: 176 x 166
+   - Position on canvas: (0, 0)
+
+   Slot positions (top-left of the 16x16 item area,
+   draw the slot border 1px outside this):
+     Refined Superium slot . (38, 17)   [three input slots in a row]
+     Glass Vial slot ....... (56, 17)
+     Modifier slot ......... (74, 17)
+     Fuel slot ............. (56, 53)
+     Output slot ........... (134, 35)  [big furnace-style output slot]
+     Player inventory ...... starts at (8, 84), 9 x 3 grid, 18px spacing
+     Hotbar ................ starts at (8, 142), 9 slots, 18px spacing
+
+   Text the game draws on top (leave this space clear):
+     Title "Centrifuge" .... centered at y = 6
+     "Inventory" label ..... (8, 72)
+
+   Leave these spots EMPTY or draw the "off" versions there:
+     Flame area ..... (56, 36), 14 x 14   (between the vial and fuel slot)
+     Arrow area ..... (98, 34), 24 x 17   (points at the output slot)
+
+   Nice touches: faint icons inside the empty input slots
+   (a crystal, a vial, a "?" for the modifier), and the
+   left side (8-30, 30-70) is free for a rotor/vial drawing.
+
+2. FLAME SPRITE ........ 14 x 14 at (176, 0), fills bottom up, draw fully lit
+3. PROGRESS ARROW ...... 24 x 17 at (176, 14), fills left to right, draw complete
+
+   Sprites 2-3 can be copied straight from the press GUI.
+
+Everything else on the canvas is unused, leave it transparent.

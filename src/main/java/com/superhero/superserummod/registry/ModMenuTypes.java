@@ -1,6 +1,7 @@
 package com.superhero.superserummod.registry;
 
 import com.superhero.superserummod.SuperSerumMod;
+import com.superhero.superserummod.menu.CentrifugeMenu;
 import com.superhero.superserummod.menu.CrystallizerMenu;
 import com.superhero.superserummod.menu.HydraulicPressMenu;
 import com.superhero.superserummod.menu.MixerMenu;
@@ -30,6 +31,13 @@ public final class ModMenuTypes {
     MenuType<CrystallizerMenu>
   > CRYSTALLIZER = MENUS.register("crystallizer", () ->
     IMenuTypeExtension.create(CrystallizerMenu::new)
+  );
+
+  public static final DeferredHolder<
+    MenuType<?>,
+    MenuType<CentrifugeMenu>
+  > CENTRIFUGE = MENUS.register("centrifuge", () ->
+    IMenuTypeExtension.create(CentrifugeMenu::new)
   );
 
   private ModMenuTypes() {}
