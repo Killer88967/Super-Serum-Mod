@@ -174,9 +174,10 @@ public final class FlightPose {
     model.rightArm.yRot = 0f;
     model.leftArm.yRot = 0f;
 
-    // launch: wind-up (arms swing back), then right fist raised overhead
+    // take-off wind-up, take-off launch, supersonic coil
     if (player == Minecraft.getInstance().player) {
       float windup = FlightController.windupProgress(partial);
+      float coil = FlightController.coilProgress(partial);
       if (windup > 0f) {
         model.rightArm.xRot = 0.8f * windup;
         model.leftArm.xRot = 0.8f * windup;
@@ -185,6 +186,14 @@ public final class FlightPose {
         model.rightArm.zRot = 0.1f;
         model.leftArm.xRot = 0.1f;
         model.leftArm.zRot = -0.1f;
+      } else if (coil > 0f) {
+        // pull both arms back and tuck the legs, about to burst forward
+        model.rightArm.xRot = Mth.lerp(coil, model.rightArm.xRot, 1.2f);
+        model.leftArm.xRot = Mth.lerp(coil, model.leftArm.xRot, 1.2f);
+        model.rightArm.zRot = 0.35f * coil;
+        model.leftArm.zRot = -0.35f * coil;
+        model.rightLeg.xRot = -0.4f * coil;
+        model.leftLeg.xRot = -0.4f * coil;
       }
     }
 

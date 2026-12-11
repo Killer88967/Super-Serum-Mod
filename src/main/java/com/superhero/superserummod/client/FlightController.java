@@ -14,20 +14,31 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 public final class FlightController {
   // ---- tuning (blocks per tick, 1 b/t = 20 m/s) ----
   private static final double CRUISE_SPEED = 0.6;
-  private static final double SPRINT_SPEED = 2.4;
+  private static final double SUPERSONIC_SPEED = 2.6; // above the 2.0 boom threshold
   private static final double VERTICAL_SPEED = 0.45;
   private static final double CRUISE_ACCEL = 0.18;
-  private static final double SPRINT_ACCEL = 0.05; // slow ramp, sprint speed builds up
+  private static final double SUPERSONIC_STEER = 0.25; // how quickly you turn while supersonic
+  private static final double SLOWDOWN_ACCEL = 0.1; // supersonic -> cruise after letting go of sprint
   private static final double HOVER_BRAKE = 0.2;
   private static final double HOVER_BOB = 0.03;
   private static final double LAUNCH_SPEED = 1.3;
-  private static final int WINDUP_TICKS = 4; // crouch before launching
+  private static final int WINDUP_TICKS = 4; // crouch before taking off
   private static final int LAUNCH_TICKS = 8;
-  private static final float MAX_FOV_BOOST = 0.25f;
+  private static final int COIL_TICKS = 4; // pull back before the supersonic burst
+  private static final float MAX_FOV_BOOST = 0.3f;
+
+  // vanilla still applies air drag after our velocity is used
+  private static final double AIR_DRAG = 0.91;
+  private static final double VERTICAL_DRAG = 0.98;
+  private static final double EXTERNAL_CHANGE = 0.08; // bigger difference = wall hit, knockback, etc.
 
   private static boolean wasFlying;
+  private static boolean wasSprinting;
+  private static boolean supersonic;
   private static int windupTicks;
   private static int launchTicks;
+  private static int coilTicks;
+  private static Vec3 velocity = Vec3.ZERO; // our own velocity, so vanilla drag can't eat it
   private static double currentSpeed;
 
   private FlightController() {}
@@ -47,6 +58,10 @@ public final class FlightController {
       player.setNoGravity(flying);
       windupTicks = flying && player.onGround() ? WINDUP_TICKS : 0;
       launchTicks = 0;
+      coilTicks = 0;
+      supersonic = false;
+      wasSprinting = false;
+      velocity = player.getDeltaMovement();
       currentSpeed = 0;
     }
     if (!flying) {
@@ -61,29 +76,27 @@ public final class FlightController {
     player.setNoGravity(true);
     player.resetFallDistance();
 
-    Vec3 velocity = player.getDeltaMovement();
+    syncWithWorld(player);
 
-    // wind-up: hold still in a crouch, then launch
+    // ---- take-off: crouch, then launch upward ----
     if (windupTicks > 0) {
       windupTicks--;
-      player.setDeltaMovement(Vec3.ZERO);
+      velocity = Vec3.ZERO;
       if (windupTicks == 0) {
         launchTicks = LAUNCH_TICKS;
       }
-      currentSpeed = 0;
+      apply(player);
       return;
     }
-
-    // launch: a strong upward burst that eases off, no steering for a moment
     if (launchTicks > 0) {
       boolean firstTick = launchTicks == LAUNCH_TICKS;
       launchTicks--;
-      player.setDeltaMovement(
+      velocity = new Vec3(
         velocity.x * 0.8,
         firstTick ? LAUNCH_SPEED : velocity.y * 0.9,
         velocity.z * 0.8
       );
-      currentSpeed = player.getDeltaMovement().length();
+      apply(player);
       return;
     }
 
@@ -93,14 +106,38 @@ public final class FlightController {
     boolean moving = forward != 0 || strafe != 0;
     boolean sprinting =
       forward > 0 && Minecraft.getInstance().options.keySprint.isDown();
-
     double vertical =
       (input.jumping ? VERTICAL_SPEED : 0) -
       (input.shiftKeyDown ? VERTICAL_SPEED : 0);
 
+    // ---- supersonic burst: sprint pressed -> coil -> instant supersonic ----
+    if (sprinting && !wasSprinting && !supersonic) {
+      coilTicks = COIL_TICKS;
+    }
+    if (!sprinting) {
+      coilTicks = 0;
+      supersonic = false;
+    }
+    wasSprinting = sprinting;
+
+    if (coilTicks > 0) {
+      coilTicks--;
+      velocity = velocity.scale(0.5); // brake hard while pulling back
+      if (coilTicks == 0) {
+        supersonic = true;
+        velocity = player.getLookAngle().scale(SUPERSONIC_SPEED); // instant - crosses the boom threshold
+      }
+      apply(player);
+      return;
+    }
+
+    // ---- normal flight ----
     Vec3 target;
     double accel;
-    if (moving) {
+    if (supersonic) {
+      target = player.getLookAngle().scale(SUPERSONIC_SPEED);
+      accel = SUPERSONIC_STEER;
+    } else if (moving) {
       // forward follows where you look (including up/down), strafe stays level
       float yaw = player.getYRot() * Mth.DEG_TO_RAD;
       Vec3 left = new Vec3(Math.cos(yaw), 0, Math.sin(yaw));
@@ -109,9 +146,9 @@ public final class FlightController {
         .scale(forward)
         .add(left.scale(strafe))
         .normalize();
-      double speed = sprinting ? SPRINT_SPEED : CRUISE_SPEED;
-      target = dir.scale(speed).add(0, vertical, 0);
-      accel = sprinting ? SPRINT_ACCEL : CRUISE_ACCEL;
+      target = dir.scale(CRUISE_SPEED).add(0, vertical, 0);
+      accel =
+        velocity.length() > CRUISE_SPEED * 1.2 ? SLOWDOWN_ACCEL : CRUISE_ACCEL;
     } else {
       // hover: brake to a stop and gently bob
       double bob = Math.sin(player.tickCount * 0.15) * HOVER_BOB;
@@ -119,12 +156,31 @@ public final class FlightController {
       accel = HOVER_BRAKE;
     }
 
-    Vec3 next = velocity.add(target.subtract(velocity).scale(accel));
-    player.setDeltaMovement(next);
-    currentSpeed = next.length();
+    velocity = velocity.add(target.subtract(velocity).scale(accel));
+    apply(player);
   }
 
-  /** 0..1 through the crouch wind-up, 0 when not winding up */
+  /**
+   * If the world changed our velocity in ways other than normal air drag (hit a wall, the ground,
+   * knockback, explosions), use the real velocity instead of ours.
+   */
+  private static void syncWithWorld(LocalPlayer player) {
+    Vec3 expected = new Vec3(
+      velocity.x * AIR_DRAG,
+      velocity.y * VERTICAL_DRAG,
+      velocity.z * AIR_DRAG
+    );
+    if (player.getDeltaMovement().distanceTo(expected) > EXTERNAL_CHANGE) {
+      velocity = player.getDeltaMovement();
+    }
+  }
+
+  private static void apply(LocalPlayer player) {
+    player.setDeltaMovement(velocity);
+    currentSpeed = velocity.length();
+  }
+
+  /** 0..1 through the take-off crouch, 0 when not winding up */
   public static float windupProgress(float partialTick) {
     return windupTicks > 0
       ? Mth.clamp(1f - (windupTicks - partialTick) / WINDUP_TICKS, 0f, 1f)
@@ -135,11 +191,22 @@ public final class FlightController {
     return launchTicks > 0;
   }
 
+  /** 0..1 through the pull-back before a supersonic burst, 0 otherwise */
+  public static float coilProgress(float partialTick) {
+    return coilTicks > 0
+      ? Mth.clamp(1f - (coilTicks - partialTick) / COIL_TICKS, 0f, 1f)
+      : 0f;
+  }
+
+  public static boolean isSupersonic() {
+    return wasFlying && supersonic;
+  }
+
   /** Widens the view as you speed up past cruise speed */
   public static void onComputeFov(ComputeFovModifierEvent event) {
     if (wasFlying && currentSpeed > CRUISE_SPEED) {
       float t = (float) Math.min(
-        (currentSpeed - CRUISE_SPEED) / (SPRINT_SPEED - CRUISE_SPEED),
+        (currentSpeed - CRUISE_SPEED) / (SUPERSONIC_SPEED - CRUISE_SPEED),
         1.0
       );
       event.setNewFovModifier(
