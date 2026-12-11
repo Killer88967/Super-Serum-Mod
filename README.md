@@ -36,7 +36,7 @@ Click the picture to watch the test (2:14): mining Superium Ore, the Hydraulic P
         </tr>
         <tr>
           <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/smooth_stone.png" width="32" alt="Smooth Stone" title="Smooth Stone"></td>
-          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/furnace.png" width="32" alt="Furnace" title="Furnace"></td>
+          <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/furnace_front.png" width="32" alt="Furnace" title="Furnace"></td>
           <td><img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.1/assets/minecraft/textures/block/smooth_stone.png" width="32" alt="Smooth Stone" title="Smooth Stone"></td>
         </tr>
       </table>
