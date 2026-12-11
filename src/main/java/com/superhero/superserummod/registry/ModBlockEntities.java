@@ -1,6 +1,7 @@
 package com.superhero.superserummod.registry;
 
 import com.superhero.superserummod.SuperSerumMod;
+import com.superhero.superserummod.block.entity.CentrifugeBlockEntity;
 import com.superhero.superserummod.block.entity.CrystallizerBlockEntity;
 import com.superhero.superserummod.block.entity.HydraulicPressBlockEntity;
 import com.superhero.superserummod.block.entity.MixerBlockEntity;
@@ -46,6 +47,16 @@ public final class ModBlockEntities {
     ).build(null)
   );
 
+  public static final DeferredHolder<
+    BlockEntityType<?>,
+    BlockEntityType<CentrifugeBlockEntity>
+  > CENTRIFUGE = BLOCK_ENTITIES.register("centrifuge", () ->
+    BlockEntityType.Builder.of(
+      CentrifugeBlockEntity::new,
+      ModBlocks.CENTRIFUGE.get()
+    ).build(null)
+  );
+
   private ModBlockEntities() {}
 
   public static void register(IEventBus bus) {
@@ -67,6 +78,11 @@ public final class ModBlockEntities {
       Capabilities.ItemHandler.BLOCK,
       CRYSTALLIZER.get(),
       CrystallizerBlockEntity::getItemHandler
+    );
+    event.registerBlockEntity(
+      Capabilities.ItemHandler.BLOCK,
+      CENTRIFUGE.get(),
+      CentrifugeBlockEntity::getItemHandler
     );
   }
 }

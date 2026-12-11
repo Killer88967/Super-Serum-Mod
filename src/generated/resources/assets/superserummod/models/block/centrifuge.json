@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "superserummod:block/centrifuge_front",
+    "side": "superserummod:block/centrifuge_side",
+    "top": "superserummod:block/centrifuge_top"
+  }
+}

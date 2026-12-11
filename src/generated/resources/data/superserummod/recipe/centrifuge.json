@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "superserummod:machine_casing"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    },
+    "G": {
+      "item": "superserummod:iron_gear"
+    },
+    "O": {
+      "item": "superserummod:copper_coil"
+    },
+    "S": {
+      "item": "superserummod:superium_circuit"
+    }
+  },
+  "pattern": [
+    " S ",
+    "OCO",
+    "GFG"
+  ],
+  "result": {
+    "count": 1,
+    "id": "superserummod:centrifuge"
+  }
+}

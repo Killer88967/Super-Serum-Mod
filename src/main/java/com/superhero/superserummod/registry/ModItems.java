@@ -45,7 +45,7 @@ public final class ModItems {
     ITEMS.registerItem(
       "superium_serum",
       SerumItem::new,
-      new Item.Properties().stacksTo(16)
+      new Item.Properties().stacksTo(1)
     );
   public static final DeferredItem<Item> NEUTRALIZER_SERUM =
     ITEMS.registerSimpleItem(
@@ -78,6 +78,8 @@ public final class ModItems {
     ITEMS.registerSimpleBlockItem(ModBlocks.MIXER);
   public static final DeferredItem<BlockItem> CRYSTALLIZER =
     ITEMS.registerSimpleBlockItem(ModBlocks.CRYSTALLIZER);
+  public static final DeferredItem<BlockItem> CENTRIFUGE =
+    ITEMS.registerSimpleBlockItem(ModBlocks.CENTRIFUGE);
 
   private ModItems() {}
 

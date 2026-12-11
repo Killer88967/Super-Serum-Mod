@@ -12,6 +12,7 @@
   "block.superserummod.hydraulic_press": "Hydraulic Press",
   "block.superserummod.mixer": "Mixer",
   "block.superserummod.crystallizer": "Crystallizer",
+  "block.superserummod.centrifuge": "Centrifuge",
   "block.superserummod.superium_solution": "Superium Solution",
 
   "fluid_type.superserummod.superium_solution": "Superium Solution",
@@ -41,6 +42,7 @@
   "key.superserummod.ability_1": "Ability Slot 1",
   "key.superserummod.ability_2": "Ability Slot 2",
   "key.superserummod.ability_3": "Ability Slot 3",
+
   "tooltip.superserummod.serum": "Inject with an Injector (serum in offhand)",
 
   "message.superserummod.power_on": "%s ON",

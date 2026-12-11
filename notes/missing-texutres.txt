@@ -101,3 +101,59 @@ textures/block/ (16 x 16, Crystallizer machine):
    crystallizer_top.png     - top face, e.g. vents or a glass dome
 
 textures/gui/crystallizer.png - see the separate Crystallizer GUI notes
+
+=========================================
+SERUM ITEMS - textures/item/
+=========================================
+
+All 16 x 16 PNG, transparent background, vanilla-style pixel art.
+
+1. superium_serum.png - "Superium Serum" (the filled vial)
+   - SAME vial shape as glass_vial.png, but FILLED with liquid
+   - One texture is used for every serum (Flight Serum, Super Speed
+     Serum, etc.) - the code will later tint the liquid a different
+     color for each power
+   - To make tinting possible, split it into TWO files:
+       superium_serum.png ........ the vial only: glass, cap/cork,
+                                   highlights - NO liquid
+       superium_serum_liquid.png . ONLY the liquid, drawn in WHITE /
+                                   LIGHT GREY shades (no color!) -
+                                   the game colors it per power
+   - Both files line up pixel-for-pixel (the liquid sits inside the vial)
+   - Can be animated (bubbles in the liquid) with a .mcmeta,
+     if so animate BOTH files with the same frame count
+
+2. neutralizer_serum.png - "Neutralizer Serum"
+   - Same vial shape again, filled with a pale, milky white/grey liquid
+     (it's made with milk and removes all powers)
+   - This one is a single normal texture, no tinting needed
+   - Should look "calm/clean" compared to the glowing power serums
+
+3. injector.png - "Injector"
+   - A syringe / auto-injector, held diagonally like a tool
+     (needle pointing up-right, like how vanilla swords are angled)
+   - Iron grey body and plunger, small glass window in the middle,
+     thin needle tip
+   - It's held in the main hand while the serum is in the offhand,
+     so it should read clearly as a TOOL, not a potion
+   - Crafted from an iron nugget (needle), glass vial (body) and
+     iron ingot (plunger) - matching that look is a nice touch
+
+
+=========================================
+CENTRIFUGE - textures/block/
+=========================================
+
+16 x 16, same machine style as the press / mixer / crystallizer.
+It spins vials of Refined Superium to make the serums.
+
+   centrifuge_side.png    - machine side, matching the other machines
+   centrifuge_front.png   - front face, e.g. a round window showing
+                            spinning vials (great candidate for an
+                            animated texture with a .mcmeta, like
+                            mixer_front - e.g. 8 frames of rotation)
+   centrifuge_top.png     - top face, e.g. a round lid / hatch with
+                            bolts, or a glass top showing the rotor
+
+textures/gui/centrifuge.png - layout notes will follow once the
+                              machine's slots are decided

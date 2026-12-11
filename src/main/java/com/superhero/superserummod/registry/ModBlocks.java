@@ -1,6 +1,7 @@
 package com.superhero.superserummod.registry;
 
 import com.superhero.superserummod.SuperSerumMod;
+import com.superhero.superserummod.block.CentrifugeBlock;
 import com.superhero.superserummod.block.CrystallizerBlock;
 import com.superhero.superserummod.block.HydraulicPressBlock;
 import com.superhero.superserummod.block.MixerBlock;
@@ -73,6 +74,19 @@ public final class ModBlocks {
           .sound(SoundType.METAL)
           .noOcclusion()
           .lightLevel(state -> state.getValue(CrystallizerBlock.LIT) ? 13 : 0)
+      )
+    );
+
+  public static final DeferredBlock<CentrifugeBlock> CENTRIFUGE =
+    BLOCKS.register("centrifuge", () ->
+      new CentrifugeBlock(
+        BlockBehaviour.Properties.of()
+          .mapColor(MapColor.METAL)
+          .strength(3.5f)
+          .requiresCorrectToolForDrops()
+          .sound(SoundType.METAL)
+          .noOcclusion()
+          .lightLevel(state -> state.getValue(CentrifugeBlock.LIT) ? 13 : 0)
       )
     );
 

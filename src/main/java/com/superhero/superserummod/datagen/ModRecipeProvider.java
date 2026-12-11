@@ -1,6 +1,9 @@
 package com.superhero.superserummod.datagen;
 
 import com.superhero.superserummod.SuperSerumMod;
+import com.superhero.superserummod.item.SerumItem;
+import com.superhero.superserummod.power.Power;
+import com.superhero.superserummod.recipe.CentrifugingRecipe;
 import com.superhero.superserummod.recipe.CrystallizingRecipe;
 import com.superhero.superserummod.recipe.MixingRecipe;
 import com.superhero.superserummod.recipe.PressingRecipe;
@@ -168,6 +171,64 @@ public class ModRecipeProvider extends RecipeProvider {
       )
       .save(output);
 
+    ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.CENTRIFUGE)
+      .pattern(" S ")
+      .pattern("OCO")
+      .pattern("GFG")
+      .define('S', ModItems.SUPERIUM_CIRCUIT)
+      .define('O', ModItems.COPPER_COIL)
+      .define('C', ModItems.MACHINE_CASING)
+      .define('G', ModItems.IRON_GEAR)
+      .define('F', Items.FURNACE)
+      .unlockedBy(
+        getHasName(ModItems.SUPERIUM_CIRCUIT),
+        has(ModItems.SUPERIUM_CIRCUIT)
+      )
+      .save(output);
+
+    centrifuging(
+      output,
+      "super_speed",
+      Items.SUGAR,
+      SerumItem.create(Power.SUPER_SPEED),
+      0.1f
+    );
+    centrifuging(
+      output,
+      "super_strength",
+      Items.BLAZE_POWDER,
+      SerumItem.create(Power.SUPER_STRENGTH),
+      0.1f
+    );
+    centrifuging(
+      output,
+      "flight",
+      Items.PHANTOM_MEMBRANE,
+      SerumItem.create(Power.FLIGHT),
+      0.1f
+    );
+    centrifuging(
+      output,
+      "super_jump",
+      Items.RABBIT_FOOT,
+      SerumItem.create(Power.SUPER_JUMP),
+      0.1f
+    );
+    centrifuging(
+      output,
+      "laser_eyes",
+      Items.ENDER_EYE,
+      SerumItem.create(Power.LASER_EYES),
+      0.1f
+    );
+    centrifuging(
+      output,
+      "neutralizer",
+      Items.MILK_BUCKET,
+      new ItemStack(ModItems.NEUTRALIZER_SERUM.get()),
+      0f
+    );
+
     ShapelessRecipeBuilder.shapeless(
       RecipeCategory.MISC,
       ModItems.SUPERIUM_CATALYST,
@@ -221,6 +282,30 @@ public class ModRecipeProvider extends RecipeProvider {
         SizedFluidIngredient.of(ModFluids.SUPERIUM_SOLUTION.get(), 250),
         new ItemStack(ModItems.REFINED_SUPERIUM.get()),
         200
+      ),
+      null
+    );
+  }
+
+  private static void centrifuging(
+    RecipeOutput output,
+    String name,
+    ItemLike modifier,
+    ItemStack result,
+    float botchChance
+  ) {
+    output.accept(
+      ResourceLocation.fromNamespaceAndPath(
+        SuperSerumMod.MODID,
+        "centrifuging/" + name
+      ),
+      new CentrifugingRecipe(
+        Ingredient.of(ModItems.REFINED_SUPERIUM),
+        Ingredient.of(ModItems.GLASS_VIAL),
+        Ingredient.of(modifier),
+        result,
+        botchChance,
+        300
       ),
       null
     );

@@ -1,0 +1,21 @@
+{
+  "type": "superserummod:centrifuging",
+  "base": {
+    "item": "superserummod:refined_superium"
+  },
+  "container": {
+    "item": "superserummod:glass_vial"
+  },
+  "modifier": {
+    "item": "minecraft:ender_eye"
+  },
+  "result": {
+    "components": {
+      "superserummod:serum": {
+        "power": "laser_eyes"
+      }
+    },
+    "count": 1,
+    "id": "superserummod:superium_serum"
+  }
+}

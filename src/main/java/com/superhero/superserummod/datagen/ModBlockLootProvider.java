@@ -25,6 +25,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
     dropSelf(ModBlocks.HYDRAULIC_PRESS.get());
     dropSelf(ModBlocks.MIXER.get());
     dropSelf(ModBlocks.CRYSTALLIZER.get());
+    dropSelf(ModBlocks.CENTRIFUGE.get());
   }
 
   @Override

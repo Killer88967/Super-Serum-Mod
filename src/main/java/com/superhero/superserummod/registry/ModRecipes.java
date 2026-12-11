@@ -1,6 +1,7 @@
 package com.superhero.superserummod.registry;
 
 import com.superhero.superserummod.SuperSerumMod;
+import com.superhero.superserummod.recipe.CentrifugingRecipe;
 import com.superhero.superserummod.recipe.CrystallizingRecipe;
 import com.superhero.superserummod.recipe.MixingRecipe;
 import com.superhero.superserummod.recipe.PressingRecipe;
@@ -73,6 +74,26 @@ public final class ModRecipes {
       @Override
       public String toString() {
         return SuperSerumMod.MODID + ":crystallizing";
+      }
+    }
+  );
+
+  public static final DeferredHolder<
+    RecipeSerializer<?>,
+    CentrifugingRecipe.Serializer
+  > CENTRIFUGING_SERIALIZER = SERIALIZERS.register(
+    "centrifuging",
+    CentrifugingRecipe.Serializer::new
+  );
+
+  public static final DeferredHolder<
+    RecipeType<?>,
+    RecipeType<CentrifugingRecipe>
+  > CENTRIFUGING_TYPE = TYPES.register("centrifuging", () ->
+    new RecipeType<CentrifugingRecipe>() {
+      @Override
+      public String toString() {
+        return SuperSerumMod.MODID + ":centrifuging";
       }
     }
   );

@@ -25,7 +25,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
       ModBlocks.DEEPSLATE_SUPERIUM_ORE.get(),
       ModBlocks.HYDRAULIC_PRESS.get(),
       ModBlocks.MIXER.get(),
-      ModBlocks.CRYSTALLIZER.get()
+      ModBlocks.CRYSTALLIZER.get(),
+      ModBlocks.CENTRIFUGE.get()
     );
     tag(BlockTags.NEEDS_IRON_TOOL).add(
       ModBlocks.SUPERIUM_ORE.get(),

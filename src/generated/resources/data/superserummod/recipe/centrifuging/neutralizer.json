@@ -1,0 +1,17 @@
+{
+  "type": "superserummod:centrifuging",
+  "base": {
+    "item": "superserummod:refined_superium"
+  },
+  "botch_chance": 0.0,
+  "container": {
+    "item": "superserummod:glass_vial"
+  },
+  "modifier": {
+    "item": "minecraft:milk_bucket"
+  },
+  "result": {
+    "count": 1,
+    "id": "superserummod:neutralizer_serum"
+  }
+}

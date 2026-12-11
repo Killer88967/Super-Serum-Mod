@@ -28,6 +28,12 @@ public class ModBlockStateProvider extends BlockStateProvider {
       modLoc("block/crystallizer_front"),
       modLoc("block/crystallizer_top")
     );
+    ModelFile centrifuge = models().orientable(
+      "centrifuge",
+      modLoc("block/centrifuge_side"),
+      modLoc("block/centrifuge_front"),
+      modLoc("block/centrifuge_top")
+    );
     cubeWithItem(ModBlocks.SUPERIUM_ORE);
     cubeWithItem(ModBlocks.DEEPSLATE_SUPERIUM_ORE);
     horizontalBlock(ModBlocks.HYDRAULIC_PRESS.get(), press);
@@ -36,6 +42,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
     simpleBlockItem(ModBlocks.MIXER.get(), mixer);
     horizontalBlock(ModBlocks.CRYSTALLIZER.get(), crystallizer);
     simpleBlockItem(ModBlocks.CRYSTALLIZER.get(), crystallizer);
+    horizontalBlock(ModBlocks.CENTRIFUGE.get(), centrifuge);
+    simpleBlockItem(ModBlocks.CENTRIFUGE.get(), centrifuge);
     simpleBlock(
       ModBlocks.SUPERIUM_SOLUTION.get(),
       models()
