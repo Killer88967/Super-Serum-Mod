@@ -4,11 +4,11 @@
   "package": "com.superhero.superserummod.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "PlayerMixin"
+    "PlayerMixin",
+    "LivingEntityMixin"
   ],
   "client": [
-    "PlayerModelMixin",
-    "LivingEntityMixin"
+    "PlayerModelMixin"
   ],
   "injectors": {
     "defaultRequire": 1

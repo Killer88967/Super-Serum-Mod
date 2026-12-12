@@ -17,7 +17,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 
-/** Super Speed: 3x movement and running straight up full blocks */
+/** Super Speed: level-based movement speed (2x-20x) and running straight up full blocks */
 public final class SpeedBehavior implements PowerBehavior {
   // speed multiplier at each level, 1-10
   public static final double[] MULTIPLIERS = {
