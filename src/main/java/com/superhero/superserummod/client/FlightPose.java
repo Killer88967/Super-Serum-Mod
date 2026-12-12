@@ -91,7 +91,8 @@ public final class FlightPose {
         lean * Math.min(motionPitch, 90f) +
         dive * Math.max(motionPitch - 90f, 0f);
       if (small) {
-        tiltTarget = Math.max(tiltTarget, 90f); // lie flat to fit the gap
+        // tucked: point along the direction you're flying (up, level or down), flat when stopped in a tunnel
+        tiltTarget = speed > 0.3f ? motionPitch : Math.max(tiltTarget, 90f);
       }
       float sprintTarget = Math.max(
         smoothstep(SUPERMAN_START, SUPERMAN_FULL, speed),
@@ -105,8 +106,10 @@ public final class FlightPose {
       state.prevSprint = state.sprint;
       state.sprint += (sprintTarget - state.sprint) * 0.2f;
 
-      // rotate around the middle of the hitbox, so the flat body sits inside a 1x1 gap
-      float pivotTarget = small ? player.getBbHeight() * 0.5f : PIVOT;
+      // lying flat: rotate around the middle of the small hitbox. Upright: feet stay at the bottom
+      float half = player.getBbHeight() * 0.5f;
+      float upright = Math.abs(Mth.cos(state.tilt * Mth.DEG_TO_RAD));
+      float pivotTarget = small ? half + (PIVOT - half) * upright : PIVOT;
       state.prevPivot = state.pivot;
       state.pivot += (pivotTarget - state.pivot) * 0.35f;
 

@@ -8,6 +8,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.Input;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.util.Mth;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.ComputeFovModifierEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -33,6 +34,9 @@ public final class FlightController {
   private static final double SMALL_EXIT_SPEED = 0.8;
   private static final double GROUND_CLEARANCE = 0.3; // never touch the ground while flying
   private static final double GROUND_LIFT = 0.12;
+  private static final double SQUEEZE_MIN_SPEED = 0.3; // horizontal speed needed to auto-squeeze
+  private static final int SQUEEZE_HOLD_TICKS = 10; // stay tucked this long after squeezing
+  private static final double GAP_STEP = 0.125;
 
   // vanilla still applies air drag after our velocity is used
   private static final double AIR_DRAG = 0.91;
@@ -43,6 +47,8 @@ public final class FlightController {
   private static boolean wasSprinting;
   private static boolean supersonic;
   private static boolean streamlined;
+  private static int squeezeTicks;
+  private static boolean skipSync; // a line-up nudge isn't a wall hit
   private static int windupTicks;
   private static int launchTicks;
   private static int coilTicks;
@@ -73,6 +79,7 @@ public final class FlightController {
       currentSpeed = 0;
     }
     if (!flying) {
+      squeezeTicks = 0;
       if (streamlined) {
         setStreamlined(player, false);
       }
@@ -176,6 +183,10 @@ public final class FlightController {
    * knockback, explosions), use the real velocity instead of ours.
    */
   private static void syncWithWorld(LocalPlayer player) {
+    if (skipSync) {
+      skipSync = false;
+      return;
+    }
     Vec3 expected = new Vec3(
       velocity.x * AIR_DRAG,
       velocity.y * VERTICAL_DRAG,
@@ -195,14 +206,92 @@ public final class FlightController {
         velocity.z
       );
     }
-    player.setDeltaMovement(velocity);
+
+    Vec3 move = velocity;
+    if (windupTicks == 0 && launchTicks == 0) {
+      Vec3 nudge = squeezeThroughGaps(player);
+      if (nudge != null) {
+        move = nudge; // line up this tick, keep our speed for the next
+        skipSync = true;
+      }
+    }
+    player.setDeltaMovement(move);
     currentSpeed = velocity.length();
 
-    boolean fast =
-      currentSpeed > (streamlined ? SMALL_EXIT_SPEED : SMALL_ENTER_SPEED);
-    if (fast != streamlined) {
-      setStreamlined(player, fast);
+    if (squeezeTicks > 0) {
+      squeezeTicks--;
     }
+    boolean small =
+      squeezeTicks > 0 ||
+      currentSpeed > (streamlined ? SMALL_EXIT_SPEED : SMALL_ENTER_SPEED);
+    if (small != streamlined) {
+      setStreamlined(player, small);
+    }
+  }
+
+  /** About to hit a wall with a gap in it? Tuck in and return a nudge to line up with it */
+  private static Vec3 squeezeThroughGaps(LocalPlayer player) {
+    Vec3 ahead = new Vec3(velocity.x, 0, velocity.z);
+    if (
+      ahead.length() < SQUEEZE_MIN_SPEED ||
+      pathClear(player, player.getBoundingBox(), ahead)
+    ) {
+      return null;
+    }
+    Vec3 offset = findGap(player, ahead);
+    if (offset == null) {
+      return null; // just a wall
+    }
+    squeezeTicks = SQUEEZE_HOLD_TICKS;
+    if (!streamlined) {
+      setStreamlined(player, true);
+    }
+    return offset.lengthSqr() > 1.0E-6 ? offset : null;
+  }
+
+  /** Smallest up/down/sideways shift that lets the tucked hitbox fly straight through */
+  private static Vec3 findGap(LocalPlayer player, Vec3 ahead) {
+    Vec3 side = new Vec3(-ahead.z, 0, ahead.x).normalize();
+    AABB small = new AABB(-0.3, 0, -0.3, 0.3, 0.6, 0.3).move(player.position());
+    Vec3 best = null;
+    double bestDist = Double.MAX_VALUE;
+
+    for (int iy = -4; iy <= 10; iy++) {
+      // 0.5 down to 1.25 up
+      for (int is = -4; is <= 4; is++) {
+        // 0.5 either side
+        Vec3 offset = side.scale(is * GAP_STEP).add(0, iy * GAP_STEP, 0);
+        double dist = offset.lengthSqr();
+        if (dist >= bestDist) {
+          continue;
+        }
+        AABB shifted = small.move(offset);
+        if (
+          player.level().noCollision(player, small.move(0, offset.y, 0)) && // vanilla moves Y first
+          player.level().noCollision(player, shifted) &&
+          pathClear(player, shifted, ahead)
+        ) {
+          best = offset;
+          bestDist = dist;
+        }
+      }
+    }
+    return best;
+  }
+
+  /** Checks along the move, not just the end, so fast flight can't skip past a block */
+  private static boolean pathClear(LocalPlayer player, AABB box, Vec3 move) {
+    int steps = Math.max(1, Mth.ceil(move.length() / 0.4));
+    for (int i = 1; i <= steps; i++) {
+      if (
+        !player
+          .level()
+          .noCollision(player, box.move(move.scale(i / (double) steps)))
+      ) {
+        return false;
+      }
+    }
+    return true;
   }
 
   private static boolean nearGround(LocalPlayer player) {
