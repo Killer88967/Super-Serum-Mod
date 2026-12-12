@@ -3,8 +3,7 @@ package com.superhero.superserummod.client.renderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.superhero.superserummod.client.FlightPose;
-import com.superhero.superserummod.power.Power;
-import com.superhero.superserummod.registry.ModAttachments;
+import com.superhero.superserummod.power.FlightDimensions;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -90,7 +89,7 @@ public final class SonicBoomRenderer {
         new ShockwaveState()
       );
 
-      if (!isFlying(player)) {
+      if (!FlightDimensions.isFlying(player)) {
         state.aboveThreshold = false;
         state.startTick = -1;
         state.direction = Vec3.ZERO;
@@ -170,14 +169,5 @@ public final class SonicBoomRenderer {
     }
 
     poseStack.popPose();
-  }
-
-  private static boolean isFlying(Player player) {
-    return (
-      player.getData(ModAttachments.POWERS).isActive(Power.FLIGHT) &&
-      !player.isSpectator() &&
-      !player.isPassenger() &&
-      !player.isFallFlying()
-    );
   }
 }

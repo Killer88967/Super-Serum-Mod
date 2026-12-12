@@ -2,7 +2,6 @@ package com.superhero.superserummod.client;
 
 import com.superhero.superserummod.network.FlightStatePayload;
 import com.superhero.superserummod.power.FlightDimensions;
-import com.superhero.superserummod.power.Power;
 import com.superhero.superserummod.registry.ModAttachments;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.Input;
@@ -61,11 +60,7 @@ public final class FlightController {
     if (!(event.getEntity() instanceof LocalPlayer player)) {
       return;
     }
-    boolean flying =
-      player.getData(ModAttachments.POWERS).isActive(Power.FLIGHT) &&
-      !player.isSpectator() &&
-      !player.isPassenger() &&
-      !player.isFallFlying();
+    boolean flying = FlightDimensions.isFlying(player);
 
     if (flying != wasFlying) {
       wasFlying = flying;

@@ -1,8 +1,7 @@
 package com.superhero.superserummod.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.superhero.superserummod.power.Power;
-import com.superhero.superserummod.registry.ModAttachments;
+import com.superhero.superserummod.power.FlightDimensions;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.client.Minecraft;
@@ -45,15 +44,6 @@ public final class FlightPose {
 
   private FlightPose() {}
 
-  public static boolean isFlying(Player player) {
-    return (
-      player.getData(ModAttachments.POWERS).isActive(Power.FLIGHT) &&
-      !player.isSpectator() &&
-      !player.isPassenger() &&
-      !player.isFallFlying()
-    );
-  }
-
   // ---- per tick: work out how leaned / superman each flying player should be ----
 
   public static void onClientTick(ClientTickEvent.Post event) {
@@ -62,10 +52,12 @@ public final class FlightPose {
       STATES.clear();
       return;
     }
-    STATES.keySet().removeIf(player -> player.isRemoved() || !isFlying(player));
+    STATES.keySet().removeIf(player ->
+      player.isRemoved() || !FlightDimensions.isFlying(player)
+    );
 
     for (Player player : level.players()) {
-      if (!isFlying(player)) {
+      if (!FlightDimensions.isFlying(player)) {
         continue;
       }
       State state = STATES.computeIfAbsent(player, p -> new State());
