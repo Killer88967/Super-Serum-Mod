@@ -1,15 +1,6 @@
 package com.superhero.superserummod;
 
-import com.superhero.superserummod.client.AbilityHud;
-import com.superhero.superserummod.client.FlightController;
-import com.superhero.superserummod.client.FlightPose;
-import com.superhero.superserummod.client.ModKeyMappings;
-import com.superhero.superserummod.client.PhasingEffects;
-import com.superhero.superserummod.client.PowerKeyHandler;
-import com.superhero.superserummod.client.SpeedControls;
-import com.superhero.superserummod.client.SpeedEffects;
-import com.superhero.superserummod.client.SpeedMovement;
-import com.superhero.superserummod.client.SpeedWheel;
+import com.superhero.superserummod.client.*;
 import com.superhero.superserummod.client.renderer.HydraulicPressRenderer;
 import com.superhero.superserummod.client.renderer.SonicBoomRenderer;
 import com.superhero.superserummod.registry.ModBlockEntities;
@@ -70,6 +61,7 @@ public class SuperSerumModClient {
     NeoForge.EVENT_BUS.addListener(PhasingEffects::onRenderPre);
     NeoForge.EVENT_BUS.addListener(PhasingEffects::onRenderPost);
     NeoForge.EVENT_BUS.addListener(PhasingEffects::onBlockOverlay);
+    NeoForge.EVENT_BUS.addListener(SlowMotionEffects::onRenderGui);
   }
 
   private static void registerScreens(RegisterMenuScreensEvent event) {

@@ -5,6 +5,7 @@ import com.superhero.superserummod.power.Phasing;
 import com.superhero.superserummod.power.PlayerPowers;
 import com.superhero.superserummod.power.Power;
 import com.superhero.superserummod.power.PowerActivation;
+import com.superhero.superserummod.power.SlowMotion;
 import com.superhero.superserummod.power.SpeedAbilities;
 import com.superhero.superserummod.power.SpeedAbility;
 import com.superhero.superserummod.power.behavior.SpeedBehavior;
@@ -15,7 +16,11 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
@@ -279,6 +284,39 @@ public final class PowerTests {
       ),
       "Bedrock should stay solid"
     );
+    helper.succeed();
+  }
+
+  @GameTest(template = "empty")
+  @SuppressWarnings("removal")
+  public static void slowMotionSlowsMobsAndArrows(GameTestHelper helper) {
+    ServerPlayer player = helper.makeMockServerPlayerInLevel();
+    player.setPos(helper.absoluteVec(new Vec3(1.5, 1, 1.5)));
+    player.getData(ModAttachments.POWERS).grant(Power.SUPER_SPEED);
+    PowerActivation.setActive(player, Power.SUPER_SPEED, true);
+
+    Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(1, 1, 1));
+    Arrow arrow = helper.spawn(EntityType.ARROW, new BlockPos(1, 2, 1));
+    arrow.setDeltaMovement(1, 0, 0);
+
+    SpeedAbilities.use(player, SpeedAbility.SLOW_MOTION);
+    SlowMotion.tick(player);
+    helper.assertTrue(
+      zombie.hasEffect(MobEffects.MOVEMENT_SLOWDOWN),
+      "Nearby mobs should be slowed"
+    );
+    helper.assertTrue(
+      arrow.getDeltaMovement().length() < 0.5,
+      "Arrows should be slowed"
+    );
+
+    SpeedAbilities.use(player, SpeedAbility.SLOW_MOTION); // switch off
+    SlowMotion.restoreProjectiles();
+    helper.assertTrue(
+      arrow.getDeltaMovement().length() > 0.9,
+      "Arrows should speed back up"
+    );
+    helper.assertTrue(!arrow.isNoGravity(), "Arrows should fall again");
     helper.succeed();
   }
 }

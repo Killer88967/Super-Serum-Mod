@@ -12,6 +12,7 @@ import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 @EventBusSubscriber(modid = SuperSerumMod.MODID)
 public final class PowerEvents {
@@ -38,7 +39,13 @@ public final class PowerEvents {
     if (event.getEntity() instanceof ServerPlayer player) {
       PowerActivation.tick(player);
       Phasing.tick(player);
+      SlowMotion.tick(player);
     }
+  }
+
+  @SubscribeEvent
+  public static void onServerTick(ServerTickEvent.Post event) {
+    SlowMotion.restoreProjectiles();
   }
 
   @SubscribeEvent

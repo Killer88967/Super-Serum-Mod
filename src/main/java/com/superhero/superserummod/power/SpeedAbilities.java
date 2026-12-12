@@ -41,6 +41,13 @@ public final class SpeedAbilities {
       return; // still inside a wall, Phasing.tick switches it off once we're out
     }
     powers.setSpeedAbilityActive(ability, on);
+    if (ability == SpeedAbility.SLOW_MOTION) {
+      if (on) {
+        SlowMotion.start(player);
+      } else {
+        SlowMotion.stop(player);
+      }
+    }
     if (on && ability == SpeedAbility.PHASING) {
       player
         .level()
