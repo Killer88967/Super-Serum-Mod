@@ -7,6 +7,7 @@ import com.superhero.superserummod.client.ModKeyMappings;
 import com.superhero.superserummod.client.PowerKeyHandler;
 import com.superhero.superserummod.client.SpeedControls;
 import com.superhero.superserummod.client.SpeedEffects;
+import com.superhero.superserummod.client.SpeedMovement;
 import com.superhero.superserummod.client.renderer.HydraulicPressRenderer;
 import com.superhero.superserummod.client.renderer.SonicBoomRenderer;
 import com.superhero.superserummod.registry.ModBlockEntities;
@@ -61,6 +62,7 @@ public class SuperSerumModClient {
     NeoForge.EVENT_BUS.addListener(SpeedEffects::onComputeFov);
     NeoForge.EVENT_BUS.addListener(SpeedControls::onClientTick);
     NeoForge.EVENT_BUS.addListener(SpeedControls::onMouseScroll);
+    NeoForge.EVENT_BUS.addListener(SpeedMovement::onPlayerTick);
   }
 
   private static void registerScreens(RegisterMenuScreensEvent event) {

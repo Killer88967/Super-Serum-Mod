@@ -9,9 +9,9 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 @EventBusSubscriber(modid = SuperSerumMod.MODID)
 public final class PowerEvents {
@@ -37,6 +37,13 @@ public final class PowerEvents {
   public static void onPlayerTick(PlayerTickEvent.Post event) {
     if (event.getEntity() instanceof ServerPlayer player) {
       PowerActivation.tick(player);
+    }
+  }
+
+  @SubscribeEvent
+  public static void onIncomingDamage(LivingIncomingDamageEvent event) {
+    if (event.getEntity() instanceof ServerPlayer player) {
+      SpeedPassives.tryDodge(player, event);
     }
   }
 

@@ -5,8 +5,10 @@ import com.superhero.superserummod.power.Power;
 import com.superhero.superserummod.registry.ModAttachments;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
@@ -80,6 +82,28 @@ public final class SpeedEffects {
           0.02,
           -motion.z * 0.1
         );
+      }
+
+      // splashes while running on water
+      BlockPos under = BlockPos.containing(
+        player.getX(),
+        player.getY() - 0.2,
+        player.getZ()
+      );
+      if (
+        level.getFluidState(under).is(FluidTags.WATER) && !player.isUnderWater()
+      ) {
+        for (int i = 0; i < 4; i++) {
+          level.addParticle(
+            ParticleTypes.SPLASH,
+            from.x + (random.nextDouble() - 0.5),
+            from.y + 0.1,
+            from.z + (random.nextDouble() - 0.5),
+            0,
+            0.2,
+            0
+          );
+        }
       }
     }
   }
