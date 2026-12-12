@@ -16,6 +16,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * They stay small until there's room to stand again.
  */
 public final class FlightDimensions {
+
   private static final EntityDimensions STREAMLINED = EntityDimensions.scalable(
     0.6F,
     0.6F
@@ -41,14 +42,25 @@ public final class FlightDimensions {
     update(event.getEntity());
   }
 
-  /** Re-checks the size and refreshes the hitbox if it changed */
+  /** Keeps the hitbox matching what it should be, every tick */
   public static void update(Player player) {
     if (!player.isAddedToLevel()) {
       return;
     }
     boolean small = shouldBeSmall(player);
     Boolean was = SMALL.put(player, small);
-    if (was == null ? small : was != small) {
+
+    if (was != null && was && !small && player.getPose() != Pose.STANDING) {
+      player.setPose(Pose.STANDING);
+    }
+
+    EntityDimensions expected = small
+      ? STREAMLINED
+      : player.getDimensions(player.getPose());
+    if (
+      Math.abs(player.getBbHeight() - expected.height()) > 1.0E-3F ||
+      Math.abs(player.getBbWidth() - expected.width()) > 1.0E-3F
+    ) {
       player.refreshDimensions();
     }
   }
