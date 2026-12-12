@@ -39,6 +39,9 @@ public final class PlayerPowers {
   private final Set<Power> active = EnumSet.noneOf(Power.class);
   private final Map<Power, Integer> chargeStart = new EnumMap<>(Power.class); // not saved
   private int speedLevel = 1; // saved
+  private final Set<SpeedAbility> speedAbilities = EnumSet.noneOf(
+    SpeedAbility.class
+  ); // not saved
 
   public PlayerPowers() {}
 
@@ -87,6 +90,9 @@ public final class PlayerPowers {
       }
     }
     active.remove(power);
+    if (power == Power.SUPER_SPEED) {
+      speedAbilities.clear();
+    }
     return true;
   }
 
@@ -155,6 +161,7 @@ public final class PlayerPowers {
 
   public void clearActive() {
     active.clear();
+    speedAbilities.clear();
   }
 
   public Set<Power> active() {
@@ -179,13 +186,30 @@ public final class PlayerPowers {
     speedLevel = Math.max(1, Math.min(level, MAX_SPEED_LEVEL));
   }
 
+  public boolean isSpeedAbilityActive(SpeedAbility ability) {
+    return speedAbilities.contains(ability);
+  }
+
+  public void setSpeedAbilityActive(SpeedAbility ability, boolean on) {
+    if (on) {
+      speedAbilities.add(ability);
+    } else {
+      speedAbilities.remove(ability);
+    }
+  }
+
+  public Set<SpeedAbility> speedAbilities() {
+    return Collections.unmodifiableSet(speedAbilities);
+  }
+
   // ---- client sync ----
 
   public void applySync(
     List<Power> owned,
     List<Optional<Power>> slots,
     List<Power> active,
-    int speedLevel
+    int speedLevel,
+    List<SpeedAbility> speedAbilities
   ) {
     this.owned.clear();
     this.owned.addAll(owned);
@@ -195,5 +219,7 @@ public final class PlayerPowers {
     this.active.clear();
     this.active.addAll(active);
     this.speedLevel = speedLevel;
+    this.speedAbilities.clear();
+    this.speedAbilities.addAll(speedAbilities);
   }
 }

@@ -1,0 +1,71 @@
+package com.superhero.superserummod.power;
+
+import com.superhero.superserummod.network.ModNetworking;
+import com.superhero.superserummod.registry.ModAttachments;
+import java.util.List;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+
+/** Server side of the speedster wheel. Real effects get filled in per ability (S4-S7). */
+public final class SpeedAbilities {
+  private SpeedAbilities() {}
+
+  public static void use(ServerPlayer player, SpeedAbility ability) {
+    PlayerPowers powers = player.getData(ModAttachments.POWERS);
+    if (!powers.isActive(Power.SUPER_SPEED)) {
+      player.displayClientMessage(
+        Component.translatable("message.superserummod.needs_speed"),
+        true
+      );
+      return;
+    }
+    if (ability.isToggle()) {
+      setActive(player, ability, !powers.isSpeedAbilityActive(ability));
+    } else {
+      fire(player, ability);
+    }
+  }
+
+  public static void setActive(
+    ServerPlayer player,
+    SpeedAbility ability,
+    boolean on
+  ) {
+    PlayerPowers powers = player.getData(ModAttachments.POWERS);
+    if (powers.isSpeedAbilityActive(ability) == on) {
+      return;
+    }
+    powers.setSpeedAbilityActive(ability, on);
+    // placeholder until each ability does something
+    player.displayClientMessage(
+      Component.translatable(
+        on
+          ? "message.superserummod.power_on"
+          : "message.superserummod.power_off",
+        ability.displayName()
+      ),
+      true
+    );
+    ModNetworking.syncPowers(player);
+  }
+
+  private static void fire(ServerPlayer player, SpeedAbility ability) {
+    // placeholder until each ability does something
+    player.displayClientMessage(
+      Component.translatable(
+        "message.superserummod.ability_used",
+        ability.displayName()
+      ),
+      true
+    );
+  }
+
+  /** Called when Super Speed switches off */
+  public static void deactivateAll(ServerPlayer player) {
+    for (SpeedAbility ability : List.copyOf(
+      player.getData(ModAttachments.POWERS).speedAbilities()
+    )) {
+      setActive(player, ability, false);
+    }
+  }
+}

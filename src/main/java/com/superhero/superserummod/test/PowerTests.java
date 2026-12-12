@@ -4,6 +4,8 @@ import com.superhero.superserummod.SuperSerumMod;
 import com.superhero.superserummod.power.PlayerPowers;
 import com.superhero.superserummod.power.Power;
 import com.superhero.superserummod.power.PowerActivation;
+import com.superhero.superserummod.power.SpeedAbilities;
+import com.superhero.superserummod.power.SpeedAbility;
 import com.superhero.superserummod.power.behavior.SpeedBehavior;
 import com.superhero.superserummod.registry.ModAttachments;
 import net.minecraft.gametest.framework.GameTest;
@@ -186,6 +188,41 @@ public final class PowerTests {
     helper.assertTrue(
       player.getAttributeValue(Attributes.STEP_HEIGHT) == baseStep,
       "Step height should go back to normal"
+    );
+    helper.succeed();
+  }
+
+  @GameTest(template = "empty")
+  @SuppressWarnings("removal")
+  public static void speedAbilitiesNeedSpeedAndSwitchOff(
+    GameTestHelper helper
+  ) {
+    ServerPlayer player = helper.makeMockServerPlayerInLevel();
+    PlayerPowers powers = player.getData(ModAttachments.POWERS);
+    powers.grant(Power.SUPER_SPEED);
+
+    SpeedAbilities.use(player, SpeedAbility.PHASING);
+    helper.assertTrue(
+      !powers.isSpeedAbilityActive(SpeedAbility.PHASING),
+      "Abilities should need Super Speed on"
+    );
+
+    PowerActivation.setActive(player, Power.SUPER_SPEED, true);
+    SpeedAbilities.use(player, SpeedAbility.PHASING);
+    helper.assertTrue(
+      powers.isSpeedAbilityActive(SpeedAbility.PHASING),
+      "Phasing should toggle on"
+    );
+    SpeedAbilities.use(player, SpeedAbility.LIGHTNING);
+    helper.assertTrue(
+      !powers.isSpeedAbilityActive(SpeedAbility.LIGHTNING),
+      "Lightning fires once, it never stays on"
+    );
+
+    PowerActivation.setActive(player, Power.SUPER_SPEED, false);
+    helper.assertTrue(
+      !powers.isSpeedAbilityActive(SpeedAbility.PHASING),
+      "Turning off Super Speed should switch abilities off"
     );
     helper.succeed();
   }

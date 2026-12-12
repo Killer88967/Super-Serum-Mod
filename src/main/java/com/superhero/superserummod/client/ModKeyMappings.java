@@ -27,6 +27,10 @@ public final class ModKeyMappings {
     "speed_scroll",
     GLFW.GLFW_KEY_LEFT_ALT
   ); // hold + scroll
+  public static final KeyMapping SPEED_WHEEL = key(
+    "speed_wheel",
+    GLFW.GLFW_KEY_R
+  );
 
   private ModKeyMappings() {}
 
@@ -57,5 +61,6 @@ public final class ModKeyMappings {
     event.register(SPEED_UP);
     event.register(SPEED_DOWN);
     event.register(SPEED_SCROLL);
+    event.register(SPEED_WHEEL);
   }
 }

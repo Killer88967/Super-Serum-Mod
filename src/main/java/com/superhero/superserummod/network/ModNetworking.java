@@ -36,6 +36,11 @@ public final class ModNetworking {
       SpeedLevelPayload.STREAM_CODEC,
       SpeedLevelPayload::handle
     );
+    registrar.playToServer(
+      SpeedAbilityPayload.TYPE,
+      SpeedAbilityPayload.STREAM_CODEC,
+      SpeedAbilityPayload::handle
+    );
   }
 
   public static SyncPowersPayload powersPayload(Player player) {
@@ -45,7 +50,8 @@ public final class ModNetworking {
       powers.owned(),
       powers.slots(),
       List.copyOf(powers.active()),
-      powers.speedLevel()
+      powers.speedLevel(),
+      List.copyOf(powers.speedAbilities())
     );
   }
 

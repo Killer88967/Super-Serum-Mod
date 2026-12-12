@@ -2,6 +2,7 @@ package com.superhero.superserummod.network;
 
 import com.superhero.superserummod.SuperSerumMod;
 import com.superhero.superserummod.power.Power;
+import com.superhero.superserummod.power.SpeedAbility;
 import com.superhero.superserummod.registry.ModAttachments;
 import java.util.List;
 import java.util.Optional;
@@ -20,7 +21,8 @@ public record SyncPowersPayload(
   List<Power> owned,
   List<Optional<Power>> slots,
   List<Power> active,
-  int speedLevel
+  int speedLevel,
+  List<SpeedAbility> speedAbilities
 ) implements CustomPacketPayload {
   public static final Type<SyncPowersPayload> TYPE = new Type<>(
     ResourceLocation.fromNamespaceAndPath(SuperSerumMod.MODID, "sync_powers")
@@ -40,6 +42,8 @@ public record SyncPowersPayload(
     SyncPowersPayload::active,
     ByteBufCodecs.VAR_INT,
     SyncPowersPayload::speedLevel,
+    SpeedAbility.STREAM_CODEC.apply(ByteBufCodecs.list()),
+    SyncPowersPayload::speedAbilities,
     SyncPowersPayload::new
   );
 
@@ -62,7 +66,8 @@ public record SyncPowersPayload(
             payload.owned(),
             payload.slots(),
             payload.active(),
-            payload.speedLevel()
+            payload.speedLevel(),
+            payload.speedAbilities()
           );
       }
     });

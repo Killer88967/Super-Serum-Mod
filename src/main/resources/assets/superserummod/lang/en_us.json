@@ -45,8 +45,11 @@
   "key.superserummod.speed_up": "Speed Level Up",
   "key.superserummod.speed_down": "Speed Level Down",
   "key.superserummod.speed_scroll": "Speed Level (hold + scroll)",
+  "key.superserummod.speed_wheel": "Speedster Wheel (hold / tap)",
 
   "hud.superserummod.speed_level": "Speed Lv %s/%s",
+
+  "screen.superserummod.speed_wheel": "Speedster Abilities",
 
   "tooltip.superserummod.serum": "Inject with an Injector (serum in offhand)",
 
@@ -59,5 +62,12 @@
   "message.superserummod.serum.already_have": "You already have %s",
   "message.superserummod.serum.botched": "The serum was unstable...",
   "message.superserummod.serum.overload": "Serum Overload! Your body rejects it",
-  "message.superserummod.serum.neutralized": "Your powers fade away"
+  "message.superserummod.serum.neutralized": "Your powers fade away",
+  "message.superserummod.ability_used": "%s!",
+  "message.superserummod.needs_speed": "Turn on Super Speed first",
+
+  "speed_ability.superserummod.phasing": "Phasing",
+  "speed_ability.superserummod.slow_motion": "Slow Motion",
+  "speed_ability.superserummod.lightning": "Lightning",
+  "speed_ability.superserummod.tornado": "Tornado"
 }

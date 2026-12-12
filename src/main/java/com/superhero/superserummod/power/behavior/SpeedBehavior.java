@@ -5,6 +5,7 @@ import com.superhero.superserummod.network.ModNetworking;
 import com.superhero.superserummod.power.PlayerPowers;
 import com.superhero.superserummod.power.Power;
 import com.superhero.superserummod.power.PowerBehavior;
+import com.superhero.superserummod.power.SpeedAbilities;
 import com.superhero.superserummod.power.SpeedPassives;
 import com.superhero.superserummod.registry.ModAttachments;
 import net.minecraft.core.Holder;
@@ -69,6 +70,7 @@ public final class SpeedBehavior implements PowerBehavior {
 
   @Override
   public void onDeactivate(ServerPlayer player) {
+    SpeedAbilities.deactivateAll(player);
     removeModifier(player, Attributes.MOVEMENT_SPEED, SPEED_ID);
     removeModifier(player, Attributes.STEP_HEIGHT, STEP_ID);
   }
