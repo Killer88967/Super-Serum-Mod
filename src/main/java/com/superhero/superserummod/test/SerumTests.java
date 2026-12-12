@@ -17,6 +17,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 @GameTestHolder(SuperSerumMod.MODID)
 @PrefixGameTestTemplate(false)
+@SuppressWarnings("removal")
 public final class SerumTests {
   private SerumTests() {}
 

@@ -10,6 +10,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.GameType;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -121,6 +122,7 @@ public final class PowerTests {
   }
 
   @GameTest(template = "empty")
+  @SuppressWarnings("removal")
   public static void flightAllowsFloatingAndCleansUp(GameTestHelper helper) {
     ServerPlayer player = helper.makeMockServerPlayerInLevel();
     player.setGameMode(GameType.SURVIVAL);
@@ -137,6 +139,36 @@ public final class PowerTests {
     helper.assertTrue(
       !player.getAbilities().flying,
       "Should not be left in vanilla flight"
+    );
+    helper.succeed();
+  }
+
+  @GameTest(template = "empty")
+  @SuppressWarnings("removal")
+  public static void superSpeedBoostsAndCleansUp(GameTestHelper helper) {
+    ServerPlayer player = helper.makeMockServerPlayerInLevel();
+    player.getData(ModAttachments.POWERS).grant(Power.SUPER_SPEED);
+    double baseSpeed = player.getAttributeValue(Attributes.MOVEMENT_SPEED);
+    double baseStep = player.getAttributeValue(Attributes.STEP_HEIGHT);
+
+    PowerActivation.setActive(player, Power.SUPER_SPEED, true);
+    helper.assertTrue(
+      player.getAttributeValue(Attributes.MOVEMENT_SPEED) > baseSpeed * 2.9,
+      "Super Speed should triple movement speed"
+    );
+    helper.assertTrue(
+      player.getAttributeValue(Attributes.STEP_HEIGHT) >= 1.0,
+      "Super Speed should step up full blocks"
+    );
+
+    PowerActivation.setActive(player, Power.SUPER_SPEED, false);
+    helper.assertTrue(
+      player.getAttributeValue(Attributes.MOVEMENT_SPEED) == baseSpeed,
+      "Speed should go back to normal"
+    );
+    helper.assertTrue(
+      player.getAttributeValue(Attributes.STEP_HEIGHT) == baseStep,
+      "Step height should go back to normal"
     );
     helper.succeed();
   }

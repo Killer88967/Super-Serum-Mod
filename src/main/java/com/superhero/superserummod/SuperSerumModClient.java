@@ -5,6 +5,7 @@ import com.superhero.superserummod.client.FlightController;
 import com.superhero.superserummod.client.FlightPose;
 import com.superhero.superserummod.client.ModKeyMappings;
 import com.superhero.superserummod.client.PowerKeyHandler;
+import com.superhero.superserummod.client.SpeedEffects;
 import com.superhero.superserummod.client.renderer.HydraulicPressRenderer;
 import com.superhero.superserummod.client.renderer.SonicBoomRenderer;
 import com.superhero.superserummod.registry.ModBlockEntities;
@@ -55,6 +56,8 @@ public class SuperSerumModClient {
     );
     NeoForge.EVENT_BUS.addListener(FlightPose::onRenderPost);
     NeoForge.EVENT_BUS.addListener(SonicBoomRenderer::onRenderLevelStage);
+    NeoForge.EVENT_BUS.addListener(SpeedEffects::onClientTick);
+    NeoForge.EVENT_BUS.addListener(SpeedEffects::onComputeFov);
   }
 
   private static void registerScreens(RegisterMenuScreensEvent event) {

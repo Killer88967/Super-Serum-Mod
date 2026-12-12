@@ -16,7 +16,6 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * They stay small until there's room to stand again.
  */
 public final class FlightDimensions {
-
   private static final EntityDimensions STREAMLINED = EntityDimensions.scalable(
     0.6F,
     0.6F
