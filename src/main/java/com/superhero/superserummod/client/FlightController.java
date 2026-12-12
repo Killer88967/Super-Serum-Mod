@@ -1,5 +1,7 @@
 package com.superhero.superserummod.client;
 
+import com.superhero.superserummod.network.FlightStatePayload;
+import com.superhero.superserummod.power.FlightDimensions;
 import com.superhero.superserummod.power.Power;
 import com.superhero.superserummod.registry.ModAttachments;
 import net.minecraft.client.Minecraft;
@@ -9,6 +11,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.ComputeFovModifierEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 /** Client-side flight physics for the local player. Movement is client-authoritative in Minecraft. */
 public final class FlightController {
@@ -26,6 +29,10 @@ public final class FlightController {
   private static final int LAUNCH_TICKS = 8;
   private static final int COIL_TICKS = 4; // pull back before the supersonic burst
   private static final float MAX_FOV_BOOST = 0.3f;
+  private static final double SMALL_ENTER_SPEED = 1.0; // tuck into the 1x1 hitbox above this
+  private static final double SMALL_EXIT_SPEED = 0.8;
+  private static final double GROUND_CLEARANCE = 0.3; // never touch the ground while flying
+  private static final double GROUND_LIFT = 0.12;
 
   // vanilla still applies air drag after our velocity is used
   private static final double AIR_DRAG = 0.91;
@@ -35,6 +42,7 @@ public final class FlightController {
   private static boolean wasFlying;
   private static boolean wasSprinting;
   private static boolean supersonic;
+  private static boolean streamlined;
   private static int windupTicks;
   private static int launchTicks;
   private static int coilTicks;
@@ -65,6 +73,9 @@ public final class FlightController {
       currentSpeed = 0;
     }
     if (!flying) {
+      if (streamlined) {
+        setStreamlined(player, false);
+      }
       return;
     }
 
@@ -176,8 +187,38 @@ public final class FlightController {
   }
 
   private static void apply(LocalPlayer player) {
+    // hover above the ground instead of landing and walking
+    if (windupTicks == 0 && nearGround(player)) {
+      velocity = new Vec3(
+        velocity.x,
+        Math.max(velocity.y, GROUND_LIFT),
+        velocity.z
+      );
+    }
     player.setDeltaMovement(velocity);
     currentSpeed = velocity.length();
+
+    boolean fast =
+      currentSpeed > (streamlined ? SMALL_EXIT_SPEED : SMALL_ENTER_SPEED);
+    if (fast != streamlined) {
+      setStreamlined(player, fast);
+    }
+  }
+
+  private static boolean nearGround(LocalPlayer player) {
+    return !player
+      .level()
+      .noCollision(
+        player,
+        player.getBoundingBox().move(0, -GROUND_CLEARANCE, 0)
+      );
+  }
+
+  private static void setStreamlined(LocalPlayer player, boolean value) {
+    streamlined = value;
+    player.setData(ModAttachments.STREAMLINED, value);
+    FlightDimensions.update(player); // shrink this tick so collision matches
+    PacketDistributor.sendToServer(new FlightStatePayload(value));
   }
 
   /** 0..1 through the take-off crouch, 0 when not winding up */

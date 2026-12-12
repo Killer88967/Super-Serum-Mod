@@ -26,6 +26,11 @@ public final class ModNetworking {
       PowerKeyPayload.STREAM_CODEC,
       PowerKeyPayload::handle
     );
+    registrar.playToServer(
+      FlightStatePayload.TYPE,
+      FlightStatePayload.STREAM_CODEC,
+      FlightStatePayload::handle
+    );
   }
 
   public static SyncPowersPayload powersPayload(Player player) {

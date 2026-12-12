@@ -9,7 +9,9 @@ import net.minecraft.world.phys.Vec3;
  */
 public final class SonicBoomMesh {
   private static final int CONE_SEGMENTS = 48;
-  private static final int CONE_RINGS = 9;
+  private static final int CONE_RINGS = 6;
+  private static final double CONE_FRONT = 0.6; // starts at the shoulders
+  private static final double CONE_LENGTH = 1.6; // ends around the knees
   private static final int SHOCKWAVE_SEGMENTS = 64;
 
   private SonicBoomMesh() {}
@@ -17,22 +19,23 @@ public final class SonicBoomMesh {
   public static void renderCone(
     PoseStack poseStack,
     VertexConsumer vertices,
-    Vec3 origin,
-    Vec3 direction,
+    Vec3 center,
+    Vec3 axis,
     double speed
   ) {
-    if (direction.lengthSqr() < 1.0E-5) {
+    if (axis.lengthSqr() < 1.0E-5) {
       return;
     }
 
-    Vec3 forward = direction.normalize();
+    Vec3 forward = axis.normalize();
     Vec3 side = getSideVector(forward);
     Vec3 up = side.cross(forward).normalize();
 
     double speedFactor = Math.min(Math.max((speed - 2.0) / 2.0, 0.0), 1.0);
-
-    double length = 3.8 + speedFactor * 1.5;
-    double maxRadius = 1.05 + speedFactor * 0.5;
+    double length = CONE_LENGTH + speedFactor * 0.4;
+    double frontRadius = 0.45;
+    double backRadius = 1.15 + speedFactor * 0.3;
+    Vec3 front = center.add(forward.scale(CONE_FRONT));
 
     PoseStack.Pose pose = poseStack.last();
 
@@ -40,13 +43,14 @@ public final class SonicBoomMesh {
       double t0 = ring / (double) (CONE_RINGS - 1);
       double t1 = (ring + 1) / (double) (CONE_RINGS - 1);
 
-      double radius0 = 0.12 + t0 * maxRadius;
-      double radius1 = 0.12 + t1 * maxRadius;
+      // straight sides, no swept-back curve
+      double radius0 = frontRadius + (backRadius - frontRadius) * t0;
+      double radius1 = frontRadius + (backRadius - frontRadius) * t1;
 
-      Vec3 center0 = origin.subtract(forward.scale(length * t0));
-      Vec3 center1 = origin.subtract(forward.scale(length * t1));
+      Vec3 center0 = front.subtract(forward.scale(length * t0));
+      Vec3 center1 = front.subtract(forward.scale(length * t1));
 
-      int alpha = (int) (42.0 * (1.0 - t0 * 0.55));
+      int alpha = (int) (60.0 * (1.0 - t0 * 0.85)); // strongest at the shoulders, fades back
 
       for (int segment = 0; segment < CONE_SEGMENTS; segment++) {
         double angle0 = (segment * Math.PI * 2.0) / CONE_SEGMENTS;

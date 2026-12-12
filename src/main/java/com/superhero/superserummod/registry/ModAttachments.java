@@ -23,6 +23,11 @@ public final class ModAttachments {
         .build()
     );
 
+  public static final Supplier<AttachmentType<Boolean>> STREAMLINED =
+    ATTACHMENT_TYPES.register("streamlined", () ->
+      AttachmentType.builder(() -> false).build()
+    );
+
   private ModAttachments() {}
 
   public static void register(IEventBus bus) {

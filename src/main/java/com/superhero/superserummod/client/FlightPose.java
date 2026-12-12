@@ -16,10 +16,15 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderPlayerEvent;
 import org.joml.Quaternionf;
 
-/** Flying body lean + arm/leg poses, for every flying player you can see */
+/**
+ * Flying body lean + arm/leg poses, for every flying player you can see
+ */
 public final class FlightPose {
   // ---- tuning ----
-  private static final float MAX_TILT = 100f; // degrees, a little past horizontal for dives
+  private static final float DIVE_START_SPEED = 0.5f; // faster than shift-descending (0.45)
+  private static final float DIVE_FULL_SPEED = 0.6f;
+  private static final float TILT_RATE = 0.25f;
+  private static final float DIVE_RATE = 0.07f; // tips into a dive slowly
   private static final float TILT_START_SPEED = 0.3f; // blocks/tick, starts leaning
   private static final float TILT_FULL_SPEED = 1.2f; // fully leaned
   private static final float SUPERMAN_START = 1.0f; // superman arms blend in between these speeds
@@ -31,6 +36,8 @@ public final class FlightPose {
   private static final class State {
 
     float prevTilt, tilt, prevSprint, sprint;
+    float prevPivot = PIVOT,
+      pivot = PIVOT;
   }
 
   private static final Map<Player, State> STATES = new WeakHashMap<>();
@@ -69,16 +76,39 @@ public final class FlightPose {
       float motionPitch = (float) Math.toDegrees(
         Math.atan2(motion.horizontalDistance(), motion.y)
       );
+      boolean small = player.getBbHeight() < 1f; // tucked into the 1x1 hitbox
 
+      // lean forward with speed, and tip past level into a dive when heading down
+      float dive =
+        motionPitch > 90f
+          ? smoothstep(DIVE_START_SPEED, DIVE_FULL_SPEED, speed)
+          : 0f;
+      float lean = Math.max(
+        smoothstep(TILT_START_SPEED, TILT_FULL_SPEED, speed),
+        dive
+      );
       float tiltTarget =
-        smoothstep(TILT_START_SPEED, TILT_FULL_SPEED, speed) *
-        Math.min(motionPitch, MAX_TILT);
-      float sprintTarget = smoothstep(SUPERMAN_START, SUPERMAN_FULL, speed);
+        lean * Math.min(motionPitch, 90f) +
+        dive * Math.max(motionPitch - 90f, 0f);
+      if (small) {
+        tiltTarget = Math.max(tiltTarget, 90f); // lie flat to fit the gap
+      }
+      float sprintTarget = Math.max(
+        smoothstep(SUPERMAN_START, SUPERMAN_FULL, speed),
+        dive * smoothstep(100f, 160f, motionPitch) // arms forward in a nose dive
+      );
+      float tiltRate =
+        tiltTarget > 90f && tiltTarget > state.tilt ? DIVE_RATE : TILT_RATE;
 
       state.prevTilt = state.tilt;
-      state.tilt += (tiltTarget - state.tilt) * 0.25f;
+      state.tilt += (tiltTarget - state.tilt) * tiltRate;
       state.prevSprint = state.sprint;
       state.sprint += (sprintTarget - state.sprint) * 0.2f;
+
+      // rotate around the middle of the hitbox, so the flat body sits inside a 1x1 gap
+      float pivotTarget = small ? player.getBbHeight() * 0.5f : PIVOT;
+      state.prevPivot = state.pivot;
+      state.pivot += (pivotTarget - state.pivot) * 0.35f;
 
       player.yBodyRot = player.getYHeadRot(); // body faces where you look
     }
@@ -100,7 +130,8 @@ public final class FlightPose {
       tilt += windup * WINDUP_LEAN;
       squat = windup * WINDUP_SQUAT;
     }
-    if (tilt < 0.01f && squat == 0f) {
+    float pivot = Mth.lerp(partial, state.prevPivot, state.pivot);
+    if (tilt < 0.01f && squat == 0f && Math.abs(pivot - PIVOT) < 0.01f) {
       return;
     }
 
@@ -110,7 +141,7 @@ public final class FlightPose {
     PoseStack pose = event.getPoseStack();
     pose.pushPose();
     pushed = true;
-    pose.translate(0, PIVOT - squat, 0);
+    pose.translate(0, pivot - squat, 0);
     pose.mulPose(
       new Quaternionf().rotateAxis(
         tilt * Mth.DEG_TO_RAD,
@@ -120,6 +151,27 @@ public final class FlightPose {
       )
     );
     pose.translate(0, -PIVOT, 0);
+  }
+
+  /** Height above the feet that the body rotates around */
+  public static float pivotHeight(Player player, float partial) {
+    State state = STATES.get(player);
+    return state == null
+      ? PIVOT
+      : Mth.lerp(partial, state.prevPivot, state.pivot);
+  }
+
+  /** Direction from the player's feet to their head, after the lean */
+  public static Vec3 bodyAxis(Player player, float partial) {
+    State state = STATES.get(player);
+    float tilt =
+      state == null
+        ? 0f
+        : Mth.lerp(partial, state.prevTilt, state.tilt) * Mth.DEG_TO_RAD;
+    float yaw =
+      Mth.rotLerp(partial, player.yBodyRotO, player.yBodyRot) * Mth.DEG_TO_RAD;
+    Vec3 forward = new Vec3(-Mth.sin(yaw), 0, Mth.cos(yaw));
+    return new Vec3(0, Mth.cos(tilt), 0).add(forward.scale(Mth.sin(tilt)));
   }
 
   public static void onRenderPost(RenderPlayerEvent.Post event) {
@@ -206,7 +258,9 @@ public final class FlightPose {
     model.leftPants.copyFrom(model.leftLeg);
   }
 
-  /** Puts the parts back where vanilla has them when standing */
+  /**
+   * Puts the parts back where vanilla has them when standing
+   */
   private static void resetCrouch(PlayerModel<?> model) {
     model.body.xRot = 0f;
     model.body.y = 0f;

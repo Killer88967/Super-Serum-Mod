@@ -2,6 +2,7 @@ package com.superhero.superserummod.power.behavior;
 
 import com.superhero.superserummod.SuperSerumMod;
 import com.superhero.superserummod.power.PowerBehavior;
+import com.superhero.superserummod.registry.ModAttachments;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
@@ -40,6 +41,7 @@ public final class FlightBehavior implements PowerBehavior {
 
   @Override
   public void onDeactivate(ServerPlayer player) {
+    player.setData(ModAttachments.STREAMLINED, false);
     setMayFly(player, false);
     boomed.remove(player.getUUID());
   }

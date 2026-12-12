@@ -2,6 +2,7 @@ package com.superhero.superserummod.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.superhero.superserummod.client.FlightPose;
 import com.superhero.superserummod.power.Power;
 import com.superhero.superserummod.registry.ModAttachments;
 import java.util.HashMap;
@@ -113,16 +114,25 @@ public final class SonicBoomRenderer {
       if (speed > BOOM_SPEED && motion.lengthSqr() > 1.0E-5) {
         state.direction = motion.normalize();
 
-        if (vertices == null) {
-          vertices = buffers.getBuffer(renderType);
+        // hidden in first person, the camera would be inside it
+        boolean firstPerson =
+          player == minecraft.player &&
+          minecraft.options.getCameraType().isFirstPerson();
+        if (!firstPerson) {
+          if (vertices == null) {
+            vertices = buffers.getBuffer(renderType);
+          }
+          Vec3 center = player
+            .getPosition(partial)
+            .add(0, FlightPose.pivotHeight(player, partial), 0);
+          SonicBoomMesh.renderCone(
+            poseStack,
+            vertices,
+            center,
+            FlightPose.bodyAxis(player, partial),
+            speed
+          );
         }
-
-        Vec3 origin = player
-          .getPosition(partial)
-          .add(0, player.getBbHeight() * 0.55, 0);
-
-        // Continuous vapor cone while above the sonic-speed threshold.
-        SonicBoomMesh.renderCone(poseStack, vertices, origin, motion, speed);
       }
 
       // Render the shockwave independently of the current speed.
@@ -138,7 +148,7 @@ public final class SonicBoomRenderer {
 
           Vec3 origin = player
             .getPosition(partial)
-            .add(0, player.getBbHeight() * 0.55, 0);
+            .add(0, FlightPose.pivotHeight(player, partial), 0);
 
           SonicBoomMesh.renderShockwave(
             poseStack,

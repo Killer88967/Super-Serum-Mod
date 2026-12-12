@@ -3,6 +3,9 @@
   "minVersion": "0.8",
   "package": "com.superhero.superserummod.mixin",
   "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "PlayerMixin"
+  ],
   "client": [
     "PlayerModelMixin"
   ],
