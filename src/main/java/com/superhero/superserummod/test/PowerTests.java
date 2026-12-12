@@ -18,6 +18,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -203,6 +204,11 @@ public final class PowerTests {
     ServerPlayer player = helper.makeMockServerPlayerInLevel();
     PlayerPowers powers = player.getData(ModAttachments.POWERS);
     powers.grant(Power.SUPER_SPEED);
+    player.setPos(helper.absoluteVec(new Vec3(1.5, 1, 1.5))); // open air inside the test area
+    helper.assertTrue(
+      !Phasing.isStuck(player),
+      "Test player should start in open air"
+    );
 
     SpeedAbilities.use(player, SpeedAbility.PHASING);
     helper.assertTrue(

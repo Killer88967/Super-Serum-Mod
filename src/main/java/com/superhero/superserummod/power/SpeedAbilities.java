@@ -37,8 +37,8 @@ public final class SpeedAbilities {
     if (powers.isSpeedAbilityActive(ability) == on) {
       return;
     }
-    if (!on && ability == SpeedAbility.PHASING) {
-      return; // still inside of a wall, Phasing.tick switches it off once we're out
+    if (!on && ability == SpeedAbility.PHASING && !Phasing.tryStop(player)) {
+      return; // still inside a wall, Phasing.tick switches it off once we're out
     }
     powers.setSpeedAbilityActive(ability, on);
     if (on && ability == SpeedAbility.PHASING) {
