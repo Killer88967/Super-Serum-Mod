@@ -4,6 +4,7 @@ import com.superhero.superserummod.SuperSerumMod;
 import com.superhero.superserummod.power.PlayerPowers;
 import com.superhero.superserummod.power.Power;
 import com.superhero.superserummod.power.PowerActivation;
+import com.superhero.superserummod.power.behavior.SpeedBehavior;
 import com.superhero.superserummod.registry.ModAttachments;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -145,7 +146,7 @@ public final class PowerTests {
 
   @GameTest(template = "empty")
   @SuppressWarnings("removal")
-  public static void superSpeedBoostsAndCleansUp(GameTestHelper helper) {
+  public static void superSpeedLevelsAndCleansUp(GameTestHelper helper) {
     ServerPlayer player = helper.makeMockServerPlayerInLevel();
     player.getData(ModAttachments.POWERS).grant(Power.SUPER_SPEED);
     double baseSpeed = player.getAttributeValue(Attributes.MOVEMENT_SPEED);
@@ -153,12 +154,28 @@ public final class PowerTests {
 
     PowerActivation.setActive(player, Power.SUPER_SPEED, true);
     helper.assertTrue(
-      player.getAttributeValue(Attributes.MOVEMENT_SPEED) > baseSpeed * 2.9,
-      "Super Speed should triple movement speed"
+      Math.abs(
+          player.getAttributeValue(Attributes.MOVEMENT_SPEED) - baseSpeed * 2
+        ) <
+        1.0E-6,
+      "Level 1 should be 2x speed"
     );
     helper.assertTrue(
       player.getAttributeValue(Attributes.STEP_HEIGHT) >= 1.0,
       "Super Speed should step up full blocks"
+    );
+
+    SpeedBehavior.changeLevel(player, 100); // clamps to 10
+    helper.assertTrue(
+      player.getData(ModAttachments.POWERS).speedLevel() == 10,
+      "Level should stop at 10"
+    );
+    helper.assertTrue(
+      Math.abs(
+          player.getAttributeValue(Attributes.MOVEMENT_SPEED) - baseSpeed * 20
+        ) <
+        1.0E-6,
+      "Level 10 should be 20x speed"
     );
 
     PowerActivation.setActive(player, Power.SUPER_SPEED, false);

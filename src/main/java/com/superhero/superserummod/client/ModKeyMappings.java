@@ -15,6 +15,18 @@ public final class ModKeyMappings {
     slot(1, GLFW.GLFW_KEY_V),
     slot(2, GLFW.GLFW_KEY_B),
   };
+  public static final KeyMapping SPEED_UP = key(
+    "speed_up",
+    GLFW.GLFW_KEY_EQUAL
+  );
+  public static final KeyMapping SPEED_DOWN = key(
+    "speed_down",
+    GLFW.GLFW_KEY_MINUS
+  );
+  public static final KeyMapping SPEED_SCROLL = key(
+    "speed_scroll",
+    GLFW.GLFW_KEY_LEFT_ALT
+  ); // hold + scroll
 
   private ModKeyMappings() {}
 
@@ -28,9 +40,22 @@ public final class ModKeyMappings {
     );
   }
 
+  private static KeyMapping key(String name, int key) {
+    return new KeyMapping(
+      "key.superserummod." + name,
+      KeyConflictContext.IN_GAME,
+      InputConstants.Type.KEYSYM,
+      key,
+      CATEGORY
+    );
+  }
+
   public static void register(RegisterKeyMappingsEvent event) {
     for (KeyMapping mapping : SLOTS) {
       event.register(mapping);
     }
+    event.register(SPEED_UP);
+    event.register(SPEED_DOWN);
+    event.register(SPEED_SCROLL);
   }
 }

@@ -14,6 +14,7 @@ import java.util.Set;
 /** The powers a player owns, their ability slots, and which are switched on. Saved on the player. */
 public final class PlayerPowers {
   public static final int SLOT_COUNT = 3;
+  public static final int MAX_SPEED_LEVEL = 10;
 
   // only owned + slots are saved, active powers switch off on relog
   public static final Codec<PlayerPowers> CODEC = RecordCodecBuilder.create(
@@ -25,7 +26,10 @@ public final class PlayerPowers {
             .forGetter(p -> p.owned),
           Codec.STRING.listOf()
             .fieldOf("slots")
-            .forGetter(PlayerPowers::slotNames)
+            .forGetter(PlayerPowers::slotNames),
+          Codec.intRange(1, MAX_SPEED_LEVEL)
+            .optionalFieldOf("speed_level", 1)
+            .forGetter(p -> p.speedLevel)
         )
         .apply(inst, PlayerPowers::new)
   );
@@ -34,15 +38,21 @@ public final class PlayerPowers {
   private final Power[] slots = new Power[SLOT_COUNT];
   private final Set<Power> active = EnumSet.noneOf(Power.class);
   private final Map<Power, Integer> chargeStart = new EnumMap<>(Power.class); // not saved
+  private int speedLevel = 1; // saved
 
   public PlayerPowers() {}
 
-  private PlayerPowers(List<Power> owned, List<String> slotNames) {
+  private PlayerPowers(
+    List<Power> owned,
+    List<String> slotNames,
+    int speedLevel
+  ) {
     this.owned.addAll(owned);
     for (int i = 0; i < SLOT_COUNT && i < slotNames.size(); i++) {
       Power power = Power.byName(slotNames.get(i));
       slots[i] = power != null && this.owned.contains(power) ? power : null;
     }
+    this.speedLevel = speedLevel;
   }
 
   // ---- owning ----
@@ -159,12 +169,23 @@ public final class PlayerPowers {
     return chargeStart.getOrDefault(power, 0);
   }
 
+  // ---- super speed ----
+
+  public int speedLevel() {
+    return speedLevel;
+  }
+
+  public void setSpeedLevel(int level) {
+    speedLevel = Math.max(1, Math.min(level, MAX_SPEED_LEVEL));
+  }
+
   // ---- client sync ----
 
   public void applySync(
     List<Power> owned,
     List<Optional<Power>> slots,
-    List<Power> active
+    List<Power> active,
+    int speedLevel
   ) {
     this.owned.clear();
     this.owned.addAll(owned);
@@ -173,5 +194,6 @@ public final class PlayerPowers {
     }
     this.active.clear();
     this.active.addAll(active);
+    this.speedLevel = speedLevel;
   }
 }

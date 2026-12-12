@@ -15,6 +15,7 @@ public final class AbilityHud implements LayeredDraw.Layer {
   private static final int ACTIVE = 0xFFB040FF;
   private static final int READY = 0xFFAAAAAA;
   private static final int EMPTY = 0xFF555555;
+  private static final int SPEED = 0xFFFFCC33;
 
   @Override
   public void render(GuiGraphics graphics, DeltaTracker deltaTracker) {
@@ -27,8 +28,9 @@ public final class AbilityHud implements LayeredDraw.Layer {
       return;
     }
 
+    boolean showSpeed = powers.has(Power.SUPER_SPEED);
     int x = graphics.guiWidth() / 2 + 98;
-    int y = graphics.guiHeight() - 34;
+    int y = graphics.guiHeight() - 34 - (showSpeed ? 11 : 0);
     for (int i = 0; i < PlayerPowers.SLOT_COUNT; i++) {
       Optional<Power> slot = powers.slot(i);
       boolean active = slot.map(powers::isActive).orElse(false);
@@ -39,6 +41,20 @@ public final class AbilityHud implements LayeredDraw.Layer {
         .append("] ")
         .append(slot.map(Power::displayName).orElse(Component.literal("-")));
       graphics.drawString(mc.font, line, x, y + i * 11, color);
+    }
+    if (showSpeed) {
+      int color = powers.isActive(Power.SUPER_SPEED) ? SPEED : READY;
+      graphics.drawString(
+        mc.font,
+        Component.translatable(
+          "hud.superserummod.speed_level",
+          powers.speedLevel(),
+          PlayerPowers.MAX_SPEED_LEVEL
+        ),
+        x,
+        y + PlayerPowers.SLOT_COUNT * 11,
+        color
+      );
     }
   }
 }

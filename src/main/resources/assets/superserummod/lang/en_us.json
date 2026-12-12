@@ -42,6 +42,11 @@
   "key.superserummod.ability_1": "Ability Slot 1",
   "key.superserummod.ability_2": "Ability Slot 2",
   "key.superserummod.ability_3": "Ability Slot 3",
+  "key.superserummod.speed_up": "Speed Level Up",
+  "key.superserummod.speed_down": "Speed Level Down",
+  "key.superserummod.speed_scroll": "Speed Level (hold + scroll)",
+
+  "hud.superserummod.speed_level": "Speed Lv %s/%s",
 
   "tooltip.superserummod.serum": "Inject with an Injector (serum in offhand)",
 

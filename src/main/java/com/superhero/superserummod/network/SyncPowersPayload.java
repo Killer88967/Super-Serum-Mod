@@ -19,7 +19,8 @@ public record SyncPowersPayload(
   int entityId,
   List<Power> owned,
   List<Optional<Power>> slots,
-  List<Power> active
+  List<Power> active,
+  int speedLevel
 ) implements CustomPacketPayload {
   public static final Type<SyncPowersPayload> TYPE = new Type<>(
     ResourceLocation.fromNamespaceAndPath(SuperSerumMod.MODID, "sync_powers")
@@ -37,6 +38,8 @@ public record SyncPowersPayload(
     SyncPowersPayload::slots,
     Power.STREAM_CODEC.apply(ByteBufCodecs.list()),
     SyncPowersPayload::active,
+    ByteBufCodecs.VAR_INT,
+    SyncPowersPayload::speedLevel,
     SyncPowersPayload::new
   );
 
@@ -55,7 +58,12 @@ public record SyncPowersPayload(
       if (entity instanceof Player player) {
         player
           .getData(ModAttachments.POWERS)
-          .applySync(payload.owned(), payload.slots(), payload.active());
+          .applySync(
+            payload.owned(),
+            payload.slots(),
+            payload.active(),
+            payload.speedLevel()
+          );
       }
     });
   }
