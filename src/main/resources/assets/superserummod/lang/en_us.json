@@ -65,6 +65,7 @@
   "message.superserummod.serum.neutralized": "Your powers fade away",
   "message.superserummod.ability_used": "%s!",
   "message.superserummod.needs_speed": "Turn on Super Speed first",
+  "message.superserummod.phasing_stuck": "Can't stop phasing inside a block - walk out first",
 
   "speed_ability.superserummod.phasing": "Phasing",
   "speed_ability.superserummod.slow_motion": "Slow Motion",

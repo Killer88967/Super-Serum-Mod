@@ -5,6 +5,8 @@ import com.superhero.superserummod.registry.ModAttachments;
 import java.util.List;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 
 /** Server side of the speedster wheel. Real effects get filled in per ability (S4-S7). */
 public final class SpeedAbilities {
@@ -35,7 +37,24 @@ public final class SpeedAbilities {
     if (powers.isSpeedAbilityActive(ability) == on) {
       return;
     }
+    if (!on && ability == SpeedAbility.PHASING) {
+      return; // still inside of a wall, Phasing.tick switches it off once we're out
+    }
     powers.setSpeedAbilityActive(ability, on);
+    if (on && ability == SpeedAbility.PHASING) {
+      player
+        .level()
+        .playSound(
+          null,
+          player.getX(),
+          player.getY(),
+          player.getZ(),
+          SoundEvents.ILLUSIONER_MIRROR_MOVE,
+          SoundSource.PLAYERS,
+          0.8f,
+          1.6f
+        );
+    }
     // placeholder until each ability does something
     player.displayClientMessage(
       Component.translatable(

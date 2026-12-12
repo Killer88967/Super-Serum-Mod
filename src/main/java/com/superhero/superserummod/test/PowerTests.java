@@ -1,6 +1,7 @@
 package com.superhero.superserummod.test;
 
 import com.superhero.superserummod.SuperSerumMod;
+import com.superhero.superserummod.power.Phasing;
 import com.superhero.superserummod.power.PlayerPowers;
 import com.superhero.superserummod.power.Power;
 import com.superhero.superserummod.power.PowerActivation;
@@ -8,6 +9,7 @@ import com.superhero.superserummod.power.SpeedAbilities;
 import com.superhero.superserummod.power.SpeedAbility;
 import com.superhero.superserummod.power.behavior.SpeedBehavior;
 import com.superhero.superserummod.registry.ModAttachments;
+import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.NbtOps;
@@ -15,6 +17,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -223,6 +226,52 @@ public final class PowerTests {
     helper.assertTrue(
       !powers.isSpeedAbilityActive(SpeedAbility.PHASING),
       "Turning off Super Speed should switch abilities off"
+    );
+    helper.succeed();
+  }
+
+  @GameTest(template = "empty")
+  @SuppressWarnings("removal")
+  public static void phasingPassesWallsButNotBedrock(GameTestHelper helper) {
+    ServerPlayer player = helper.makeMockServerPlayerInLevel();
+    PlayerPowers powers = player.getData(ModAttachments.POWERS);
+    powers.grant(Power.SUPER_SPEED);
+    PowerActivation.setActive(player, Power.SUPER_SPEED, true);
+
+    BlockPos wall = helper.absolutePos(new BlockPos(1, 2, 1));
+    BlockPos bedrock = helper.absolutePos(new BlockPos(2, 2, 1));
+    helper.setBlock(new BlockPos(1, 2, 1), Blocks.STONE);
+    helper.setBlock(new BlockPos(2, 2, 1), Blocks.BEDROCK);
+    player.setPos(wall.getX() + 0.5, wall.getY() - 1, wall.getZ() + 0.5); // feet below the wall block
+
+    helper.assertTrue(
+      !Phasing.canPhaseThrough(
+        player,
+        Blocks.STONE.defaultBlockState(),
+        helper.getLevel(),
+        wall
+      ),
+      "Shouldn't phase without Phasing on"
+    );
+
+    SpeedAbilities.use(player, SpeedAbility.PHASING);
+    helper.assertTrue(
+      Phasing.canPhaseThrough(
+        player,
+        Blocks.STONE.defaultBlockState(),
+        helper.getLevel(),
+        wall
+      ),
+      "Should phase through stone"
+    );
+    helper.assertTrue(
+      !Phasing.canPhaseThrough(
+        player,
+        Blocks.BEDROCK.defaultBlockState(),
+        helper.getLevel(),
+        bedrock
+      ),
+      "Bedrock should stay solid"
     );
     helper.succeed();
   }

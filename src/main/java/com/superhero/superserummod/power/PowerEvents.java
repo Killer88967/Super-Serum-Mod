@@ -37,6 +37,7 @@ public final class PowerEvents {
   public static void onPlayerTick(PlayerTickEvent.Post event) {
     if (event.getEntity() instanceof ServerPlayer player) {
       PowerActivation.tick(player);
+      Phasing.tick(player);
     }
   }
 
@@ -44,6 +45,7 @@ public final class PowerEvents {
   public static void onIncomingDamage(LivingIncomingDamageEvent event) {
     if (event.getEntity() instanceof ServerPlayer player) {
       SpeedPassives.tryDodge(player, event);
+      Phasing.onIncomingDamage(player, event);
     }
   }
 
