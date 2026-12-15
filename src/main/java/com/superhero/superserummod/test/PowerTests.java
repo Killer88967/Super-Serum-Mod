@@ -325,14 +325,14 @@ public final class PowerTests {
   @SuppressWarnings("removal")
   public static void lightningHitsWhatYouLookAt(GameTestHelper helper) {
     ServerPlayer player = helper.makeMockServerPlayerInLevel();
-    player.setPos(helper.absoluteVec(new Vec3(1.5, 1, 1.5)));
+    player.setPos(helper.absoluteVec(new Vec3(0.5, 1, 1.5)));
     player.setYRot(-90f); // look along +X
     player.setYHeadRot(-90f);
     player.setXRot(0f);
     player.getData(ModAttachments.POWERS).grant(Power.SUPER_SPEED);
     PowerActivation.setActive(player, Power.SUPER_SPEED, true);
 
-    Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(5, 1, 1));
+    Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(2, 1, 1));
     SpeedAbilities.use(player, SpeedAbility.LIGHTNING);
 
     helper.assertTrue(
