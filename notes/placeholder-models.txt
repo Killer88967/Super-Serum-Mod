@@ -1,39 +1,96 @@
-HYDRAULIC PRESS MODELS - models/block/
-======================================
+=========================================
+MACHINE MODELS (GeckoLib) - PLACEHOLDERS
+=========================================
 
-The two JSON files in this folder are PLACEHOLDERS.
-Overwrite them with your Blockbench exports (same file names).
+All 4 machines are now animated GeckoLib models.
+The current models, animations and textures are PLACEHOLDERS that
+were generated from your old _front/_side/_top textures.
+Replace them with your own Blockbench work (SAME file names).
 
-Blockbench project type: "Java Block/Item"
-Both models must FACE NORTH (the game rotates them for other directions).
-Keep everything inside the 16 x 16 x 16 block space.
+Machines:  hydraulic_press, mixer, crystallizer, centrifuge
 
-1. hydraulic_press.json  - THE BASE
-   - Everything that does NOT move: bed, frame, pillars, top cap
-   - The current placeholder has:
-       Bed (bottom) ..... y 0 to 4
-       Top cap .......... y 12 to 16
-       4 corner pillars . y 4 to 12, 2x2 each
 
-2. hydraulic_press_head.json - THE MOVING PART
-   - ONLY the part that moves up and down
-   - Model it at its RESTING (TOP) position
-   - The code slides it straight down 4 pixels while pressing,
-     then lifts it back up
-   - At full travel the bottom of the head should touch the bed
-       placeholder: head bottom at y 8 -> moves down 4 -> y 4 (bed top)
-   - Anything sticking up (rod/piston shaft) must stay hidden
-     inside the base at BOTH the top and bottom of the stroke
-       placeholder: rod y 11 to 16, hidden inside the top cap
+SETUP
+-----
+- Blockbench + the "GeckoLib Animation Utils" plugin
+  (File > Plugins > search "GeckoLib")
+- New project type: "GeckoLib Animated Model" -> "Block/Item"
+- You can open the current .geo.json files in Blockbench
+  as a starting point
 
-   Need a different travel distance? Tell Killer.
-   It's one number in the code (TRAVEL in HydraulicPressRenderer).
 
-TEXTURES
-   Current texture names used by the models:
-     superserummod:block/hydraulic_press_side
-     superserummod:block/hydraulic_press_front
-     superserummod:block/hydraulic_press_top
-   You can use different or more textures. Just keep the PNGs in
-   textures/block/ and the "particle" texture set (used for the
-   block-breaking particles).
+FILES PER MACHINE (example: mixer)
+----------------------------------
+  geo/block/mixer.geo.json               <- the model
+  animations/block/mixer.animation.json  <- the animations
+  textures/block/mixer.png               <- the texture
+
+File names must match the machine name exactly.
+The same model is also used for the item (in hand/inventory),
+so there's nothing extra to make for the item.
+
+
+MODEL REQUIREMENTS
+------------------
+- The FRONT of the machine must face NORTH in Blockbench
+  (the game rotates it for the other directions).
+  If it shows up backwards in game, tell Killer. It's a one-line fix.
+- Stay inside one block: 16 x 16 x 16.
+  Small details can poke out a little, but the hitbox is always a
+  full block, so don't go far outside it.
+- Put everything under one bone called "root".
+- Give every moving part its OWN bone (child of root), so it can be
+  animated on its own. Bone names are up to you.
+  Current placeholder bones:
+    hydraulic_press: root, head    (head = the part that presses)
+    mixer:           root, liquid, paddle
+    crystallizer:    root, crystals
+    centrifuge:      root, rotor
+- Set each moving bone's PIVOT where it should rotate around
+  (centre of the rotor, paddle shaft, etc.)
+
+
+ANIMATION REQUIREMENTS
+----------------------
+Every machine needs exactly these two animations, with these
+EXACT names (lowercase):
+
+  "working" - plays while the machine is running (has fuel and is
+              crafting). Loop mode: LOOP
+  "idle"    - plays when it's off. Loop mode: LOOP
+              Can be almost still (a small hum or wobble), or you
+              can leave every bone at rest
+
+The game blends between the two over 1/4 second, so the two
+animations don't have to line up.
+
+Ideas for "working":
+  hydraulic_press - head slams down onto the bed and lifts back up
+  mixer           - paddle spins, liquid bobs/sloshes
+  crystallizer    - crystals slowly grow/pulse (current loop is 4s)
+  centrifuge      - rotor spins fast
+
+Any length is fine. Make the loop seamless (last keyframe = first).
+
+
+TEXTURE REQUIREMENTS
+--------------------
+- ONE texture per machine (all faces on one atlas)
+- Size: any power of 2 (current placeholders are 64 x 64).
+  It must match the texture size set in the Blockbench project.
+- Box UV or per-face UV both work
+- Want GLOWING parts (screens, lights)? Make an extra file
+  <name>_glowmask.png: same size, only the glowing pixels,
+  everything else transparent. Tell Killer so he can enable it
+  (it needs a line of code).
+- Want an ANIMATED texture (blinking lights)? Possible. Tell Killer.
+
+
+KEEP THESE FILES (don't delete)
+-------------------------------
+  textures/block/<name>_front.png / _side.png / _top.png
+  models/block/hydraulic_press.json
+
+They're no longer drawn on the machine. They're only used for the
+block-breaking particles. You can repaint them to match your new
+textures, but keep the names.

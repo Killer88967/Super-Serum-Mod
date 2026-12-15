@@ -1,36 +1,62 @@
 =========================================
-SERUM ITEMS - textures/item/
+MISSING / REPLACEMENT TEXTURES - textures/item/
 =========================================
 
 All 16 x 16 PNG, transparent background, vanilla-style pixel art.
 
-1. superium_serum.png - "Superium Serum" (the filled vial)
-   - SAME vial shape as glass_vial.png, but FILLED with liquid (glass is filled, not the top)
-   - One texture is used for every serum (Flight Serum, Super Speed
-     Serum, etc.) - the code will later tint the liquid a different
-     color for each power
-   - To make tinting possible, split it into TWO files:
-       superium_serum.png ........ the vial only: glass, cap/cork,
-                                   highlights - NO liquid
-       superium_serum_liquid.png . ONLY the liquid, drawn in WHITE /
-                                   LIGHT GREY shades (no color!) -
-                                   the game colors it per power
-   - Both files line up pixel-for-pixel (the liquid sits inside the vial)
-   - Can be animated (bubbles in the liquid) with a .mcmeta,
-     if so animate BOTH files with the same frame count
 
-2. neutralizer_serum.png - "Neutralizer Serum"
-   - Same vial shape again, filled with a pale, milky white/grey liquid
-     (it's made with milk and removes all powers)
-   - This one is a single normal texture, no tinting needed
-   - Should look "calm/clean" compared to the glowing power serums
+1. superium_codex.png - "The Superium Codex" (guide book)
+   ------------------------------------------------------
+   - The in-game guide book (opens like Patchouli/Modonomicon books,
+     with pages of explanations and crafting grids)
+   - The current file is a PLACEHOLDER: a purple book with a gold
+     emblem and white page edges. Replace it.
+   - Should read clearly as a BOOK, similar size/angle to the
+     vanilla book / enchanted book item
+   - Superium theme: purple cover (match raw_superium /
+     refined_superium purples), gold or light trim,
+     a Superium crystal or vial symbol on the cover
+   - Crafted from a book + Superium Powder, so a "dusted
+     with purple" look is a nice touch
+   - Optional: animated shimmer on the emblem with a .mcmeta
 
-3. injector.png - "Injector"
-   - A syringe / auto-injector, held diagonally like a tool
-     (needle pointing up-right, like how vanilla swords are angled)
-   - Iron grey body and plunger, small glass window in the middle,
-     thin needle tip
-   - It's held in the main hand while the serum is in the offhand,
-     so it should read clearly as a TOOL, not a potion
-   - Crafted from an iron nugget (needle), glass vial (body) and
-     iron ingot (plunger) - matching that look is a nice touch
+
+2. superium_serum.png + superium_serum_liquid.png - "Superium Serum"
+   -----------------------------------------------------------------
+   The NEUTRALIZER vial looks better, so it becomes the base for
+   the power serum:
+
+   STEP 1 - Copy neutralizer_serum.png. That copy is your starting
+            point for BOTH files below (same outline, cork/cap,
+            glass and highlights).
+
+   STEP 2 - superium_serum.png = the VIAL ONLY
+     - Take the copy and remove the milky liquid. Replace those
+       pixels with empty glass (the same see-through light-blue
+       glass as the top part of the vial).
+     - Give it its own look so it doesn't get mixed up with the
+       Neutralizer: e.g. a purple band on the cap/cork (the
+       current serum uses #ae12b9) or a different cap colour
+     - Keep the glass highlights
+
+   STEP 3 - superium_serum_liquid.png = the LIQUID ONLY
+     - Fully transparent everywhere EXCEPT where the liquid goes
+     - Liquid sits exactly where the neutralizer's milk is
+       (inside the lower glass, pixels line up 1:1 with the vial)
+     - Draw it in WHITE / LIGHT GREY shades only, NO colour.
+       The game tints it per power:
+         Flight / Super Speed / Super Jump / Super Strength /
+         Laser Eyes each get their own colour
+     - Use shading (lighter top line, darker bottom/right side,
+       a bubble or two) so it still looks like liquid when tinted
+
+   Both files must be the SAME size and line up pixel-for-pixel.
+   Animated bubbles are allowed. If you animate them, BOTH files
+   need a .mcmeta with the SAME frame count and frametime.
+
+
+3. neutralizer_serum.png - NO CHANGE
+   ---------------------------------
+   Keep it as it is (milky white liquid, single texture, no tint).
+   Just make sure the new Superium Serum is clearly different
+   from it at a glance in the hotbar.
