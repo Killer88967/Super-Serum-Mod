@@ -2,6 +2,7 @@ package com.superhero.superserummod.registry;
 
 import com.superhero.superserummod.SuperSerumMod;
 import com.superhero.superserummod.item.InjectorItem;
+import com.superhero.superserummod.item.MachineBlockItem;
 import com.superhero.superserummod.item.SerumItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.BucketItem;
@@ -72,14 +73,22 @@ public final class ModItems {
     ITEMS.registerSimpleBlockItem(ModBlocks.SUPERIUM_ORE);
   public static final DeferredItem<BlockItem> DEEPSLATE_SUPERIUM_ORE =
     ITEMS.registerSimpleBlockItem(ModBlocks.DEEPSLATE_SUPERIUM_ORE);
-  public static final DeferredItem<BlockItem> HYDRAULIC_PRESS =
-    ITEMS.registerSimpleBlockItem(ModBlocks.HYDRAULIC_PRESS);
-  public static final DeferredItem<BlockItem> MIXER =
-    ITEMS.registerSimpleBlockItem(ModBlocks.MIXER);
-  public static final DeferredItem<BlockItem> CRYSTALLIZER =
-    ITEMS.registerSimpleBlockItem(ModBlocks.CRYSTALLIZER);
-  public static final DeferredItem<BlockItem> CENTRIFUGE =
-    ITEMS.registerSimpleBlockItem(ModBlocks.CENTRIFUGE);
+  public static final DeferredItem<MachineBlockItem> HYDRAULIC_PRESS =
+    ITEMS.registerItem("hydraulic_press", p ->
+      new MachineBlockItem(ModBlocks.HYDRAULIC_PRESS.get(), p)
+    );
+  public static final DeferredItem<MachineBlockItem> MIXER = ITEMS.registerItem(
+    "mixer",
+    p -> new MachineBlockItem(ModBlocks.MIXER.get(), p)
+  );
+  public static final DeferredItem<MachineBlockItem> CRYSTALLIZER =
+    ITEMS.registerItem("crystallizer", p ->
+      new MachineBlockItem(ModBlocks.CRYSTALLIZER.get(), p)
+    );
+  public static final DeferredItem<MachineBlockItem> CENTRIFUGE =
+    ITEMS.registerItem("centrifuge", p ->
+      new MachineBlockItem(ModBlocks.CENTRIFUGE.get(), p)
+    );
 
   private ModItems() {}
 

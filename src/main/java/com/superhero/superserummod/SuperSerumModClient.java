@@ -1,8 +1,8 @@
 package com.superhero.superserummod;
 
 import com.superhero.superserummod.client.*;
-import com.superhero.superserummod.client.renderer.HydraulicPressRenderer;
 import com.superhero.superserummod.client.renderer.SonicBoomRenderer;
+import com.superhero.superserummod.item.MachineBlockItem;
 import com.superhero.superserummod.registry.ModBlockEntities;
 import com.superhero.superserummod.registry.ModFluids;
 import com.superhero.superserummod.registry.ModItems;
@@ -11,6 +11,8 @@ import com.superhero.superserummod.screen.CentrifugeScreen;
 import com.superhero.superserummod.screen.CrystallizerScreen;
 import com.superhero.superserummod.screen.HydraulicPressScreen;
 import com.superhero.superserummod.screen.MixerScreen;
+import java.util.List;
+import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
@@ -20,22 +22,25 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.client.model.DynamicFluidContainerModel;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.registries.DeferredItem;
+import software.bernie.geckolib.model.DefaultedBlockGeoModel;
+import software.bernie.geckolib.renderer.GeoBlockRenderer;
+import software.bernie.geckolib.renderer.GeoItemRenderer;
 
 @Mod(value = SuperSerumMod.MODID, dist = Dist.CLIENT)
 public class SuperSerumModClient {
   public SuperSerumModClient(IEventBus modEventBus) {
     modEventBus.addListener(SuperSerumModClient::registerScreens);
     modEventBus.addListener(SuperSerumModClient::registerRenderers);
-    modEventBus.addListener(SuperSerumModClient::registerModels);
     modEventBus.addListener(SuperSerumModClient::clientSetup);
     modEventBus.addListener(SuperSerumModClient::registerClientExtensions);
     modEventBus.addListener(SuperSerumModClient::registerItemColors);
@@ -77,14 +82,21 @@ public class SuperSerumModClient {
   private static void registerRenderers(
     EntityRenderersEvent.RegisterRenderers event
   ) {
+    // the model, animation and texture are found by the block entity's name
     event.registerBlockEntityRenderer(
       ModBlockEntities.HYDRAULIC_PRESS.get(),
-      HydraulicPressRenderer::new
+      ctx -> new GeoBlockRenderer<>(ModBlockEntities.HYDRAULIC_PRESS.get())
     );
-  }
-
-  private static void registerModels(ModelEvent.RegisterAdditional event) {
-    event.register(HydraulicPressRenderer.HEAD_MODEL);
+    event.registerBlockEntityRenderer(ModBlockEntities.MIXER.get(), ctx ->
+      new GeoBlockRenderer<>(ModBlockEntities.MIXER.get())
+    );
+    event.registerBlockEntityRenderer(
+      ModBlockEntities.CRYSTALLIZER.get(),
+      ctx -> new GeoBlockRenderer<>(ModBlockEntities.CRYSTALLIZER.get())
+    );
+    event.registerBlockEntityRenderer(ModBlockEntities.CENTRIFUGE.get(), ctx ->
+      new GeoBlockRenderer<>(ModBlockEntities.CENTRIFUGE.get())
+    );
   }
 
   private static void clientSetup(FMLClientSetupEvent event) {
@@ -134,6 +146,30 @@ public class SuperSerumModClient {
       },
       ModFluids.SUPERIUM_SOLUTION_TYPE.get()
     );
+
+    for (DeferredItem<MachineBlockItem> machine : List.of(
+      ModItems.HYDRAULIC_PRESS,
+      ModItems.MIXER,
+      ModItems.CRYSTALLIZER,
+      ModItems.CENTRIFUGE
+    )) {
+      event.registerItem(
+        new IClientItemExtensions() {
+          private GeoItemRenderer<MachineBlockItem> renderer;
+
+          @Override
+          public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+            if (renderer == null) {
+              renderer = new GeoItemRenderer<>(
+                new DefaultedBlockGeoModel<>(machine.getId())
+              );
+            }
+            return renderer;
+          }
+        },
+        machine.get()
+      );
+    }
   }
 
   private static void registerItemColors(

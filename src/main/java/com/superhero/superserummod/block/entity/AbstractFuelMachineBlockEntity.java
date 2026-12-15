@@ -23,6 +23,12 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
+import software.bernie.geckolib.animatable.GeoBlockEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 /**
  * Base for machines that burn furnace fuel to process a recipe.
@@ -30,7 +36,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  */
 public abstract class AbstractFuelMachineBlockEntity<R>
   extends BlockEntity
-  implements MenuProvider
+  implements MenuProvider, GeoBlockEntity
 {
   protected final int fuelSlot;
   protected final ItemStackHandler items;
@@ -40,6 +46,13 @@ public abstract class AbstractFuelMachineBlockEntity<R>
   protected int progress;
   protected int prevProgress; // client only, for smooth animation
   protected int maxProgress = 200;
+  private static final RawAnimation WORKING_ANIM =
+    RawAnimation.begin().thenLoop("working");
+  private static final RawAnimation IDLE_ANIM = RawAnimation.begin().thenLoop(
+    "idle"
+  );
+  private final AnimatableInstanceCache geoCache =
+    GeckoLibUtil.createInstanceCache(this);
 
   protected final ContainerData data = new ContainerData() {
     @Override
@@ -279,5 +292,26 @@ public abstract class AbstractFuelMachineBlockEntity<R>
     litDuration = tag.getInt("lit_duration");
     progress = tag.getInt("progress");
     maxProgress = tag.getInt("max_progress");
+  }
+
+  @Override
+  public void registerControllers(
+    AnimatableManager.ControllerRegistrar controllers
+  ) {
+    // 5 tick blend between working and idle
+    controllers.add(
+      new AnimationController<>(this, "machine", 5, state ->
+        state.setAndContinue(
+          getBlockState().getValue(AbstractMachineBlock.WORKING)
+            ? WORKING_ANIM
+            : IDLE_ANIM
+        )
+      )
+    );
+  }
+
+  @Override
+  public AnimatableInstanceCache getAnimatableInstanceCache() {
+    return geoCache;
   }
 }
