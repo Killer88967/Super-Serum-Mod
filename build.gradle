@@ -34,6 +34,13 @@ repositories {
             includeGroup("software.bernie.geckolib")
         }
     }
+    maven {
+        name = "Modonomicon"
+        url = "https://dl.cloudsmith.io/public/klikli-dev/mods/maven/"
+        content {
+            includeGroup("com.klikli_dev")
+        }
+    }
 }
 
 base {
@@ -123,6 +130,7 @@ configurations {
 
 dependencies {
     implementation "software.bernie.geckolib:geckolib-neoforge-1.21.1:4.9.6"
+    implementation("com.klikli_dev:modonomicon-1.21.1-neoforge:1.123.3") { transitive = false }
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.
