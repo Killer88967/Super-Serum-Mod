@@ -8,6 +8,7 @@ import com.superhero.superserummod.power.PowerActivation;
 import com.superhero.superserummod.power.SlowMotion;
 import com.superhero.superserummod.power.SpeedAbilities;
 import com.superhero.superserummod.power.SpeedAbility;
+import com.superhero.superserummod.power.Tornado;
 import com.superhero.superserummod.power.behavior.SpeedBehavior;
 import com.superhero.superserummod.registry.ModAttachments;
 import net.minecraft.core.BlockPos;
@@ -317,6 +318,52 @@ public final class PowerTests {
       "Arrows should speed back up"
     );
     helper.assertTrue(!arrow.isNoGravity(), "Arrows should fall again");
+    helper.succeed();
+  }
+
+  @GameTest(template = "empty")
+  @SuppressWarnings("removal")
+  public static void lightningHitsWhatYouLookAt(GameTestHelper helper) {
+    ServerPlayer player = helper.makeMockServerPlayerInLevel();
+    player.setPos(helper.absoluteVec(new Vec3(1.5, 1, 1.5)));
+    player.setYRot(-90f); // look along +X
+    player.setYHeadRot(-90f);
+    player.setXRot(0f);
+    player.getData(ModAttachments.POWERS).grant(Power.SUPER_SPEED);
+    PowerActivation.setActive(player, Power.SUPER_SPEED, true);
+
+    Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(5, 1, 1));
+    SpeedAbilities.use(player, SpeedAbility.LIGHTNING);
+
+    helper.assertTrue(
+      zombie.getHealth() < zombie.getMaxHealth(),
+      "Lightning should hit the zombie"
+    );
+    helper.succeed();
+  }
+
+  @GameTest(template = "empty")
+  @SuppressWarnings("removal")
+  public static void tornadoLiftsThenFlings(GameTestHelper helper) {
+    ServerPlayer player = helper.makeMockServerPlayerInLevel();
+    player.setPos(helper.absoluteVec(new Vec3(1.5, 1, 1.5)));
+    player.getData(ModAttachments.POWERS).grant(Power.SUPER_SPEED);
+    PowerActivation.setActive(player, Power.SUPER_SPEED, true);
+
+    Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(4, 1, 1)); // 3 blocks away
+
+    SpeedAbilities.use(player, SpeedAbility.TORNADO);
+    Tornado.tick(player);
+    helper.assertTrue(
+      zombie.getDeltaMovement().y > 0,
+      "Tornado should lift the zombie"
+    );
+
+    SpeedAbilities.use(player, SpeedAbility.TORNADO); // switch off = fling
+    helper.assertTrue(
+      zombie.getDeltaMovement().x > 0.5,
+      "Zombie should be flung away"
+    );
     helper.succeed();
   }
 }

@@ -40,6 +40,7 @@ public final class PowerEvents {
       PowerActivation.tick(player);
       Phasing.tick(player);
       SlowMotion.tick(player);
+      Tornado.tick(player);
     }
   }
 

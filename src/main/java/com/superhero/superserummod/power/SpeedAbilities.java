@@ -8,7 +8,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 
-/** Server side of the speedster wheel. Real effects get filled in per ability (S4-S7). */
+/** Server side of the speedster wheel. Real effects get filled in per ability. */
 public final class SpeedAbilities {
   private SpeedAbilities() {}
 
@@ -48,6 +48,13 @@ public final class SpeedAbilities {
         SlowMotion.stop(player);
       }
     }
+    if (ability == SpeedAbility.TORNADO) {
+      if (on) {
+        Tornado.start(player);
+      } else {
+        Tornado.stop(player);
+      }
+    }
     if (on && ability == SpeedAbility.PHASING) {
       player
         .level()
@@ -62,7 +69,7 @@ public final class SpeedAbilities {
           1.6f
         );
     }
-    // placeholder until each ability does something
+    // tell the player it switched
     player.displayClientMessage(
       Component.translatable(
         on
@@ -76,14 +83,9 @@ public final class SpeedAbilities {
   }
 
   private static void fire(ServerPlayer player, SpeedAbility ability) {
-    // placeholder until each ability does something
-    player.displayClientMessage(
-      Component.translatable(
-        "message.superserummod.ability_used",
-        ability.displayName()
-      ),
-      true
-    );
+    if (ability == SpeedAbility.LIGHTNING) {
+      SpeedLightning.fire(player);
+    }
   }
 
   /** Called when Super Speed switches off */
