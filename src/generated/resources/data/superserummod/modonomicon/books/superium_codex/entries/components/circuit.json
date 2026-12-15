@@ -1,0 +1,36 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "components",
+  "description": "book.superserummod.superium_codex.components.circuit.description",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "superserummod:superium_circuit"
+  },
+  "name": "book.superserummod.superium_codex.components.circuit.name",
+  "pages": [
+    {
+      "type": "modonomicon:crafting_recipe",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "recipe_id_1": "superserummod:superium_circuit",
+      "text": "book.superserummod.superium_codex.components.circuit.page0.text",
+      "title1": "",
+      "title2": ""
+    }
+  ],
+  "parents": [
+    {
+      "draw_arrow": true,
+      "entry": "components/coil",
+      "line_enabled": true,
+      "line_reversed": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 5,
+  "x": 2,
+  "y": 0
+}

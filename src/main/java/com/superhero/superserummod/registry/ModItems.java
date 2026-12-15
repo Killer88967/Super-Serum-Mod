@@ -1,6 +1,7 @@
 package com.superhero.superserummod.registry;
 
 import com.superhero.superserummod.SuperSerumMod;
+import com.superhero.superserummod.item.CodexItem;
 import com.superhero.superserummod.item.InjectorItem;
 import com.superhero.superserummod.item.MachineBlockItem;
 import com.superhero.superserummod.item.SerumItem;
@@ -58,6 +59,12 @@ public final class ModItems {
     InjectorItem::new,
     new Item.Properties().stacksTo(1)
   );
+  public static final DeferredItem<CodexItem> SUPERIUM_CODEX =
+    ITEMS.registerItem(
+      "superium_codex",
+      CodexItem::new,
+      new Item.Properties().stacksTo(1)
+    );
 
   // Bucket Item
   public static final DeferredItem<BucketItem> SUPERIUM_SOLUTION_BUCKET =

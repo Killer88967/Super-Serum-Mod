@@ -1,0 +1,49 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "getting_started",
+  "description": "book.superserummod.superium_codex.getting_started.powder.description",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "superserummod:superium_powder"
+  },
+  "name": "book.superserummod.superium_codex.getting_started.powder.name",
+  "pages": [
+    {
+      "type": "modonomicon:spotlight",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "item": {
+        "count": 1,
+        "item": "superserummod:superium_powder"
+      },
+      "text": "book.superserummod.superium_codex.getting_started.powder.page0.text",
+      "title": ""
+    },
+    {
+      "type": "modonomicon:crafting_recipe",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "recipe_id_1": "superserummod:hydraulic_press",
+      "text": "book.superserummod.superium_codex.getting_started.powder.page1.text",
+      "title1": "",
+      "title2": ""
+    }
+  ],
+  "parents": [
+    {
+      "draw_arrow": true,
+      "entry": "getting_started/ore",
+      "line_enabled": true,
+      "line_reversed": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 1,
+  "x": 0,
+  "y": 0
+}

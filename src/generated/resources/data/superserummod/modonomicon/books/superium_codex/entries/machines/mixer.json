@@ -1,0 +1,47 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "machines",
+  "description": "book.superserummod.superium_codex.machines.mixer.description",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "superserummod:mixer"
+  },
+  "name": "book.superserummod.superium_codex.machines.mixer.name",
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.superserummod.superium_codex.machines.mixer.page0.text",
+      "title": "book.superserummod.superium_codex.machines.mixer.page0.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "modonomicon:crafting_recipe",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "recipe_id_1": "superserummod:mixer",
+      "text": "book.superserummod.superium_codex.machines.mixer.page1.text",
+      "title1": "",
+      "title2": ""
+    }
+  ],
+  "parents": [
+    {
+      "draw_arrow": true,
+      "entry": "machines/press",
+      "line_enabled": true,
+      "line_reversed": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 1,
+  "x": -1,
+  "y": 0
+}

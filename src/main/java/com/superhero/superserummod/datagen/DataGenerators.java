@@ -1,6 +1,10 @@
 package com.superhero.superserummod.datagen;
 
+import com.klikli_dev.modonomicon.api.datagen.AddToModonomiconLanguageProvider;
+import com.klikli_dev.modonomicon.api.datagen.LanguageProviderCache;
+import com.klikli_dev.modonomicon.api.datagen.NeoBookProvider;
 import com.superhero.superserummod.SuperSerumMod;
+import com.superhero.superserummod.datagen.codex.SuperiumCodexBook;
 import com.superhero.superserummod.worldgen.ModWorldGenProvider;
 import java.util.List;
 import java.util.Set;
@@ -25,6 +29,7 @@ public final class DataGenerators {
     PackOutput output = generator.getPackOutput();
     ExistingFileHelper efh = event.getExistingFileHelper();
     CompletableFuture<HolderLookup.Provider> lookup = event.getLookupProvider();
+    LanguageProviderCache codexLang = new LanguageProviderCache("en_us");
 
     generator.addProvider(
       event.includeClient(),
@@ -60,6 +65,20 @@ public final class DataGenerators {
     generator.addProvider(
       event.includeServer(),
       new ModWorldGenProvider(output, lookup)
+    );
+
+    generator.addProvider(
+      event.includeServer(),
+      NeoBookProvider.of(event, new SuperiumCodexBook(codexLang))
+    );
+    generator.addProvider(
+      event.includeClient(),
+      new AddToModonomiconLanguageProvider(
+        output,
+        "superserummod_codex",
+        "en_us",
+        codexLang
+      )
     );
   }
 }

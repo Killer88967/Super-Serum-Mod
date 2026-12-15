@@ -33,6 +33,7 @@
   "item.superserummod.superium_serum.with_power": "%s Serum",
   "item.superserummod.neutralizer_serum": "Neutralizer Serum",
   "item.superserummod.injector": "Injector",
+  "item.superserummod.superium_codex": "The Superium Codex",
 
   "gui.superserummod.mixer.water": "Water: %s / %s mB",
   "gui.superserummod.mixer.solution": "Superium Solution: %s / %s mB",

@@ -124,6 +124,18 @@ public class ModRecipeProvider extends RecipeProvider {
       .unlockedBy(getHasName(ModItems.GLASS_VIAL), has(ModItems.GLASS_VIAL))
       .save(output);
 
+    // ---- items ----
+    ShapelessRecipeBuilder.shapeless(
+      RecipeCategory.MISC,
+      ModItems.SUPERIUM_CODEX
+    )
+      .requires(Items.BOOK)
+      .requires(ModItems.SUPERIUM_POWDER)
+      .unlockedBy(
+        getHasName(ModItems.SUPERIUM_POWDER),
+        has(ModItems.SUPERIUM_POWDER)
+      );
+
     // ---- machinery ----
     ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.HYDRAULIC_PRESS)
       .pattern(" P ")

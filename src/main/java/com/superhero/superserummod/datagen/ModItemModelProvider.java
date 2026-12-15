@@ -30,6 +30,7 @@ public class ModItemModelProvider extends ItemModelProvider {
     basicItem(ModItems.SUPERIUM_SERUM.get());
     basicItem(ModItems.NEUTRALIZER_SERUM.get());
     basicItem(ModItems.INJECTOR.get());
+    basicItem(ModItems.SUPERIUM_CODEX.get());
 
     withExistingParent(
       ModItems.SUPERIUM_SOLUTION_BUCKET.getId().getPath(),

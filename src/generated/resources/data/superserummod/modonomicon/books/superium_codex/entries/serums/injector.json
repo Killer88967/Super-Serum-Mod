@@ -1,0 +1,36 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "serums",
+  "description": "book.superserummod.superium_codex.serums.injector.description",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "superserummod:injector"
+  },
+  "name": "book.superserummod.superium_codex.serums.injector.name",
+  "pages": [
+    {
+      "type": "modonomicon:crafting_recipe",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "recipe_id_1": "superserummod:injector",
+      "text": "book.superserummod.superium_codex.serums.injector.page0.text",
+      "title1": "",
+      "title2": ""
+    }
+  ],
+  "parents": [
+    {
+      "draw_arrow": true,
+      "entry": "serums/serum",
+      "line_enabled": true,
+      "line_reversed": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 1,
+  "x": 1,
+  "y": -1
+}

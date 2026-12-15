@@ -1,0 +1,28 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "serums",
+  "description": "book.superserummod.superium_codex.serums.serum.description",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "superserummod:superium_serum"
+  },
+  "name": "book.superserummod.superium_codex.serums.serum.name",
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.superserummod.superium_codex.serums.serum.page0.text",
+      "title": "book.superserummod.superium_codex.serums.serum.page0.title",
+      "use_markdown_in_title": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 0,
+  "x": -1,
+  "y": -1
+}

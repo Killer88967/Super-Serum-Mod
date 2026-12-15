@@ -1,0 +1,36 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "components",
+  "description": "book.superserummod.superium_codex.components.heating.description",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "superserummod:heating_element"
+  },
+  "name": "book.superserummod.superium_codex.components.heating.name",
+  "pages": [
+    {
+      "type": "modonomicon:crafting_recipe",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "recipe_id_1": "superserummod:heating_element",
+      "text": "book.superserummod.superium_codex.components.heating.page0.text",
+      "title1": "",
+      "title2": ""
+    }
+  ],
+  "parents": [
+    {
+      "draw_arrow": true,
+      "entry": "components/coil",
+      "line_enabled": true,
+      "line_reversed": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 2,
+  "x": 2,
+  "y": -2
+}
