@@ -6,7 +6,8 @@
   "mixins": [
     "PlayerMixin",
     "LivingEntityMixin",
-    "BlockStateBaseMixin"
+    "BlockStateBaseMixin",
+    "ModonomiconNetworkingMixin"
   ],
   "client": [
     "PlayerModelMixin"
