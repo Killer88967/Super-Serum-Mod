@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "minecraft:echo_shard"
+    },
+    "N": {
+      "item": "minecraft:nether_star"
+    },
+    "T": {
+      "item": "minecraft:totem_of_undying"
+    }
+  },
+  "pattern": [
+    "ETE",
+    "ENE",
+    "ETE"
+  ],
+  "result": {
+    "count": 1,
+    "id": "superserummod:swarm_catalyst"
+  }
+}

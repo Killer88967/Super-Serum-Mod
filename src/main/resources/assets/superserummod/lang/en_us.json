@@ -6,6 +6,7 @@
   "power.superserummod.super_jump": "Super Jump",
   "power.superserummod.super_strength": "Super Strength",
   "power.superserummod.laser_eyes": "Laser Eyes",
+  "power.superserummod.swarm": "Swarm",
 
   "block.superserummod.superium_ore": "Superium Ore",
   "block.superserummod.deepslate_superium_ore": "Deepslate Superium Ore",
@@ -20,6 +21,7 @@
   "item.superserummod.raw_superium": "Raw Superium",
   "item.superserummod.superium_powder": "Superium Powder",
   "item.superserummod.superium_catalyst": "Superium Catalyst",
+  "item.superserummod.swarm_catalyst": "Swarm Catalyst",
   "item.superserummod.superium_solution_bucket": "Superium Solution Bucket",
   "item.superserummod.refined_superium": "Refined Superium",
   "item.superserummod.iron_gear": "Iron Gear",

@@ -1,0 +1,47 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "serums",
+  "description": "book.superserummod.superium_codex.serums.swarm.description",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "superserummod:swarm_catalyst"
+  },
+  "name": "book.superserummod.superium_codex.serums.swarm.name",
+  "pages": [
+    {
+      "type": "modonomicon:crafting_recipe",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "recipe_id_1": "superserummod:swarm_catalyst",
+      "text": "book.superserummod.superium_codex.serums.swarm.page0.text",
+      "title1": "",
+      "title2": ""
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.superserummod.superium_codex.serums.swarm.page1.text",
+      "title": "book.superserummod.superium_codex.serums.swarm.page1.title",
+      "use_markdown_in_title": false
+    }
+  ],
+  "parents": [
+    {
+      "draw_arrow": true,
+      "entry": "serums/serum",
+      "line_enabled": true,
+      "line_reversed": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 4,
+  "x": -1,
+  "y": 1
+}

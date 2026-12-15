@@ -8,7 +8,6 @@ import java.util.function.BiConsumer;
 import net.minecraft.world.item.Items;
 
 public class SuperiumCodexBook extends SingleBookSubProvider {
-
   public SuperiumCodexBook(BiConsumer<String, String> lang) {
     super("superium_codex", SuperSerumMod.MODID, lang);
   }
@@ -254,7 +253,7 @@ public class SuperiumCodexBook extends SingleBookSubProvider {
         "serums",
         "Serums",
         ModItems.SUPERIUM_SERUM.get(),
-        new String[] { "_s_i_", "_b_n_" },
+        new String[] { "_s_i_", "_b_n_", "_w___" },
         c -> {
           var serum = c
             .entry(
@@ -307,6 +306,23 @@ public class SuperiumCodexBook extends SingleBookSubProvider {
               "Centrifuge Refined Superium with a **Milk Bucket**. It never botches. Injecting it removes **all** your powers and clears every effect."
             )
             .generate('n');
+          c
+            .entry(
+              "swarm",
+              "Swarm Serum",
+              "The rarest serum",
+              ModItems.SWARM_CATALYST.get()
+            )
+            .after(serum)
+            .crafting(
+              "The Swarm Catalyst needs a **Nehter Star**, six **Echo Shards** and two **Totems of Undying**.",
+              "swarm_catalyst"
+            )
+            .text(
+              "Swarm Serum",
+              "Centrifuge Refined Superium with a **Swarm Catalyst** as the modifier. It botches far more often than other serums, so a failed batch costs you the catalyst."
+            )
+            .generate('w');
         }
       )
         .generate()

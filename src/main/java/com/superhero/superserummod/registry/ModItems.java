@@ -24,6 +24,8 @@ public final class ModItems {
     ITEMS.registerSimpleItem("superium_powder");
   public static final DeferredItem<Item> SUPERIUM_CATALYST =
     ITEMS.registerSimpleItem("superium_catalyst");
+  public static final DeferredItem<Item> SWARM_CATALYST =
+    ITEMS.registerSimpleItem("swarm_catalyst");
   public static final DeferredItem<Item> REFINED_SUPERIUM =
     ITEMS.registerSimpleItem("refined_superium");
   public static final DeferredItem<Item> IRON_GEAR = ITEMS.registerSimpleItem(

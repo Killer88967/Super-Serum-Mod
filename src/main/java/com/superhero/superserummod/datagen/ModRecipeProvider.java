@@ -151,6 +151,16 @@ public class ModRecipeProvider extends RecipeProvider {
       )
       .save(output);
 
+    ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.SWARM_CATALYST)
+      .pattern("ETE")
+      .pattern("ENE")
+      .pattern("ETE")
+      .define('E', Items.ECHO_SHARD)
+      .define('T', Items.TOTEM_OF_UNDYING)
+      .define('N', Items.NETHER_STAR)
+      .unlockedBy(getHasName(Items.NETHER_STAR), has(Items.NETHER_STAR))
+      .save(output);
+
     // ---- machinery ----
     ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.HYDRAULIC_PRESS)
       .pattern(" P ")

@@ -19,6 +19,7 @@ public class ModItemModelProvider extends ItemModelProvider {
     basicItem(ModItems.RAW_SUPERIUM.get());
     basicItem(ModItems.SUPERIUM_POWDER.get());
     basicItem(ModItems.SUPERIUM_CATALYST.get());
+    basicItem(ModItems.SWARM_CATALYST.get());
     basicItem(ModItems.REFINED_SUPERIUM.get());
     basicItem(ModItems.IRON_GEAR.get());
     basicItem(ModItems.COPPER_COIL.get());

@@ -12,8 +12,9 @@ public enum Power implements StringRepresentable {
   FLIGHT(Activation.TOGGLE),
   SUPER_SPEED(Activation.TOGGLE),
   SUPER_JUMP(Activation.CHARGE),
-  SUPER_STRENGTH(Activation.TOGGLE), // power mode; ground slam gets triggered while it's on
-  LASER_EYES(Activation.HOLD);
+  SUPER_STRENGTH(Activation.TOGGLE),
+  LASER_EYES(Activation.HOLD),
+  SWARM(Activation.TOGGLE);
 
   public enum Activation {
     TOGGLE, // press to switch on/off
