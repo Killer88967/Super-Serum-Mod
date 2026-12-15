@@ -70,7 +70,8 @@ public class ModRecipeProvider extends RecipeProvider {
       .define('B', Items.BLAZE_POWDER)
       .define('C', ModItems.COPPER_COIL)
       .define('R', Items.REDSTONE)
-      .unlockedBy(getHasName(ModItems.COPPER_COIL), has(ModItems.COPPER_COIL));
+      .unlockedBy(getHasName(ModItems.COPPER_COIL), has(ModItems.COPPER_COIL))
+      .save(output);
 
     ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.PRESSURE_PISTON)
       .pattern(" I ")
