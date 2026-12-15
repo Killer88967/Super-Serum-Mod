@@ -134,7 +134,22 @@ public class ModRecipeProvider extends RecipeProvider {
       .unlockedBy(
         getHasName(ModItems.SUPERIUM_POWDER),
         has(ModItems.SUPERIUM_POWDER)
-      );
+      )
+      .save(output);
+
+    ShapelessRecipeBuilder.shapeless(
+      RecipeCategory.MISC,
+      ModItems.SUPERIUM_CATALYST,
+      2
+    )
+      .requires(Items.AMETHYST_SHARD)
+      .requires(Items.REDSTONE, 2)
+      .requires(Items.GLOWSTONE_DUST)
+      .unlockedBy(
+        getHasName(ModItems.SUPERIUM_POWDER),
+        has(ModItems.SUPERIUM_POWDER)
+      )
+      .save(output);
 
     // ---- machinery ----
     ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.HYDRAULIC_PRESS)
@@ -241,20 +256,6 @@ public class ModRecipeProvider extends RecipeProvider {
       new ItemStack(ModItems.NEUTRALIZER_SERUM.get()),
       0f
     );
-
-    ShapelessRecipeBuilder.shapeless(
-      RecipeCategory.MISC,
-      ModItems.SUPERIUM_CATALYST,
-      2
-    )
-      .requires(Items.AMETHYST_SHARD)
-      .requires(Items.REDSTONE, 2)
-      .requires(Items.GLOWSTONE_DUST)
-      .unlockedBy(
-        getHasName(ModItems.SUPERIUM_POWDER),
-        has(ModItems.SUPERIUM_POWDER)
-      )
-      .save(output);
 
     output.accept(
       ResourceLocation.fromNamespaceAndPath(
