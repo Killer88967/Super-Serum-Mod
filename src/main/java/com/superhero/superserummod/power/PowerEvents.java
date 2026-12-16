@@ -47,6 +47,7 @@ public final class PowerEvents {
       Tornado.tick(player);
       SuperJumpBehavior.tick(player);
       StrengthCarry.tickCarrier(player);
+      LaserEyes.tick(player);
     }
   }
 
@@ -83,6 +84,7 @@ public final class PowerEvents {
       PowerActivation.deactivateAll(player);
       SuperJumpBehavior.clear(player);
       StrengthBehavior.clear(player);
+      LaserEyes.clear(player);
     }
   }
 

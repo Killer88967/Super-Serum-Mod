@@ -466,4 +466,43 @@ public final class PowerTests {
     );
     helper.succeed();
   }
+
+  @GameTest(template = "empty")
+  @SuppressWarnings("removal")
+  public static void laserEyesBurnAndOverheat(GameTestHelper helper) {
+    ServerPlayer player = helper.makeMockServerPlayerInLevel();
+    player.setPos(helper.absoluteVec(new Vec3(0.5, 1, 1.5)));
+    player.setYRot(-90f); // look along +X
+    player.setYHeadRot(-90f);
+    player.setXRot(0f);
+    player.getData(ModAttachments.POWERS).grant(Power.LASER_EYES);
+    Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(2, 1, 1));
+
+    PowerActivation.setActive(player, Power.LASER_EYES, true);
+    PowerActivation.tick(player);
+    helper.assertTrue(
+      zombie.getHealth() < zombie.getMaxHealth(),
+      "The beam should hurt the zombie"
+    );
+    helper.assertTrue(
+      zombie.getRemainingFireTicks() > 0,
+      "The beam should set it on fire"
+    );
+
+    for (int i = 0; i < 101; i++) {
+      LaserEyes.tick(player);
+    }
+    helper.assertTrue(
+      !player.getData(ModAttachments.POWERS).isActive(Power.LASER_EYES),
+      "Firing too long should overheat and shut it off"
+    );
+
+    PowerActivation.setActive(player, Power.LASER_EYES, true);
+    LaserEyes.tick(player);
+    helper.assertTrue(
+      !player.getData(ModAttachments.POWERS).isActive(Power.LASER_EYES),
+      "Can't fire again until it cools down"
+    );
+    helper.succeed();
+  }
 }

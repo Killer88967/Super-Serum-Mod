@@ -57,6 +57,8 @@ public class SuperSerumModClient {
     );
     NeoForge.EVENT_BUS.addListener(FlightPose::onRenderPost);
     NeoForge.EVENT_BUS.addListener(SonicBoomRenderer::onRenderLevelStage);
+    NeoForge.EVENT_BUS.addListener(LaserRenderer::onClientTick);
+    NeoForge.EVENT_BUS.addListener(LaserRenderer::onRenderLevelStage);
     NeoForge.EVENT_BUS.addListener(SpeedEffects::onClientTick);
     NeoForge.EVENT_BUS.addListener(SpeedEffects::onComputeFov);
     NeoForge.EVENT_BUS.addListener(SpeedControls::onClientTick);

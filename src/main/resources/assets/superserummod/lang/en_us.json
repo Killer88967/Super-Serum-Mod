@@ -69,6 +69,7 @@
   "message.superserummod.needs_speed": "Turn on Super Speed first",
   "message.superserummod.phasing_stuck": "Can't stop phasing inside a block - walk out first",
   "message.superserummod.strength_off": "Turn on Super Strength to lift mobs",
+  "message.superserummod.laser_overheated": "Your eyes are overheating!",
 
   "speed_ability.superserummod.phasing": "Phasing",
   "speed_ability.superserummod.slow_motion": "Slow Motion",
