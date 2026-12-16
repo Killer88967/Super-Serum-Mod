@@ -67,6 +67,10 @@ public class SuperSerumModClient {
     NeoForge.EVENT_BUS.addListener(PhasingEffects::onRenderPost);
     NeoForge.EVENT_BUS.addListener(PhasingEffects::onBlockOverlay);
     NeoForge.EVENT_BUS.addListener(SlowMotionEffects::onRenderGui);
+    NeoForge.EVENT_BUS.addListener(StrengthControls::onInteract);
+    NeoForge.EVENT_BUS.addListener(PowerAnimations::onClientTick);
+    NeoForge.EVENT_BUS.addListener(CarryRender::onRenderPre);
+    NeoForge.EVENT_BUS.addListener(CarryRender::onRenderPost);
   }
 
   private static void registerScreens(RegisterMenuScreensEvent event) {
@@ -108,6 +112,7 @@ public class SuperSerumModClient {
       ModFluids.FLOWING_SUPERIUM_SOLUTION.get(),
       RenderType.translucent()
     );
+    event.enqueueWork(PowerAnimations::register);
   }
 
   private static void registerClientExtensions(

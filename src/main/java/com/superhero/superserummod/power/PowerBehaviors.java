@@ -1,7 +1,6 @@
 package com.superhero.superserummod.power;
 
-import com.superhero.superserummod.power.behavior.FlightBehavior;
-import com.superhero.superserummod.power.behavior.SpeedBehavior;
+import com.superhero.superserummod.power.behavior.*;
 import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.network.chat.Component;
@@ -19,6 +18,8 @@ public final class PowerBehaviors {
     }
     BEHAVIORS.put(Power.FLIGHT, new FlightBehavior());
     BEHAVIORS.put(Power.SUPER_SPEED, new SpeedBehavior());
+    BEHAVIORS.put(Power.SUPER_JUMP, new SuperJumpBehavior());
+    BEHAVIORS.put(Power.SUPER_STRENGTH, new StrengthBehavior());
   }
 
   private PowerBehaviors() {}

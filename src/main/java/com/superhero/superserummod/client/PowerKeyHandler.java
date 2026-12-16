@@ -10,6 +10,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 /** Sends a packet whenever an ability key changes between pressed and released */
 public final class PowerKeyHandler {
   private static final boolean[] wasDown = new boolean[PlayerPowers.SLOT_COUNT];
+  private static final int[] pressTick = new int[PlayerPowers.SLOT_COUNT];
 
   private PowerKeyHandler() {}
 
@@ -23,8 +24,19 @@ public final class PowerKeyHandler {
       boolean down = ModKeyMappings.SLOTS[i].isDown();
       if (down != wasDown[i]) {
         wasDown[i] = down;
+        if (down) {
+          pressTick[i] = Minecraft.getInstance().player.tickCount;
+        }
         PacketDistributor.sendToServer(new PowerKeyPayload(i, down));
       }
     }
+  }
+
+  /** How long a slot key has been held, 0 when released */
+  public static int heldTicks(int slot) {
+    var player = Minecraft.getInstance().player;
+    return player != null && wasDown[slot]
+      ? player.tickCount - pressTick[slot]
+      : 0;
   }
 }

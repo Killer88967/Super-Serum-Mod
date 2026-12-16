@@ -6,11 +6,6 @@ plugins {
 }
 
 tasks.named('wrapper', Wrapper).configure {
-    // Define wrapper values here so as to not have to always do so when updating gradlew.properties.
-    // Switching this to Wrapper.DistributionType.ALL will download the full gradle sources that comes with
-    // documentation attached on cursor hover of gradle classes and methods. However, this comes with increased
-    // file size for Gradle. If you do switch this to ALL, run the Gradle wrapper task twice afterwards.
-    // (Verify by checking gradle/wrapper/gradle-wrapper.properties to see if distributionUrl now points to `-all`)
     distributionType = Wrapper.DistributionType.BIN
 }
 
@@ -40,6 +35,10 @@ repositories {
         content {
             includeGroup("com.klikli_dev")
         }
+    }
+    maven {
+        name = "RedlanceMinecraft"
+        url = "https://repo.redlance.org/public"
     }
 }
 
@@ -131,6 +130,7 @@ configurations {
 dependencies {
     implementation "software.bernie.geckolib:geckolib-neoforge-1.21.1:4.9.6"
     implementation("com.klikli_dev:modonomicon-1.21.1-neoforge:1.123.3") { transitive = false }
+    implementation("com.zigythebird.playeranim:PlayerAnimationLibNeo:1.1.6+mc.1.21.1") { transitive = false }
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.

@@ -12,6 +12,8 @@ displayURL="https://github.com/Killer88967/Super-Serum-Mod"
 authors="Killer88967, Donik"
 description='''
 Dig deep for rare Superium ore, crush it in the Hydraulic Press, and refine it into the base of powerful super serums.
+
+This mod is subjected to change.
 '''
 
 [[mixins]]
@@ -44,3 +46,10 @@ config="${mod_id}.mixins.json"
     versionRange="[1.123.3,)"
     ordering="AFTER"
     side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="player_animation_library"
+    type="required"
+    versionRange="[1.1.4,)"
+    ordering="AFTER"
+    side="CLIENT"

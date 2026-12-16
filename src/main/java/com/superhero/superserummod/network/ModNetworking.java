@@ -41,6 +41,11 @@ public final class ModNetworking {
       SpeedAbilityPayload.STREAM_CODEC,
       SpeedAbilityPayload::handle
     );
+    registrar.playToServer(
+      ThrowPayload.TYPE,
+      ThrowPayload.STREAM_CODEC,
+      ThrowPayload::handle
+    );
   }
 
   public static SyncPowersPayload powersPayload(Player player) {

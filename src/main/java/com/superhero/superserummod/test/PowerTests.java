@@ -1,15 +1,9 @@
 package com.superhero.superserummod.test;
 
 import com.superhero.superserummod.SuperSerumMod;
-import com.superhero.superserummod.power.Phasing;
-import com.superhero.superserummod.power.PlayerPowers;
-import com.superhero.superserummod.power.Power;
-import com.superhero.superserummod.power.PowerActivation;
-import com.superhero.superserummod.power.SlowMotion;
-import com.superhero.superserummod.power.SpeedAbilities;
-import com.superhero.superserummod.power.SpeedAbility;
-import com.superhero.superserummod.power.Tornado;
+import com.superhero.superserummod.power.*;
 import com.superhero.superserummod.power.behavior.SpeedBehavior;
+import com.superhero.superserummod.power.behavior.SuperJumpBehavior;
 import com.superhero.superserummod.registry.ModAttachments;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -363,6 +357,112 @@ public final class PowerTests {
     helper.assertTrue(
       zombie.getDeltaMovement().x > 0.5,
       "Zombie should be flung away"
+    );
+    helper.succeed();
+  }
+
+  @GameTest(template = "empty")
+  @SuppressWarnings("removal")
+  public static void superJumpLaunchesAndLandsSafely(GameTestHelper helper) {
+    ServerPlayer player = helper.makeMockServerPlayerInLevel();
+    player.setGameMode(GameType.SURVIVAL);
+    player.getData(ModAttachments.POWERS).grant(Power.SUPER_JUMP);
+
+    PowerActivation.setActive(player, Power.SUPER_JUMP, true);
+    helper.assertTrue(
+      player.getAttributeValue(Attributes.JUMP_STRENGTH) == 0,
+      "Normal jumping should be off while charging"
+    );
+    PowerActivation.setActive(player, Power.SUPER_JUMP, false);
+    helper.assertTrue(
+      player.getAttributeValue(Attributes.JUMP_STRENGTH) > 0,
+      "Normal jumping should come back after charging"
+    );
+
+    player.setOnGround(true);
+    PowerBehaviors.get(Power.SUPER_JUMP).onChargeRelease(
+      player,
+      SuperJumpBehavior.MAX_CHARGE
+    );
+    helper.assertTrue(
+      player.getDeltaMovement().y > 2.9,
+      "Full charge should launch hard"
+    );
+    helper.assertTrue(
+      SuperJumpBehavior.isAirborne(player),
+      "Should be marked as super jumping"
+    );
+
+    float health = player.getHealth();
+    player.causeFallDamage(40f, 1f, player.damageSources().fall());
+    helper.assertTrue(
+      player.getHealth() == health,
+      "Super jump landing should not hurt"
+    );
+    helper.assertTrue(
+      !SuperJumpBehavior.isAirborne(player),
+      "Landing should end the jump"
+    );
+    helper.succeed();
+  }
+
+  @GameTest(template = "empty")
+  @SuppressWarnings("removal")
+  public static void superStrengthHitsHardAndCarriesMobs(
+    GameTestHelper helper
+  ) {
+    ServerPlayer player = helper.makeMockServerPlayerInLevel();
+    player.getData(ModAttachments.POWERS).grant(Power.SUPER_STRENGTH);
+    double baseDamage = player.getAttributeValue(Attributes.ATTACK_DAMAGE);
+    Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(1, 1, 1));
+
+    helper.assertTrue(
+      !StrengthCarry.tryPickUp(player, zombie),
+      "Can't lift mobs while it's off"
+    );
+
+    PowerActivation.setActive(player, Power.SUPER_STRENGTH, true);
+    helper.assertTrue(
+      player.getAttributeValue(Attributes.ATTACK_DAMAGE) > baseDamage + 7,
+      "Punches should hit much harder"
+    );
+    helper.assertTrue(
+      StrengthCarry.tryPickUp(player, zombie),
+      "Should lift the zombie"
+    );
+    helper.assertTrue(
+      zombie.getVehicle() == player,
+      "Zombie should be carried"
+    );
+
+    PowerActivation.setActive(player, Power.SUPER_STRENGTH, false);
+    helper.assertTrue(
+      zombie.getVehicle() == null,
+      "Turning it off should drop the mob"
+    );
+    helper.assertTrue(
+      player.getAttributeValue(Attributes.ATTACK_DAMAGE) == baseDamage,
+      "Damage should go back to normal"
+    );
+    helper.succeed();
+  }
+
+  @GameTest(template = "empty")
+  public static void carryPoseFitsMobSize(GameTestHelper helper) {
+    helper.assertTrue(
+      CarryPose.of(helper.spawn(EntityType.PIG, new BlockPos(1, 1, 1))) ==
+        CarryPose.ARMS,
+      "Pigs are carried in the arms"
+    );
+    helper.assertTrue(
+      CarryPose.of(helper.spawn(EntityType.SHEEP, new BlockPos(1, 1, 1))) ==
+        CarryPose.SHOULDERS,
+      "Sheep go on the shoulders"
+    );
+    helper.assertTrue(
+      CarryPose.of(helper.spawn(EntityType.ZOMBIE, new BlockPos(1, 1, 1))) ==
+        CarryPose.OVERHEAD,
+      "Zombies get lifted overhead"
     );
     helper.succeed();
   }

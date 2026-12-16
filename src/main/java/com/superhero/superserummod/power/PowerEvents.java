@@ -2,6 +2,8 @@ package com.superhero.superserummod.power;
 
 import com.superhero.superserummod.SuperSerumMod;
 import com.superhero.superserummod.network.ModNetworking;
+import com.superhero.superserummod.power.behavior.StrengthBehavior;
+import com.superhero.superserummod.power.behavior.SuperJumpBehavior;
 import com.superhero.superserummod.registry.ModAttachments;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
@@ -9,8 +11,10 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
@@ -41,12 +45,14 @@ public final class PowerEvents {
       Phasing.tick(player);
       SlowMotion.tick(player);
       Tornado.tick(player);
+      SuperJumpBehavior.tick(player);
     }
   }
 
   @SubscribeEvent
   public static void onServerTick(ServerTickEvent.Post event) {
     SlowMotion.restoreProjectiles();
+    StrengthCarry.tick();
   }
 
   @SubscribeEvent
@@ -65,9 +71,17 @@ public final class PowerEvents {
   }
 
   @SubscribeEvent
+  public static void onFall(LivingFallEvent event) {
+    SuperJumpBehavior.onFall(event);
+    StrengthBehavior.onFall(event);
+  }
+
+  @SubscribeEvent
   public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
     if (event.getEntity() instanceof ServerPlayer player) {
       PowerActivation.deactivateAll(player);
+      SuperJumpBehavior.clear(player);
+      StrengthBehavior.clear(player);
     }
   }
 
@@ -78,6 +92,13 @@ public final class PowerEvents {
     if (event.getEntity() instanceof ServerPlayer player) {
       ModNetworking.syncPowers(player);
     }
+  }
+
+  @SubscribeEvent
+  public static void onEntityInteract(
+    PlayerInteractEvent.EntityInteract event
+  ) {
+    StrengthCarry.onEntityInteract(event);
   }
 
   // when someone comes into view, send them that player's powers (for visuals)

@@ -2,6 +2,7 @@ package com.superhero.superserummod.client;
 
 import com.superhero.superserummod.power.PlayerPowers;
 import com.superhero.superserummod.power.Power;
+import com.superhero.superserummod.power.behavior.SuperJumpBehavior;
 import com.superhero.superserummod.registry.ModAttachments;
 import java.util.Optional;
 import net.minecraft.client.DeltaTracker;
@@ -41,6 +42,23 @@ public final class AbilityHud implements LayeredDraw.Layer {
         .append("] ")
         .append(slot.map(Power::displayName).orElse(Component.literal("-")));
       graphics.drawString(mc.font, line, x, y + i * 11, color);
+
+      if (slot.orElse(null) == Power.SUPER_JUMP && active) {
+        float charge = Math.min(
+          PowerKeyHandler.heldTicks(i) / (float) SuperJumpBehavior.MAX_CHARGE,
+          1f
+        );
+        int barX = x + mc.font.width(line) + 4;
+        int barY = y + i * 11 + 3;
+        graphics.fill(barX, barY, barX + 40, barY + 3, 0xFF333333);
+        graphics.fill(
+          barX,
+          barY,
+          barX + (int) (40 * charge),
+          barY + 3,
+          charge > 1f ? 0xFFFFFFFF : ACTIVE
+        );
+      }
     }
     if (showSpeed) {
       int color = powers.isActive(Power.SUPER_SPEED) ? SPEED : READY;
