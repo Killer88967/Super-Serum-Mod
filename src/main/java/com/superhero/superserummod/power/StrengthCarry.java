@@ -5,6 +5,7 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -71,6 +72,20 @@ public final class StrengthCarry {
     PlayerInteractEvent.EntityInteract event
   ) {
     Player player = event.getEntity();
+    var powers = player.getData(ModAttachments.POWERS);
+    if (
+      event.getHand() == InteractionHand.MAIN_HAND &&
+      !player.level().isClientSide &&
+      powers.has(Power.SUPER_STRENGTH) &&
+      !powers.isActive(Power.SUPER_STRENGTH) &&
+      player.getMainHandItem().isEmpty() &&
+      event.getTarget() instanceof LivingEntity
+    ) {
+      player.displayClientMessage(
+        Component.translatable("message.superserummod.strength_off"),
+        true
+      );
+    }
     if (
       event.getHand() != InteractionHand.MAIN_HAND ||
       !canPickUp(player, event.getTarget())
