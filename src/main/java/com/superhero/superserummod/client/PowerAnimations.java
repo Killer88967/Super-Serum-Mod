@@ -22,6 +22,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 /** Super Jump and Super Strength player animations (Player Animation Library) */
 public final class PowerAnimations {
+
   private static final ResourceLocation LAYER = id("powers");
   private static final int FADE_TICKS = 4;
 
@@ -87,37 +88,34 @@ public final class PowerAnimations {
     double dy = player.getY() - player.yo;
     LivingEntity carried =
       player.getFirstPassenger() instanceof LivingEntity mob ? mob : null;
-    boolean slamming =
-      powers.isActive(Power.SUPER_STRENGTH) &&
-      !player.onGround() &&
-      player.isShiftKeyDown() &&
-      dy < -0.8;
+    PoseOwner owner = PoseOwner.of(player);
+    boolean slamming = owner == PoseOwner.SLAM;
+    boolean ours = owner != PoseOwner.FLIGHT && owner != PoseOwner.SWARM;
 
     // one-shots when something just ended
-    if (state.carrying && carried == null) {
+    if (ours && state.carrying && carried == null) {
       playOnce(controller, state, "strength_throw");
-    } else if (state.slamming && !slamming && player.onGround()) {
+    } else if (ours && state.slamming && !slamming && player.onGround()) {
       playOnce(controller, state, "strength_slam_land");
     }
     state.carrying = carried != null;
     state.slamming = slamming;
 
-    Anim wanted;
-    if (powers.isActive(Power.SUPER_JUMP)) {
-      wanted = Anim.JUMP_CHARGE;
-    } else if (carried != null) {
-      wanted = switch (CarryPose.of(carried)) {
+    Anim wanted = switch (owner) {
+      case JUMP_CHARGE -> Anim.JUMP_CHARGE;
+      case CARRY -> switch (CarryPose.of(carried)) {
         case ARMS -> Anim.CARRY_ARMS;
         case SHOULDERS -> Anim.CARRY_SHOULDERS;
         case OVERHEAD -> Anim.CARRY_OVERHEAD;
       };
-    } else if (slamming) {
-      wanted = Anim.SLAM_FALL;
-    } else if (powers.has(Power.SUPER_JUMP) && !player.onGround() && dy > 0.5) {
-      wanted = Anim.JUMP_RISE;
-    } else {
-      wanted = Anim.NONE;
-    }
+      case SLAM -> Anim.SLAM_FALL;
+      case VANILLA -> powers.has(Power.SUPER_JUMP) &&
+      !player.onGround() &&
+      dy > 0.5
+        ? Anim.JUMP_RISE
+        : Anim.NONE;
+      case FLIGHT, SWARM -> Anim.NONE;
+    };
 
     if (wanted == state.current) {
       return;

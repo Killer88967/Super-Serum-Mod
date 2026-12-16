@@ -95,6 +95,10 @@ public final class SwarmRenderer {
         player.getData(ModAttachments.POWERS).isActive(Power.SWARM) &&
         !player.isSpectator();
       SwarmCloud cloud = CLOUDS.get(id);
+      if (cloud != null && cloud.phase == SwarmCloud.Phase.DONE) {
+        CLOUDS.remove(id); // finished last frame, the player shows from now on
+        cloud = null;
+      }
       Vec3 feet = player.getPosition(partial);
 
       if (active) {
@@ -120,10 +124,6 @@ public final class SwarmRenderer {
         continue;
       }
       cloud.update(dt, feet);
-      if (cloud.phase == SwarmCloud.Phase.DONE) {
-        CLOUDS.remove(id);
-        continue;
-      }
       boolean firstPerson =
         player == mc.player && mc.options.getCameraType().isFirstPerson();
       if (!firstPerson) {

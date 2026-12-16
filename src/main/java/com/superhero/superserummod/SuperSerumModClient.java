@@ -73,7 +73,10 @@ public class SuperSerumModClient {
     NeoForge.EVENT_BUS.addListener(CarryRender::onRenderPre);
     NeoForge.EVENT_BUS.addListener(CarryRender::onRenderPost);
     NeoForge.EVENT_BUS.addListener(SwarmRenderer::onRenderLevelStage);
-    NeoForge.EVENT_BUS.addListener(SwarmRenderer::onRenderPlayerPre);
+    NeoForge.EVENT_BUS.addListener(
+      EventPriority.HIGHEST,
+      SwarmRenderer::onRenderPlayerPre
+    );
     NeoForge.EVENT_BUS.addListener(SwarmRenderer::onRenderHand);
   }
 
