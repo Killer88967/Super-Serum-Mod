@@ -2,6 +2,7 @@ package com.superhero.superserummod;
 
 import com.superhero.superserummod.client.*;
 import com.superhero.superserummod.client.renderer.SonicBoomRenderer;
+import com.superhero.superserummod.client.swarm.SwarmRenderer;
 import com.superhero.superserummod.item.MachineBlockItem;
 import com.superhero.superserummod.registry.ModBlockEntities;
 import com.superhero.superserummod.registry.ModFluids;
@@ -71,6 +72,9 @@ public class SuperSerumModClient {
     NeoForge.EVENT_BUS.addListener(PowerAnimations::onClientTick);
     NeoForge.EVENT_BUS.addListener(CarryRender::onRenderPre);
     NeoForge.EVENT_BUS.addListener(CarryRender::onRenderPost);
+    NeoForge.EVENT_BUS.addListener(SwarmRenderer::onRenderLevelStage);
+    NeoForge.EVENT_BUS.addListener(SwarmRenderer::onRenderPlayerPre);
+    NeoForge.EVENT_BUS.addListener(SwarmRenderer::onRenderHand);
   }
 
   private static void registerScreens(RegisterMenuScreensEvent event) {
