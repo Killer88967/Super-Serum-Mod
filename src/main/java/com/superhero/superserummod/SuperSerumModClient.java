@@ -63,6 +63,7 @@ public class SuperSerumModClient {
     NeoForge.EVENT_BUS.addListener(SpeedControls::onMouseScroll);
     NeoForge.EVENT_BUS.addListener(SpeedMovement::onPlayerTick);
     NeoForge.EVENT_BUS.addListener(SpeedWheel::onClientTick);
+    NeoForge.EVENT_BUS.addListener(SpeedPose::onClientTick);
     NeoForge.EVENT_BUS.addListener(PhasingEffects::onClientTick);
     NeoForge.EVENT_BUS.addListener(PhasingEffects::onRenderPre);
     NeoForge.EVENT_BUS.addListener(PhasingEffects::onRenderPost);

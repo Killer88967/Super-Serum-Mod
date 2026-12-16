@@ -46,6 +46,7 @@ public final class PowerEvents {
       SlowMotion.tick(player);
       Tornado.tick(player);
       SuperJumpBehavior.tick(player);
+      StrengthCarry.tickCarrier(player);
     }
   }
 

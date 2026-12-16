@@ -187,4 +187,15 @@ public final class StrengthCarry {
       }
     }
   }
+
+  /** Keep the carried mob turned the same way the client draws it */
+  public static void tickCarrier(ServerPlayer player) {
+    if (player.getFirstPassenger() instanceof LivingEntity mob) {
+      float yaw = player.yBodyRot + CarryPose.of(mob).yawOffset();
+      mob.setYRot(yaw);
+      mob.setYBodyRot(yaw);
+      mob.setYHeadRot(yaw);
+      mob.setXRot(0);
+    }
+  }
 }
