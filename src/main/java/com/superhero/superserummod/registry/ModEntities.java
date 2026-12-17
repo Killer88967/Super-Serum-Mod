@@ -1,6 +1,7 @@
 package com.superhero.superserummod.registry;
 
 import com.superhero.superserummod.SuperSerumMod;
+import com.superhero.superserummod.entity.TimePortal;
 import com.superhero.superserummod.entity.TimeRemnant;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
@@ -24,6 +25,19 @@ public final class ModEntities {
       .clientTrackingRange(10)
       .noSummon()
       .build("time_remnant")
+  );
+
+  public static final DeferredHolder<
+    EntityType<?>,
+    EntityType<TimePortal>
+  > TIME_PORTAL = ENTITIES.register("time_render", () ->
+    EntityType.Builder.<TimePortal>of(TimePortal::new, MobCategory.MISC)
+      .sized(2.5f, 2.6f)
+      .clientTrackingRange(10)
+      .updateInterval(20)
+      .noSummon()
+      .fireImmune()
+      .build("time_portal")
   );
 
   private ModEntities() {}

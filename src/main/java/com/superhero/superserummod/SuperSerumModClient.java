@@ -5,6 +5,7 @@ import com.superhero.superserummod.client.codex.MachineRecipePageRenderer;
 import com.superhero.superserummod.client.debug.DebugLogAppender;
 import com.superhero.superserummod.client.debug.DebugMenu;
 import com.superhero.superserummod.client.renderer.SonicBoomRenderer;
+import com.superhero.superserummod.client.renderer.TimePortalRenderer;
 import com.superhero.superserummod.client.renderer.TimeRemnantRenderer;
 import com.superhero.superserummod.client.swarm.SwarmRenderer;
 import com.superhero.superserummod.item.MachineBlockItem;
@@ -105,6 +106,10 @@ public class SuperSerumModClient {
     event.registerEntityRenderer(
       ModEntities.TIME_REMNANT.get(),
       TimeRemnantRenderer::new
+    );
+    event.registerEntityRenderer(
+      ModEntities.TIME_PORTAL.get(),
+      TimePortalRenderer::new
     );
     // the model, animation and texture are found by the block entity's name
     event.registerBlockEntityRenderer(

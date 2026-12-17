@@ -1,6 +1,7 @@
 package com.superhero.superserummod.test;
 
 import com.superhero.superserummod.SuperSerumMod;
+import com.superhero.superserummod.entity.TimePortal;
 import com.superhero.superserummod.entity.TimeRemnant;
 import com.superhero.superserummod.power.*;
 import com.superhero.superserummod.power.behavior.SpeedBehavior;
@@ -592,5 +593,21 @@ public final class PowerTests {
     TimeRemnants.command(player, RemnantCommand.DISMISS, -1, BlockPos.ZERO);
     helper.assertTrue(remnant.isRemoved(), "Dismiss should send it away");
     helper.succeed();
+  }
+
+  @GameTest(template = "empty", timeoutTicks = 60)
+  public static void timePortalClosesItself(GameTestHelper helper) {
+    TimePortal portal = TimePortal.open(
+      helper.getLevel(),
+      helper.absoluteVec(new Vec3(1.5, 1, 1.5)),
+      0,
+      20,
+      false
+    );
+    helper.assertTrue(portal != null && portal.isAlive(), "Portal should open");
+    helper.runAfterDelay(25, () -> {
+      helper.assertTrue(portal.isRemoved(), "Portal should close by itself");
+      helper.succeed();
+    });
   }
 }

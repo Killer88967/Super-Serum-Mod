@@ -91,5 +91,6 @@
   "remnant_command.superserummod.switch": "Switch Places",
   "remnant_command.superserummod.dismiss": "Dismiss",
 
-  "entity.superserummod.time_remnant": "Time Remnant"
+  "entity.superserummod.time_remnant": "Time Remnant",
+  "entity.superserummod.time_portal": "Time Portal"
 }

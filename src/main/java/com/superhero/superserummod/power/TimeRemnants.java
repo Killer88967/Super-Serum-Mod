@@ -1,5 +1,6 @@
 package com.superhero.superserummod.power;
 
+import com.superhero.superserummod.entity.TimePortal;
 import com.superhero.superserummod.entity.TimeRemnant;
 import com.superhero.superserummod.registry.ModEntities;
 import java.util.HashMap;
@@ -68,6 +69,7 @@ public final class TimeRemnants {
     remnant.setYHeadRot(player.getYHeadRot());
     remnant.setOwner(player.getUUID());
     level.addFreshEntity(remnant);
+    TimePortal.open(level, remnant.position(), player.getYRot(), 30, false);
     ACTIVE.put(player.getUUID(), remnant);
     effects(level, remnant.position(), SoundEvents.ILLUSIONER_MIRROR_MOVE);
   }
@@ -127,6 +129,8 @@ public final class TimeRemnants {
     ServerLevel level = player.serverLevel();
     effects(level, you, SoundEvents.ILLUSIONER_MIRROR_MOVE);
     effects(level, them, SoundEvents.ILLUSIONER_MIRROR_MOVE);
+    TimePortal.open(level, you, player.getYRot(), 20, false);
+    TimePortal.open(level, them, remnant.getYRot(), 20, false);
     player.connection.teleport(
       them.x,
       them.y,
@@ -142,6 +146,7 @@ public final class TimeRemnants {
   public static void vanish(TimeRemnant remnant) {
     if (remnant.level() instanceof ServerLevel level) {
       effects(level, remnant.position(), SoundEvents.ILLUSIONER_PREPARE_MIRROR);
+      TimePortal.open(level, remnant.position(), remnant.getYRot(), 20, false);
     }
     remnant.discard();
     ended(remnant);
