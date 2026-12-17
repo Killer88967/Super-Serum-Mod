@@ -12,7 +12,7 @@ public final class ModKeyMappings {
   // Z / V / B: unused by vanilla (X and C are the creative hotbar keys)
   public static final KeyMapping[] SLOTS = {
     slot(0, GLFW.GLFW_KEY_Z),
-    slot(1, GLFW.GLFW_KEY_N),
+    slot(1, GLFW.GLFW_KEY_V),
     slot(2, GLFW.GLFW_KEY_B),
   };
   public static final KeyMapping DEBUG_MENU = key(

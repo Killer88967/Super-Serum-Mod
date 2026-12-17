@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.world.phys.Vec3;
 
 /** Captures a player's current pose as voxels, one per visible skin pixel */
 public final class BodyScanner {
@@ -61,12 +62,18 @@ public final class BodyScanner {
     } finally {
       scanning = false;
     }
-    return body.count > 0 ? body : null;
+
+    if (body.count == 0) {
+      return null;
+    }
+    // the dispatcher normally lowers a crouching player; we call the renderer directly, so add it here
+    Vec3 offset = renderer.getRenderOffset(player, partialTick);
+    body.shift((float) offset.x, (float) offset.y, (float) offset.z);
+    return body.withoutHiddenPixels();
   }
 
   /** Collects vertices four at a time and voxelizes each face */
   private static final class Recorder implements VertexConsumer {
-
     private final SkinPixels pixels;
     private final VoxelBody body;
     private final float[] qx = new float[4],
@@ -77,6 +84,8 @@ public final class BodyScanner {
     private int filled;
     private boolean pending;
     private float x, y, z, u, v, nx, ny, nz;
+    private static final int BASE_FACES = 36;
+    private int faces;
 
     Recorder(SkinPixels pixels, VoxelBody body) {
       this.pixels = pixels;
@@ -146,6 +155,7 @@ public final class BodyScanner {
 
     /** Walks every skin pixel inside this face's UV rectangle */
     private void voxelizeFace() {
+      boolean outerLayer = faces++ >= BASE_FACES;
       // two edges from corner 0, in world space and in pixel space
       float ex1 = qx[1] - qx[0],
         ey1 = qy[1] - qy[0],
@@ -162,8 +172,11 @@ public final class BodyScanner {
       if (Math.abs(det) < 1.0E-4f || pixelsAlong < 0.5f) {
         return;
       }
-      float voxelSize =
-        (float) Math.sqrt(ex1 * ex1 + ey1 * ey1 + ez1 * ez1) / pixelsAlong;
+      float edge1 = (float) Math.sqrt(ex1 * ex1 + ey1 * ey1 + ez1 * ez1);
+      float voxelSize = edge1 / pixelsAlong;
+      float rx = ex1 / edge1,
+        ry = ey1 / edge1,
+        rz = ez1 / edge1; // along the skin's rows
 
       float u0 = qu[0] * pixels.width,
         v0 = qv[0] * pixels.height;
@@ -198,12 +211,20 @@ public final class BodyScanner {
           float s = (cu * dv2 - du2 * cv) / det;
           float t = (du1 * cv - cu * dv1) / det;
           float half = voxelSize / 2;
+
           body.add(
-            qx[0] + s * ex1 + t * ex2 - nx * half, // push half a voxel inward
+            qx[0] + s * ex1 + t * ex2 - nx * half, // push half a voxel
             qy[0] + s * ey1 + t * ey2 - ny * half,
             qz[0] + s * ez1 + t * ez2 - nz * half,
             voxelSize,
-            argb | 0xFF000000
+            argb | 0xFF000000,
+            nx,
+            ny,
+            nz,
+            rx,
+            ry,
+            rz,
+            outerLayer
           );
         }
       }

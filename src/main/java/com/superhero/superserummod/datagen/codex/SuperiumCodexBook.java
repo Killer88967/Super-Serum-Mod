@@ -334,7 +334,7 @@ public class SuperiumCodexBook extends SingleBookSubProvider {
         "powers",
         "Powers",
         Items.FEATHER,
-        new String[] { "_k_f_", "___s_", "___a_" },
+        new String[] { "_k_f_j_", "___s_t_", "___a_l_", "_____w_" },
         c -> {
           var keys = c
             .entry("keys", "Using Powers", "Power slots", Items.LEVER)
@@ -377,6 +377,56 @@ public class SuperiumCodexBook extends SingleBookSubProvider {
               "Hold **R** to open the wheel and pick an ability. Tap **R** to use it again.\\\\- **Phasing**: run through blocks\\\\- **Slow Motion**: the world slows around you\\\\- **Lightning**: throw a bolt\\\\- **Tornado**: whip up a vortex"
             )
             .generate('a');
+          c
+            .entry("jump", "Super Jump", "Launch yourself", Items.RABBIT_FOOT)
+            .after(keys)
+            .text(
+              "Super Jump",
+              "Hold the power's key to **charge**: you crouch and a bar fills over 1.5 seconds. Let go to launch. A tap jumps about 4 blocks, a full charge about 40, pushing you the way you look.\\\\You take **no fall damage** after a super jump, and landing from high up sends out a **shockwave** that knocks mobs back."
+            )
+            .generate('j');
+          c
+            .entry(
+              "strength",
+              "Super Strength",
+              "Lift anything",
+              Items.BLAZE_POWDER
+            )
+            .after(keys)
+            .text(
+              "Power Mode",
+              "Toggle Super Strength on to hit much harder, knock mobs further and mine **3x faster**."
+            )
+            .text(
+              "Lifting and Throwing",
+              "With it on and an **empty hand**, right-click a mob to lift it. Small mobs go in your arms, medium ones on your shoulders, big ones over your head.\\\\Right-click again to **throw** it where you look. It gets hurt when it hits something. Bosses and players can't be lifted."
+            )
+            .text(
+              "Ground Slam",
+              "**Sneak while falling** to slam into the ground. You take no fall damage, and the shockwave hits everything around you."
+            )
+            .generate('t');
+          c
+            .entry("laser", "Laser Eyes", "Burning gaze", Items.ENDER_EYE)
+            .after(keys)
+            .text(
+              "Laser Eyes",
+              "Hold the key to fire two beams from your eyes, up to 32 blocks. They burn and **set mobs on fire**, and slowly melt **glass, leaves and ice**.\\\\The bar next to the power shows the **heat**. Fire for too long and your eyes **overheat**: the beams cut out until they cool down."
+            )
+            .generate('l');
+          c
+            .entry(
+              "swarm",
+              "Swarm",
+              "Become the swarm",
+              ModItems.SWARM_CATALYST.get()
+            )
+            .after(keys)
+            .text(
+              "Swarm",
+              "Toggle Swarm to break apart into a cloud of tiny cubes made from your own skin. Toggle it again to pull yourself back together.\\\\Moving as a swarm and squeezing through gaps are still in the works."
+            )
+            .generate('w');
         }
       )
         .generate()

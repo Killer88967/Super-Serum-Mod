@@ -17,6 +17,7 @@ final class SwarmCloud {
   private static final float MORPH_IN_TIME = 1.6f;
   private static final float MORPH_OUT_TIME = 1.4f;
   private static final float SETTLE_TIME = 0.35f;
+  private static final float LOOSEN_TIME = 0.25f; // tile -> cube after letting go
   private static final float CLOUD_HEIGHT = 0.45f;
 
   final VoxelBody body;
@@ -25,6 +26,12 @@ final class SwarmCloud {
   private VoxelBody returnShape;
 
   final float[] px, py, pz;
+  /** 0 = flat tile on the body, 1 = loose tumbling cube */
+  final float[] loose;
+  /** Tumble angle (radians) around each voxel's own axis */
+  final float[] spin;
+  final float[] axisX, axisY, axisZ;
+  private final float[] spinSpeed;
   private final float[] vx, vy, vz;
   private final float[] delay;
   private final boolean[] released;
@@ -37,6 +44,12 @@ final class SwarmCloud {
     px = new float[n];
     py = new float[n];
     pz = new float[n];
+    loose = new float[n];
+    spin = new float[n];
+    axisX = new float[n];
+    axisY = new float[n];
+    axisZ = new float[n];
+    spinSpeed = new float[n];
     vx = new float[n];
     vy = new float[n];
     vz = new float[n];
@@ -59,6 +72,19 @@ final class SwarmCloud {
       orbitRadius[i] = 0.1f + (float) Math.sqrt(random.nextFloat()) * 0.6f;
       orbitHeight[i] = random.nextFloat() * 0.9f;
       orbitSpeed[i] = 1.2f + random.nextFloat() * 1.6f;
+
+      // a random tumble axis and speed for each voxel
+      float ax = random.nextFloat() - 0.5f,
+        ay = random.nextFloat() - 0.5f,
+        az = random.nextFloat() - 0.5f;
+      float length = Math.max(
+        (float) Math.sqrt(ax * ax + ay * ay + az * az),
+        1.0E-3f
+      );
+      axisX[i] = ax / length;
+      axisY[i] = ay / length;
+      axisZ[i] = az / length;
+      spinSpeed[i] = 4f + random.nextFloat() * 8f; // radians per second
     }
   }
 
@@ -84,6 +110,16 @@ final class SwarmCloud {
     }
   }
 
+  /** The shape whose skin facing this voxel uses right now (the new pose once it heads home) */
+  VoxelBody shapeOf(int i) {
+    return phase == Phase.MORPH_OUT && time >= delay[i] ? returnShape : body;
+  }
+
+  int shapeIndex(int i) {
+    VoxelBody shape = shapeOf(i);
+    return shape == body ? i : i % shape.count;
+  }
+
   void update(float dt, Vec3 feet) {
     time += dt;
     for (int i = 0; i < body.count; i++) {
@@ -93,23 +129,31 @@ final class SwarmCloud {
             px[i] = (float) feet.x + body.x[i];
             py[i] = (float) feet.y + body.y[i];
             pz[i] = (float) feet.z + body.z[i];
+            loose[i] = 0f;
           } else {
             if (!released[i]) {
               release(i, feet);
             }
+            loose[i] = Math.min(1f, loose[i] + dt / LOOSEN_TIME);
             swirl(i, dt, feet);
           }
         }
-        case SWARM -> swirl(i, dt, feet);
+        case SWARM -> {
+          loose[i] = Math.min(1f, loose[i] + dt / LOOSEN_TIME);
+          swirl(i, dt, feet);
+        }
         case MORPH_OUT -> {
           if (time < delay[i]) {
+            loose[i] = Math.min(1f, loose[i] + dt / LOOSEN_TIME);
             swirl(i, dt, feet);
           } else {
             int j = i % returnShape.count;
             float tx = (float) feet.x + returnShape.x[j];
             float ty = (float) feet.y + returnShape.y[j];
             float tz = (float) feet.z + returnShape.z[j];
-            if (time > delay[i] + SETTLE_TIME) {
+            float settled = (time - delay[i]) / SETTLE_TIME;
+            loose[i] = Mth.clamp(1f - settled, 0f, 1f); // flattens back into a tile as it lands
+            if (settled >= 1f) {
               px[i] = tx;
               py[i] = ty;
               pz[i] = tz;
@@ -122,6 +166,8 @@ final class SwarmCloud {
         case DONE -> {
         }
       }
+      // tumble only while loose; kept within one turn so it unwinds smoothly when landing
+      spin[i] = (spin[i] + spinSpeed[i] * dt * loose[i]) % Mth.TWO_PI;
     }
     if (phase == Phase.MORPH_IN && time >= MORPH_IN_TIME) {
       phase = Phase.SWARM;
