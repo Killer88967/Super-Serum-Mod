@@ -505,4 +505,34 @@ public final class PowerTests {
     );
     helper.succeed();
   }
+
+  @GameTest(template = "empty")
+  @SuppressWarnings("removal")
+  public static void rewindGoesBackAndHeals(GameTestHelper helper) {
+    ServerPlayer player = helper.makeMockServerPlayerInLevel();
+    player.setGameMode(GameType.SURVIVAL);
+    player.getData(ModAttachments.POWERS).grant(Power.SUPER_SPEED);
+    PowerActivation.setActive(player, Power.SUPER_SPEED, true);
+
+    Vec3 start = helper.absoluteVec(new Vec3(0.5, 1, 0.5));
+    player.teleportTo(start.x, start.y, start.z);
+    TimeRewind.tick(player); // remembered: here, full health
+    player.teleportTo(start.x + 1, start.y, start.z + 1);
+    player.setHealth(5f);
+    TimeRewind.tick(player);
+
+    SpeedAbilities.use(player, SpeedAbility.REWIND);
+    for (int i = 0; i < 20; i++) {
+      TimeRewind.tick(player);
+    }
+    helper.assertTrue(
+      player.position().distanceTo(start) < 0.01,
+      "Rewind should go back to the start"
+    );
+    helper.assertTrue(
+      player.getHealth() == player.getMaxHealth(),
+      "Rewind should heal back"
+    );
+    helper.succeed();
+  }
 }

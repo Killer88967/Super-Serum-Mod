@@ -86,6 +86,9 @@ public final class SpeedAbilities {
     if (ability == SpeedAbility.LIGHTNING) {
       SpeedLightning.fire(player);
     }
+    if (ability == SpeedAbility.REWIND) {
+      TimeRewind.fire(player);
+    }
   }
 
   /** Called when Super Speed switches off */

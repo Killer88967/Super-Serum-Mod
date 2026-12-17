@@ -45,6 +45,7 @@ public final class PowerEvents {
       Phasing.tick(player);
       SlowMotion.tick(player);
       Tornado.tick(player);
+      TimeRewind.tick(player);
       SuperJumpBehavior.tick(player);
       StrengthCarry.tickCarrier(player);
       LaserEyes.tick(player);
@@ -63,6 +64,7 @@ public final class PowerEvents {
       SpeedPassives.tryDodge(player, event);
       SpeedPassives.blockFire(player, event);
       Phasing.onIncomingDamage(player, event);
+      TimeRewind.onIncomingDamage(player, event);
     }
   }
 
@@ -86,6 +88,7 @@ public final class PowerEvents {
       SuperJumpBehavior.clear(player);
       StrengthBehavior.clear(player);
       LaserEyes.clear(player);
+      TimeRewind.clear(player);
     }
   }
 

@@ -407,7 +407,7 @@ public class SuperiumCodexBook extends SingleBookSubProvider {
             .after(speed)
             .text(
               "The Wheel",
-              "Hold **R** to open the wheel and pick an ability. Tap **R** to use it again.\\\\- **Phasing**: run through blocks\\\\- **Slow Motion**: the world slows around you\\\\- **Lightning**: throw a bolt\\\\- **Tornado**: whip up a vortex"
+              "Hold **R** to open the wheel and pick an ability. Tap **R** to use it again.\\\\- **Phasing**: run through blocks\\\\- **Slow Motion**: the world slows around you\\\\- **Lightning**: throw a bolt\\\\- **Tornado**: whip up a vortex\\\\- **Rewind**: race back through the last 5 seconds and heal"
             )
             .generate('a');
           c
