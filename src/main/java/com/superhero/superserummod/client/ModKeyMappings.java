@@ -15,6 +15,10 @@ public final class ModKeyMappings {
     slot(1, GLFW.GLFW_KEY_N),
     slot(2, GLFW.GLFW_KEY_B),
   };
+  public static final KeyMapping DEBUG_MENU = key(
+    "debug_menu",
+    GLFW.GLFW_KEY_F6
+  );
   public static final KeyMapping SPEED_UP = key(
     "speed_up",
     GLFW.GLFW_KEY_EQUAL
@@ -58,6 +62,7 @@ public final class ModKeyMappings {
     for (KeyMapping mapping : SLOTS) {
       event.register(mapping);
     }
+    event.register(DEBUG_MENU);
     event.register(SPEED_UP);
     event.register(SPEED_DOWN);
     event.register(SPEED_SCROLL);

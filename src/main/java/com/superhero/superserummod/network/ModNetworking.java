@@ -46,6 +46,11 @@ public final class ModNetworking {
       ThrowPayload.STREAM_CODEC,
       ThrowPayload::handle
     );
+    registrar.playToServer(
+      DebugActionPayload.TYPE,
+      DebugActionPayload.STREAM_CODEC,
+      DebugActionPayload::handle
+    );
   }
 
   public static SyncPowersPayload powersPayload(Player player) {

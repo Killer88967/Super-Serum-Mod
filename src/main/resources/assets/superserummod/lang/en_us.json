@@ -42,6 +42,7 @@
   "gui.superserummod.crystallizer.solution": "Superium Solution: %s / %s mB",
 
   "key.categories.superserummod": "Super Serum",
+  "key.superserummod.debug_menu": "Open Debug Menu",
   "key.superserummod.ability_1": "Ability Slot 1",
   "key.superserummod.ability_2": "Ability Slot 2",
   "key.superserummod.ability_3": "Ability Slot 3",

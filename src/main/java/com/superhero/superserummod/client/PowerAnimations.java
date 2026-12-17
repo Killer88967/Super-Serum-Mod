@@ -90,6 +90,13 @@ public final class PowerAnimations {
     }
   }
 
+  public static String debugInfo(
+    net.minecraft.world.entity.player.Player player
+  ) {
+    State state = STATES.get(player);
+    return state == null ? "none" : state.current.name();
+  }
+
   private static void update(AbstractClientPlayer player) {
     if (
       !(PlayerAnimationAccess.getPlayerAnimationLayer(player, LAYER) instanceof

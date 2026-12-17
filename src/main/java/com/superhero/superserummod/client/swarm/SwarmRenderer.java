@@ -38,6 +38,13 @@ public final class SwarmRenderer {
 
   private SwarmRenderer() {}
 
+  public static String debugInfo(Player player) {
+    SwarmCloud cloud = CLOUDS.get(player.getUUID());
+    return cloud == null
+      ? "none"
+      : cloud.phase + ", " + cloud.body.count + "voxels";
+  }
+
   public static boolean hides(Player player) {
     SwarmCloud cloud = CLOUDS.get(player.getUUID());
     return cloud != null && cloud.hidesPlayer();

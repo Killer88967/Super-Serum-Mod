@@ -1,6 +1,8 @@
 package com.superhero.superserummod;
 
 import com.superhero.superserummod.client.*;
+import com.superhero.superserummod.client.debug.DebugLogAppender;
+import com.superhero.superserummod.client.debug.DebugMenu;
 import com.superhero.superserummod.client.renderer.SonicBoomRenderer;
 import com.superhero.superserummod.client.swarm.SwarmRenderer;
 import com.superhero.superserummod.item.MachineBlockItem;
@@ -81,6 +83,7 @@ public class SuperSerumModClient {
       SwarmRenderer::onRenderPlayerPre
     );
     NeoForge.EVENT_BUS.addListener(SwarmRenderer::onRenderHand);
+    NeoForge.EVENT_BUS.addListener(DebugMenu::onClientTick);
   }
 
   private static void registerScreens(RegisterMenuScreensEvent event) {
@@ -114,6 +117,7 @@ public class SuperSerumModClient {
   }
 
   private static void clientSetup(FMLClientSetupEvent event) {
+    DebugLogAppender.install();
     ItemBlockRenderTypes.setRenderLayer(
       ModFluids.SUPERIUM_SOLUTION.get(),
       RenderType.translucent()
