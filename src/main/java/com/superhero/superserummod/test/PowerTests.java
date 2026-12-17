@@ -530,4 +530,67 @@ public final class PowerTests {
     );
     helper.succeed();
   }
+
+  @GameTest(template = "empty")
+  @SuppressWarnings("removal")
+  public static void timeRemnantFollowsCommands(GameTestHelper helper) {
+    ServerPlayer player = helper.makeMockServerPlayerInLevel();
+    player.getData(ModAttachments.POWERS).grant(Power.SUPER_SPEED);
+    PowerActivation.setActive(player, Power.SUPER_SPEED, true);
+    Vec3 start = helper.absoluteVec(new Vec3(0.5, 1, 0.5));
+    player.teleportTo(start.x, start.y, start.z);
+
+    SpeedAbilities.use(player, SpeedAbility.TIME_REMNANT);
+    TimeRemnant remnant = TimeRemnants.get(player);
+    helper.assertTrue(remnant != null, "Time Remnant should appear");
+
+    Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(3, 1, 3));
+    TimeRemnants.command(
+      player,
+      RemnantCommand.ATTACK,
+      zombie.getId(),
+      BlockPos.ZERO
+    );
+    helper.assertTrue(
+      remnant.getTarget() == zombie,
+      "Attack should target the zombie"
+    );
+    helper.assertTrue(
+      remnant.mode() == TimeRemnant.Mode.ATTACK,
+      "Mode should be Attack"
+    );
+
+    TimeRemnants.command(
+      player,
+      RemnantCommand.ATTACK,
+      player.getId(),
+      BlockPos.ZERO
+    );
+    helper.assertTrue(
+      remnant.getTarget() == zombie,
+      "It must never be told to attack its owner"
+    );
+
+    TimeRemnants.command(player, RemnantCommand.DEFEND, -1, BlockPos.ZERO);
+    helper.assertTrue(
+      remnant.mode() == TimeRemnant.Mode.DEFEND && remnant.getTarget() == null,
+      "Defend resets the target"
+    );
+
+    remnant.moveTo(start.x + 2, start.y, start.z + 2, 0, 0);
+    Vec3 remnantSpot = remnant.position();
+    TimeRemnants.command(player, RemnantCommand.SWITCH, -1, BlockPos.ZERO);
+    helper.assertTrue(
+      player.position().distanceTo(remnantSpot) < 0.01,
+      "Player should move to the remnant's spot"
+    );
+    helper.assertTrue(
+      remnant.position().distanceTo(start) < 0.01,
+      "Remnant should move to the player's spot"
+    );
+
+    TimeRemnants.command(player, RemnantCommand.DISMISS, -1, BlockPos.ZERO);
+    helper.assertTrue(remnant.isRemoved(), "Dismiss should send it away");
+    helper.succeed();
+  }
 }

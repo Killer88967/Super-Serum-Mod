@@ -35,6 +35,10 @@ public final class ModKeyMappings {
     "speed_wheel",
     GLFW.GLFW_KEY_R
   );
+  public static final KeyMapping REMNANT_WHEEL = key(
+    "remnant_wheel",
+    GLFW.GLFW_KEY_G
+  );
 
   private ModKeyMappings() {}
 
@@ -67,5 +71,6 @@ public final class ModKeyMappings {
     event.register(SPEED_DOWN);
     event.register(SPEED_SCROLL);
     event.register(SPEED_WHEEL);
+    event.register(REMNANT_WHEEL);
   }
 }

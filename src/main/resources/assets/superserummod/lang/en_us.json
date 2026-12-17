@@ -50,10 +50,12 @@
   "key.superserummod.speed_down": "Speed Level Down",
   "key.superserummod.speed_scroll": "Speed Level (hold + scroll)",
   "key.superserummod.speed_wheel": "Speedster Wheel (hold / tap)",
+  "key.superserummod.remnant_wheel": "Time Remnant Commands",
 
   "hud.superserummod.speed_level": "Speed Lv %s/%s",
 
   "screen.superserummod.speed_wheel": "Speedster Abilities",
+  "screen.superserummod.remnant_wheel": "Time Remnant",
 
   "tooltip.superserummod.serum": "Inject with an Injector (serum in offhand)",
 
@@ -73,12 +75,21 @@
   "message.superserummod.laser_overheated": "Your eyes are overheating!",
   "message.superserummod.rewind_cooldown": "Rewind recharging: %s s",
   "message.superserummod.remnant_cooldown": "Time Remnant recharging: %s s",
+  "message.superserummod.no_remnant": "No Time Remnant out",
 
   "speed_ability.superserummod.phasing": "Phasing",
   "speed_ability.superserummod.time_remnant": "Time Remnant",
   "speed_ability.superserummod.lightning": "Lightning",
   "speed_ability.superserummod.tornado": "Tornado",
   "speed_ability.superserummod.rewind": "Rewind",
+
+  "remnant_command.superserummod.follow": "Follow",
+  "remnant_command.superserummod.go_to": "Go To",
+  "remnant_command.superserummod.attack": "Attack",
+  "remnant_command.superserummod.attack_target": "Attack: %s",
+  "remnant_command.superserummod.defend": "Defend",
+  "remnant_command.superserummod.switch": "Switch Places",
+  "remnant_command.superserummod.dismiss": "Dismiss",
 
   "entity.superserummod.time_remnant": "Time Remnant"
 }

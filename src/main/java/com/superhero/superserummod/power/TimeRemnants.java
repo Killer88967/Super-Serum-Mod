@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -13,6 +14,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
@@ -21,6 +23,8 @@ public final class TimeRemnants {
   private static final int COOLDOWN_TICKS = 1200;
   private static final Map<UUID, TimeRemnant> ACTIVE = new HashMap<>();
   private static final Map<UUID, Long> READY_AT = new HashMap<>();
+  private static final double COMMAND_RANGE = 80;
+  private static final double TARGET_RANGE = 40;
 
   private TimeRemnants() {}
 
@@ -76,6 +80,63 @@ public final class TimeRemnants {
       return null;
     }
     return remnant;
+  }
+
+  /** From the command wheel; everything is checked again here */
+  public static void command(
+    ServerPlayer player,
+    RemnantCommand command,
+    int targetId,
+    BlockPos pos
+  ) {
+    TimeRemnant remnant = get(player);
+    if (remnant == null || remnant.level() != player.level()) {
+      return;
+    }
+    switch (command) {
+      case FOLLOW -> remnant.follow();
+      case DEFEND -> remnant.defend();
+      case GO_TO -> {
+        if (
+          pos.distToCenterSqr(player.position()) <=
+          COMMAND_RANGE * COMMAND_RANGE
+        ) {
+          remnant.goTo(pos);
+        }
+      }
+      case ATTACK -> {
+        if (
+          player.level().getEntity(targetId) instanceof LivingEntity target &&
+          target != player &&
+          target != remnant &&
+          target.isAlive() &&
+          target.distanceToSqr(player) <= TARGET_RANGE * TARGET_RANGE
+        ) {
+          remnant.attack(target);
+        }
+      }
+      case SWITCH -> switchPlaces(player, remnant);
+      case DISMISS -> vanish(remnant);
+    }
+  }
+
+  /** Instant for now; stage 4 turns this into the portal walk */
+  public static void switchPlaces(ServerPlayer player, TimeRemnant remnant) {
+    Vec3 you = player.position();
+    Vec3 them = remnant.position();
+    ServerLevel level = player.serverLevel();
+    effects(level, you, SoundEvents.ILLUSIONER_MIRROR_MOVE);
+    effects(level, them, SoundEvents.ILLUSIONER_MIRROR_MOVE);
+    player.connection.teleport(
+      them.x,
+      them.y,
+      them.z,
+      player.getYRot(),
+      player.getXRot()
+    );
+    player.resetFallDistance();
+    remnant.moveTo(you.x, you.y, you.z, remnant.getYRot(), remnant.getXRot());
+    remnant.getNavigation().stop();
   }
 
   public static void vanish(TimeRemnant remnant) {
