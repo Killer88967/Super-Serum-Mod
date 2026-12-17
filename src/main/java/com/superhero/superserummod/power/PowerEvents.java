@@ -43,7 +43,6 @@ public final class PowerEvents {
     if (event.getEntity() instanceof ServerPlayer player) {
       PowerActivation.tick(player);
       Phasing.tick(player);
-      SlowMotion.tick(player);
       Tornado.tick(player);
       TimeRewind.tick(player);
       SuperJumpBehavior.tick(player);
@@ -54,7 +53,6 @@ public final class PowerEvents {
 
   @SubscribeEvent
   public static void onServerTick(ServerTickEvent.Post event) {
-    SlowMotion.restoreProjectiles();
     StrengthCarry.tick();
   }
 
@@ -89,6 +87,7 @@ public final class PowerEvents {
       StrengthBehavior.clear(player);
       LaserEyes.clear(player);
       TimeRewind.clear(player);
+      TimeRemnants.clear(player);
     }
   }
 

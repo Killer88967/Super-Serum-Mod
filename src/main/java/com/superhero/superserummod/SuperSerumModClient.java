@@ -5,9 +5,11 @@ import com.superhero.superserummod.client.codex.MachineRecipePageRenderer;
 import com.superhero.superserummod.client.debug.DebugLogAppender;
 import com.superhero.superserummod.client.debug.DebugMenu;
 import com.superhero.superserummod.client.renderer.SonicBoomRenderer;
+import com.superhero.superserummod.client.renderer.TimeRemnantRenderer;
 import com.superhero.superserummod.client.swarm.SwarmRenderer;
 import com.superhero.superserummod.item.MachineBlockItem;
 import com.superhero.superserummod.registry.ModBlockEntities;
+import com.superhero.superserummod.registry.ModEntities;
 import com.superhero.superserummod.registry.ModFluids;
 import com.superhero.superserummod.registry.ModItems;
 import com.superhero.superserummod.registry.ModMenuTypes;
@@ -73,7 +75,6 @@ public class SuperSerumModClient {
     NeoForge.EVENT_BUS.addListener(PhasingEffects::onRenderPre);
     NeoForge.EVENT_BUS.addListener(PhasingEffects::onRenderPost);
     NeoForge.EVENT_BUS.addListener(PhasingEffects::onBlockOverlay);
-    NeoForge.EVENT_BUS.addListener(SlowMotionEffects::onRenderGui);
     NeoForge.EVENT_BUS.addListener(StrengthControls::onInteract);
     NeoForge.EVENT_BUS.addListener(PowerAnimations::onClientTick);
     NeoForge.EVENT_BUS.addListener(CarryRender::onRenderPre);
@@ -100,6 +101,10 @@ public class SuperSerumModClient {
   private static void registerRenderers(
     EntityRenderersEvent.RegisterRenderers event
   ) {
+    event.registerEntityRenderer(
+      ModEntities.TIME_REMNANT.get(),
+      TimeRemnantRenderer::new
+    );
     // the model, animation and texture are found by the block entity's name
     event.registerBlockEntityRenderer(
       ModBlockEntities.HYDRAULIC_PRESS.get(),

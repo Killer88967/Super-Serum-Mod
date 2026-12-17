@@ -72,10 +72,13 @@
   "message.superserummod.strength_off": "Turn on Super Strength to lift mobs",
   "message.superserummod.laser_overheated": "Your eyes are overheating!",
   "message.superserummod.rewind_cooldown": "Rewind recharging: %s s",
+  "message.superserummod.remnant_cooldown": "Time Remnant recharging: %s s",
 
   "speed_ability.superserummod.phasing": "Phasing",
-  "speed_ability.superserummod.slow_motion": "Slow Motion",
+  "speed_ability.superserummod.time_remnant": "Time Remnant",
   "speed_ability.superserummod.lightning": "Lightning",
   "speed_ability.superserummod.tornado": "Tornado",
-  "speed_ability.superserummod.rewind": "Rewind"
+  "speed_ability.superserummod.rewind": "Rewind",
+
+  "entity.superserummod.time_remnant": "Time Remnant"
 }

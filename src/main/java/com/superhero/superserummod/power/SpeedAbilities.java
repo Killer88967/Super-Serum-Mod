@@ -41,13 +41,6 @@ public final class SpeedAbilities {
       return; // still inside a wall, Phasing.tick switches it off once we're out
     }
     powers.setSpeedAbilityActive(ability, on);
-    if (ability == SpeedAbility.SLOW_MOTION) {
-      if (on) {
-        SlowMotion.start(player);
-      } else {
-        SlowMotion.stop(player);
-      }
-    }
     if (ability == SpeedAbility.TORNADO) {
       if (on) {
         Tornado.start(player);
@@ -83,6 +76,9 @@ public final class SpeedAbilities {
   }
 
   private static void fire(ServerPlayer player, SpeedAbility ability) {
+    if (ability == SpeedAbility.TIME_REMNANT) {
+      TimeRemnants.use(player);
+    }
     if (ability == SpeedAbility.LIGHTNING) {
       SpeedLightning.fire(player);
     }

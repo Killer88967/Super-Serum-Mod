@@ -1,6 +1,7 @@
 package com.superhero.superserummod.test;
 
 import com.superhero.superserummod.SuperSerumMod;
+import com.superhero.superserummod.entity.TimeRemnant;
 import com.superhero.superserummod.power.*;
 import com.superhero.superserummod.power.behavior.SpeedBehavior;
 import com.superhero.superserummod.power.behavior.SuperJumpBehavior;
@@ -11,11 +12,9 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Zombie;
-import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
@@ -284,34 +283,30 @@ public final class PowerTests {
 
   @GameTest(template = "empty")
   @SuppressWarnings("removal")
-  public static void slowMotionSlowsMobsAndArrows(GameTestHelper helper) {
+  public static void timeRemnantSummonsAndDismisses(GameTestHelper helper) {
     ServerPlayer player = helper.makeMockServerPlayerInLevel();
-    player.setPos(helper.absoluteVec(new Vec3(1.5, 1, 1.5)));
     player.getData(ModAttachments.POWERS).grant(Power.SUPER_SPEED);
     PowerActivation.setActive(player, Power.SUPER_SPEED, true);
 
-    Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(1, 1, 1));
-    Arrow arrow = helper.spawn(EntityType.ARROW, new BlockPos(1, 2, 1));
-    arrow.setDeltaMovement(1, 0, 0);
-
-    SpeedAbilities.use(player, SpeedAbility.SLOW_MOTION);
-    SlowMotion.tick(player);
+    SpeedAbilities.use(player, SpeedAbility.TIME_REMNANT);
+    TimeRemnant remnant = TimeRemnants.get(player);
+    helper.assertTrue(remnant != null, "Time Remnant should appear");
     helper.assertTrue(
-      zombie.hasEffect(MobEffects.MOVEMENT_SLOWDOWN),
-      "Nearby mobs should be slowed"
-    );
-    helper.assertTrue(
-      arrow.getDeltaMovement().length() < 0.5,
-      "Arrows should be slowed"
+      player.getUUID().equals(remnant.getOwnerUUID()),
+      "It should belong to the player"
     );
 
-    SpeedAbilities.use(player, SpeedAbility.SLOW_MOTION); // switch off
-    SlowMotion.restoreProjectiles();
+    SpeedAbilities.use(player, SpeedAbility.TIME_REMNANT);
     helper.assertTrue(
-      arrow.getDeltaMovement().length() > 0.9,
-      "Arrows should speed back up"
+      remnant.isRemoved(),
+      "Using it again should send it away"
     );
-    helper.assertTrue(!arrow.isNoGravity(), "Arrows should fall again");
+
+    SpeedAbilities.use(player, SpeedAbility.TIME_REMNANT);
+    helper.assertTrue(
+      TimeRemnants.get(player) == null,
+      "It should be on cooldown"
+    );
     helper.succeed();
   }
 

@@ -9,6 +9,7 @@ import com.superhero.superserummod.registry.ModBlockEntities;
 import com.superhero.superserummod.registry.ModBlocks;
 import com.superhero.superserummod.registry.ModCreativeTabs;
 import com.superhero.superserummod.registry.ModDataComponents;
+import com.superhero.superserummod.registry.ModEntities;
 import com.superhero.superserummod.registry.ModFluids;
 import com.superhero.superserummod.registry.ModItems;
 import com.superhero.superserummod.registry.ModMenuTypes;
@@ -28,6 +29,7 @@ public class SuperSerumMod {
     ModAttachments.register(modEventBus);
     ModBlocks.register(modEventBus);
     ModBlockEntities.register(modEventBus);
+    ModEntities.register(modEventBus);
     ModMenuTypes.register(modEventBus);
     ModItems.register(modEventBus);
     ModFluids.register(modEventBus);
