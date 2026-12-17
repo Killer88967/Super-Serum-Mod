@@ -1,6 +1,7 @@
 package com.superhero.superserummod;
 
 import com.superhero.superserummod.client.*;
+import com.superhero.superserummod.client.codex.MachineRecipePageRenderer;
 import com.superhero.superserummod.client.debug.DebugLogAppender;
 import com.superhero.superserummod.client.debug.DebugMenu;
 import com.superhero.superserummod.client.renderer.SonicBoomRenderer;
@@ -127,6 +128,7 @@ public class SuperSerumModClient {
       RenderType.translucent()
     );
     event.enqueueWork(PowerAnimations::register);
+    event.enqueueWork(MachineRecipePageRenderer::register);
   }
 
   private static void registerClientExtensions(

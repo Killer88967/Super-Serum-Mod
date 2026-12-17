@@ -1,6 +1,7 @@
 package com.superhero.superserummod;
 
 import com.mojang.logging.LogUtils;
+import com.superhero.superserummod.compat.codex.CodexPages;
 import com.superhero.superserummod.network.ModNetworking;
 import com.superhero.superserummod.power.FlightDimensions;
 import com.superhero.superserummod.registry.ModAttachments;
@@ -14,6 +15,7 @@ import com.superhero.superserummod.registry.ModMenuTypes;
 import com.superhero.superserummod.registry.ModRecipes;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import org.slf4j.Logger;
 
@@ -34,7 +36,12 @@ public class SuperSerumMod {
     ModDataComponents.register(modEventBus);
     modEventBus.addListener(ModNetworking::register);
     modEventBus.addListener(ModBlockEntities::registerCapabilities);
+    modEventBus.addListener(SuperSerumMod::commonSetup);
     NeoForge.EVENT_BUS.addListener(FlightDimensions::onPlayerTick);
     NeoForge.EVENT_BUS.addListener(FlightDimensions::onEntitySize);
+  }
+
+  private static void commonSetup(FMLCommonSetupEvent event) {
+    event.enqueueWork(CodexPages::registerLoaders);
   }
 }

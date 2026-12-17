@@ -3,6 +3,7 @@ package com.superhero.superserummod.datagen.codex;
 import com.klikli_dev.modonomicon.api.datagen.SingleBookSubProvider;
 import com.klikli_dev.modonomicon.api.datagen.book.BookModel;
 import com.superhero.superserummod.SuperSerumMod;
+import com.superhero.superserummod.compat.codex.CodexPages;
 import com.superhero.superserummod.registry.ModItems;
 import java.util.function.BiConsumer;
 import net.minecraft.world.item.Items;
@@ -204,6 +205,7 @@ public class SuperiumCodexBook extends SingleBookSubProvider {
               "Burns furnace fuel to crush **Raw Superium** into two **Superium Powder**."
             )
             .crafting("", "hydraulic_press")
+            .machine(CodexPages.PRESSING, "", "pressing/superium_powder")
             .generate('p');
           var mixer = c
             .entry("mixer", "Mixer", "Dissolving", ModItems.MIXER.get())
@@ -213,6 +215,7 @@ public class SuperiumCodexBook extends SingleBookSubProvider {
               "Mixes 2 Superium Powder and 1 Superium Catalyst into 250 mB of water to make 250 mB of **Superium Solution**. Pipe or bucket water in."
             )
             .crafting("", "mixer")
+            .machine(CodexPages.MIXING, "", "mixing/superium_solution")
             .generate('m');
           var crystallizer = c
             .entry(
@@ -227,6 +230,11 @@ public class SuperiumCodexBook extends SingleBookSubProvider {
               "Slowly grows 250 mB of Superium Solution into one **Refined Superium** crystal."
             )
             .crafting("", "crystallizer")
+            .machine(
+              CodexPages.CRYSTALLIZING,
+              "",
+              "crystallizing/refined_superium"
+            )
             .generate('c');
           c
             .entry(
@@ -241,6 +249,12 @@ public class SuperiumCodexBook extends SingleBookSubProvider {
               "Spins **Refined Superium**, a **Glass Vial** and a **modifier** into a serum. The modifier decides which power the serum gives. See the Serums section."
             )
             .crafting("", "centrifuge")
+            .machine(
+              CodexPages.CENTRIFUGING,
+              "The modifier decides the power.",
+              "centrifuging/flight",
+              "centrifuging/super_speed"
+            )
             .generate('f');
         }
       )
@@ -265,6 +279,24 @@ public class SuperiumCodexBook extends SingleBookSubProvider {
             .text(
               "Modifiers",
               "Put one of these in the Centrifuge's modifier slot:\\\\- Phantom Membrane: **Flight**\\\\- Sugar: **Super Speed**\\\\- Rabbit's Foot: **Super Jump**\\\\- Blaze Powder: **Super Strength**\\\\- Eye of Ender: **Laser Eyes**"
+            )
+            .machine(
+              CodexPages.CENTRIFUGING,
+              "",
+              "centrifuging/flight",
+              "centrifuging/super_speed"
+            )
+            .machine(
+              CodexPages.CENTRIFUGING,
+              "",
+              "centrifuging/super_jump",
+              "centrifuging/super_strength"
+            )
+            .machine(
+              CodexPages.CENTRIFUGING,
+              "",
+              "centrifuging/laser_eyes",
+              "centrifuging/swarm"
             )
             .generate('s');
           c
@@ -305,6 +337,7 @@ public class SuperiumCodexBook extends SingleBookSubProvider {
               "Neutralizer",
               "Centrifuge Refined Superium with a **Milk Bucket**. It never botches. Injecting it removes **all** your powers and clears every effect."
             )
+            .machine(CodexPages.CENTRIFUGING, "", "centrifuging/neutralizer")
             .generate('n');
           c
             .entry(
