@@ -394,7 +394,7 @@ public class SuperiumCodexBook extends SingleBookSubProvider {
             .after(keys)
             .text(
               "Speed Levels",
-              "Super Speed has **10 levels**. Use **=** and **-**, or hold **Left Alt** and scroll.\\\\At high levels you can run on water, run up walls, ram mobs out of your way and dodge attacks."
+              "Super Speed has **10 levels**. Use **=** and **-**, or hold **Left Alt** and scroll.\\\\At high levels you can run on water (and from level 6, across **lava**), run up walls, ram mobs out of your way and dodge attacks."
             )
             .generate('s');
           c

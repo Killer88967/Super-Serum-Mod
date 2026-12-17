@@ -61,6 +61,7 @@ public final class PowerEvents {
   public static void onIncomingDamage(LivingIncomingDamageEvent event) {
     if (event.getEntity() instanceof ServerPlayer player) {
       SpeedPassives.tryDodge(player, event);
+      SpeedPassives.blockFire(player, event);
       Phasing.onIncomingDamage(player, event);
     }
   }
