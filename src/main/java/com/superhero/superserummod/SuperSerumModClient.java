@@ -85,7 +85,7 @@ public class SuperSerumModClient {
       EventPriority.HIGHEST,
       SwarmRenderer::onRenderPlayerPre
     );
-    NeoForge.EVENT_BUS.addListener(SwarmRenderer::onRenderHand);
+    NeoForge.EVENT_BUS.addListener(SwarmRenderer::onRenderArm);
     NeoForge.EVENT_BUS.addListener(DebugMenu::onClientTick);
     NeoForge.EVENT_BUS.addListener(RemnantWheel::onClientTick);
     NeoForge.EVENT_BUS.addListener(SwitchWalk::onMovementInput);

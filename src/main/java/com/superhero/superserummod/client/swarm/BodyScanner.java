@@ -9,8 +9,10 @@ import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
+import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.phys.Vec3;
 
 /** Captures a player's current pose as voxels, one per visible skin pixel */
@@ -38,7 +40,7 @@ public final class BodyScanner {
       RenderType.entitySolid(skin)
     );
     VoxelBody body = new VoxelBody();
-    Recorder recorder = new Recorder(pixels, body);
+    Recorder recorder = new Recorder(pixels, body, 36); // 6 boxes x 6 faces of the base skin
     MultiBufferSource source = type ->
       skinTypes.contains(type) ? recorder : Ignore.INSTANCE;
 
@@ -69,7 +71,56 @@ public final class BodyScanner {
     // the dispatcher normally lowers a crouching player; we call the renderer directly, so add it here
     Vec3 offset = renderer.getRenderOffset(player, partialTick);
     body.shift((float) offset.x, (float) offset.y, (float) offset.z);
-    return body.withoutHiddenPixels();
+    return body; // keep the base skin under the second layer
+  }
+
+  /** The first-person arm as voxels, in the arm's own space */
+  static VoxelBody scanArm(AbstractClientPlayer player, HumanoidArm arm) {
+    ResourceLocation skin = player.getSkin().texture();
+    SkinPixels pixels = SkinPixels.of(skin);
+    if (
+      pixels == null ||
+      !(Minecraft.getInstance()
+            .getEntityRenderDispatcher()
+            .getRenderer(player) instanceof
+          PlayerRenderer renderer)
+    ) {
+      return null;
+    }
+    List<RenderType> skinTypes = List.of(
+      RenderType.entityTranslucent(skin),
+      RenderType.entityCutoutNoCull(skin),
+      RenderType.entityCutout(skin),
+      RenderType.entitySolid(skin)
+    );
+    VoxelBody body = new VoxelBody();
+    Recorder recorder = new Recorder(pixels, body, 6); // arm box, then sleeve
+    MultiBufferSource source = type ->
+      skinTypes.contains(type) ? recorder : Ignore.INSTANCE;
+    scanning = true;
+    try {
+      if (arm == HumanoidArm.RIGHT) {
+        renderer.renderRightHand(
+          new PoseStack(),
+          source,
+          LightTexture.FULL_BRIGHT,
+          player
+        );
+      } else {
+        renderer.renderLeftHand(
+          new PoseStack(),
+          source,
+          LightTexture.FULL_BRIGHT,
+          player
+        );
+      }
+      recorder.flush();
+    } catch (RuntimeException e) {
+      return null;
+    } finally {
+      scanning = false;
+    }
+    return body.count == 0 ? null : body;
   }
 
   /** Collects vertices four at a time and voxelizes each face */
@@ -84,12 +135,13 @@ public final class BodyScanner {
     private int filled;
     private boolean pending;
     private float x, y, z, u, v, nx, ny, nz;
-    private static final int BASE_FACES = 36;
+    private final int baseFaces;
     private int faces;
 
-    Recorder(SkinPixels pixels, VoxelBody body) {
+    Recorder(SkinPixels pixels, VoxelBody body, int baseFaces) {
       this.pixels = pixels;
       this.body = body;
+      this.baseFaces = baseFaces;
     }
 
     @Override
@@ -155,7 +207,7 @@ public final class BodyScanner {
 
     /** Walks every skin pixel inside this face's UV rectangle */
     private void voxelizeFace() {
-      boolean outerLayer = faces++ >= BASE_FACES;
+      boolean outerLayer = faces++ >= baseFaces;
       // two edges from corner 0, in world space and in pixel space
       float ex1 = qx[1] - qx[0],
         ey1 = qy[1] - qy[0],
@@ -233,7 +285,6 @@ public final class BodyScanner {
 
   /** Swallows everything that isn't the skin (armor, items, name tag) */
   private static final class Ignore implements VertexConsumer {
-
     static final Ignore INSTANCE = new Ignore();
 
     @Override

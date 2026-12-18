@@ -63,6 +63,44 @@ final class VoxelDrawer {
     }
   }
 
+  /** A still voxel body (the first-person arm): full cubes, second layer lifted off */
+  static void drawStill(
+    PoseStack.Pose pose,
+    VertexConsumer v,
+    VoxelBody body,
+    int light,
+    float layerLift
+  ) {
+    for (int i = 0; i < body.count; i++) {
+      N[0] = body.nx[i];
+      N[1] = body.ny[i];
+      N[2] = body.nz[i];
+      U[0] = body.ux[i];
+      U[1] = body.uy[i];
+      U[2] = body.uz[i];
+      W[0] = N[1] * U[2] - N[2] * U[1];
+      W[1] = N[2] * U[0] - N[0] * U[2];
+      W[2] = N[0] * U[1] - N[1] * U[0];
+
+      float h = body.size[i] / 2;
+      float lift = body.outer[i] ? layerLift : 0;
+      float cx = body.x[i] + N[0] * lift,
+        cy = body.y[i] + N[1] * lift,
+        cz = body.z[i] + N[2] * lift;
+      int argb = body.color[i];
+      int r = (argb >> 16) & 0xFF,
+        g = (argb >> 8) & 0xFF,
+        b = argb & 0xFF;
+
+      face(pose, v, r, g, b, light, cx, cy, cz, N, h, U, h, W, h, 1);
+      face(pose, v, r, g, b, light, cx, cy, cz, N, h, U, h, W, h, -1);
+      face(pose, v, r, g, b, light, cx, cy, cz, U, h, W, h, N, h, 1);
+      face(pose, v, r, g, b, light, cx, cy, cz, U, h, W, h, N, h, -1);
+      face(pose, v, r, g, b, light, cx, cy, cz, W, h, N, h, U, h, 1);
+      face(pose, v, r, g, b, light, cx, cy, cz, W, h, N, h, U, h, -1);
+    }
+  }
+
   /** Rodrigues' rotation of vec around a unit axis */
   private static void rotate(
     float[] vec,

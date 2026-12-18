@@ -19,6 +19,12 @@ final class SwarmCloud {
   private static final float MORPH_TIME = RIPPLE_TIME + POP_TIME + 0.1f;
   private static final float SHIMMER = 0.012f; // idle drift so the body looks alive
   private static final float SNAP_DISTANCE_SQR = 16f; // teleports: jump straight there
+  static final float LAYER_GAP = 0.09f; // second layer floats ~1.5 pixels
+  private static final float LAYER_BOB = 0.015f;
+  private static final float CRACKLE_GAP = 0.07f;
+  private float lastCrackle = -1;
+  private float crackle;
+  int scannedTick = Integer.MIN_VALUE;
 
   final VoxelBody body; // colors and sizes (from the first scan)
   private VoxelBody pose; // where every voxel sits this frame
@@ -79,6 +85,7 @@ final class SwarmCloud {
   void startReturn() {
     phase = Phase.MORPH_OUT;
     time = 0;
+    lastCrackle = -1;
     float bottom = body.minY();
     float span = Math.max(body.maxY() - bottom, 0.01f);
     for (int i = 0; i < body.count; i++) {
@@ -108,28 +115,49 @@ final class SwarmCloud {
     time += dt;
     for (int i = 0; i < body.count; i++) {
       float lift = 0; // pushed out along the skin
+      float layer = 0; // extra lift for the second layer only
       switch (phase) {
         case MORPH_IN -> {
           float c = Mth.clamp((time - delay[i]) / POP_TIME, 0f, 1f);
           loose[i] = c;
           lift = POP_HEIGHT * Mth.sin(c * Mth.PI);
+          layer = LAYER_GAP * c;
+          flip(i, c);
         }
         case SWARM -> {
           loose[i] = Math.min(1f, loose[i] + dt / POP_TIME);
           lift = SHIMMER * Mth.sin(time * 3f + drift[i]);
+          layer = LAYER_GAP + LAYER_BOB * Mth.sin(time * 2f + drift[i]);
+          spin[i] = 0;
         }
         case MORPH_OUT -> {
           float c = Mth.clamp((time - delay[i]) / POP_TIME, 0f, 1f);
           loose[i] = Math.min(loose[i], 1f - c);
           lift = POP_HEIGHT * 0.6f * Mth.sin(c * Mth.PI);
+          layer = LAYER_GAP * (1f - c);
+          flip(i, c);
         }
         case DONE -> {
         }
+      }
+      if (body.outer[i]) {
+        lift += layer;
       }
       float tx = (float) feet.x + pose.x[i] + pose.nx[i] * lift;
       float ty = (float) feet.y + pose.y[i] + pose.ny[i] * lift;
       float tz = (float) feet.z + pose.z[i] + pose.nz[i] * lift;
       follow(i, dt, tx, ty, tz);
+    }
+    boolean rippling =
+      (phase == Phase.MORPH_IN || phase == Phase.MORPH_OUT) &&
+      time < RIPPLE_TIME + POP_TIME;
+    if (rippling && time - lastCrackle >= CRACKLE_GAP) {
+      lastCrackle = time;
+      float progress = Mth.clamp(time / (RIPPLE_TIME + POP_TIME), 0f, 1f);
+      crackle =
+        phase == Phase.MORPH_IN
+          ? 0.9f + progress * 0.8f
+          : 1.7f - progress * 0.8f;
     }
     if (phase == Phase.MORPH_IN && time >= MORPH_TIME) {
       phase = Phase.SWARM;
@@ -153,5 +181,20 @@ final class SwarmCloud {
     px[i] += dx * k;
     py[i] += dy * k;
     pz[i] += dz * k;
+  }
+
+  /** Peels over along the skin's rows as it pops (the drawer turns it by spin * loose) */
+  private void flip(int i, float c) {
+    spin[i] = c * Mth.TWO_PI;
+    axisX[i] = pose.ux[i];
+    axisY[i] = pose.uy[i];
+    axisZ[i] = pose.uz[i];
+  }
+
+  /** Pitch of a crackle to play this frame, or 0 for none */
+  float takeCrackle() {
+    float pitch = crackle;
+    crackle = 0;
+    return pitch;
   }
 }

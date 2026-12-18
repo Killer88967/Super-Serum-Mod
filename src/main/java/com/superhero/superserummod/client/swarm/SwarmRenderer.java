@@ -18,9 +18,11 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.event.RenderHandEvent;
+import net.neoforged.neoforge.client.event.RenderArmEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.event.RenderPlayerEvent;
 
@@ -55,10 +57,25 @@ public final class SwarmRenderer {
     }
   }
 
-  public static void onRenderHand(RenderHandEvent event) {
-    Player player = Minecraft.getInstance().player;
-    if (player != null && hides(player)) {
-      event.setCanceled(true);
+  /** First person: the bare arm as voxels (held items still draw normally) */
+  public static void onRenderArm(RenderArmEvent event) {
+    AbstractClientPlayer player = event.getPlayer();
+    if (!hides(player)) {
+      return;
+    }
+    event.setCanceled(true);
+    VoxelBody arm = BodyScanner.scanArm(player, event.getArm());
+    if (arm != null) {
+      VertexConsumer vertices = event
+        .getMultiBufferSource()
+        .getBuffer(RenderType.entityCutoutNoCull(WHITE));
+      VoxelDrawer.drawStill(
+        event.getPoseStack().last(),
+        vertices,
+        arm,
+        event.getPackedLight(),
+        SwarmCloud.LAYER_GAP
+      );
     }
   }
 
@@ -113,6 +130,16 @@ public final class SwarmRenderer {
           if (body != null) {
             cloud = new SwarmCloud(body, feet);
             CLOUDS.put(id, cloud);
+            level.playLocalSound(
+              feet.x,
+              feet.y + 1,
+              feet.z,
+              SoundEvents.AMETHYST_CLUSTER_BREAK,
+              SoundSource.PLAYERS,
+              0.8f,
+              1.4f,
+              false
+            );
           }
         } else if (cloud.phase == SwarmCloud.Phase.MORPH_OUT) {
           cloud.resume();
@@ -123,13 +150,40 @@ public final class SwarmRenderer {
           cloud.phase == SwarmCloud.Phase.SWARM)
       ) {
         cloud.startReturn();
+        level.playLocalSound(
+          feet.x,
+          feet.y + 1,
+          feet.z,
+          SoundEvents.AMETHYST_CLUSTER_PLACE,
+          SoundSource.PLAYERS,
+          0.8f,
+          1.2f,
+          false
+        );
       }
 
       if (cloud == null) {
         continue;
       }
-      cloud.setPose(BodyScanner.scan(player, partial)); // copy this frame's animation
+      if (cloud.scannedTick != player.tickCount) {
+        // re-scan the pose once per game tick
+        cloud.scannedTick = player.tickCount;
+        cloud.setPose(BodyScanner.scan(player, partial));
+      }
       cloud.update(dt, feet);
+      float crackle = cloud.takeCrackle();
+      if (crackle > 0) {
+        level.playLocalSound(
+          feet.x,
+          feet.y + 1,
+          feet.z,
+          SoundEvents.AMETHYST_BLOCK_HIT,
+          SoundSource.PLAYERS,
+          0.35f,
+          crackle,
+          false
+        );
+      }
       boolean firstPerson =
         player == mc.player && mc.options.getCameraType().isFirstPerson();
       if (!firstPerson) {
