@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import com.superhero.superserummod.compat.codex.CodexPages;
 import com.superhero.superserummod.network.ModNetworking;
 import com.superhero.superserummod.power.FlightDimensions;
+import com.superhero.superserummod.power.SwarmForm;
 import com.superhero.superserummod.registry.ModAttachments;
 import com.superhero.superserummod.registry.ModBlockEntities;
 import com.superhero.superserummod.registry.ModBlocks;
@@ -14,6 +15,7 @@ import com.superhero.superserummod.registry.ModFluids;
 import com.superhero.superserummod.registry.ModItems;
 import com.superhero.superserummod.registry.ModMenuTypes;
 import com.superhero.superserummod.registry.ModRecipes;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
@@ -41,6 +43,7 @@ public class SuperSerumMod {
     modEventBus.addListener(SuperSerumMod::commonSetup);
     NeoForge.EVENT_BUS.addListener(FlightDimensions::onPlayerTick);
     NeoForge.EVENT_BUS.addListener(FlightDimensions::onEntitySize);
+    NeoForge.EVENT_BUS.addListener(EventPriority.LOW, SwarmForm::onEntitySize);
   }
 
   private static void commonSetup(FMLCommonSetupEvent event) {

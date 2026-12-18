@@ -39,6 +39,10 @@ public final class ModKeyMappings {
     "remnant_wheel",
     GLFW.GLFW_KEY_G
   );
+  public static final KeyMapping SWARM_SCATTER = key(
+    "swarm_scatter",
+    GLFW.GLFW_KEY_H
+  );
 
   private ModKeyMappings() {}
 
@@ -72,5 +76,6 @@ public final class ModKeyMappings {
     event.register(SPEED_SCROLL);
     event.register(SPEED_WHEEL);
     event.register(REMNANT_WHEEL);
+    event.register(SWARM_SCATTER);
   }
 }

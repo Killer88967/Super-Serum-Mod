@@ -6,6 +6,7 @@ import net.minecraft.world.phys.Vec3;
 
 /** One player's voxel form: the skin pops out into cubes that keep the player's shape and copy every move */
 final class SwarmCloud {
+
   enum Phase {
     MORPH_IN,
     SWARM,
@@ -25,6 +26,19 @@ final class SwarmCloud {
   private float lastCrackle = -1;
   private float crackle;
   int scannedTick = Integer.MIN_VALUE;
+
+  private static final float SCATTER_TIME = 0.35f; // one voxel leaving / rejoining the body
+  private static final float SCATTER_SPREAD = 0.3f;
+  private static final float CLOUD_RADIUS = 0.35f; // fits the 0.6 wide hitbox
+  private static final float CLOUD_HEIGHT = 0.45f;
+
+  private boolean scatterGoal;
+  private float scatterClock;
+  /** 0 = in the voxel body, 1 = in the cloud */
+  final float[] scatter;
+  private final float[] scatterDelay;
+  private final float[] orbitAngle, orbitRadius, orbitHeight, orbitSpeed;
+  private final float[] tumble, tumbleSpeed, tumbleX, tumbleY, tumbleZ;
 
   final VoxelBody body; // colors and sizes (from the first scan)
   private VoxelBody pose; // where every voxel sits this frame
@@ -57,6 +71,17 @@ final class SwarmCloud {
     delay = new float[n];
     drift = new float[n];
     followRate = new float[n];
+    scatter = new float[n];
+    scatterDelay = new float[n];
+    orbitAngle = new float[n];
+    orbitRadius = new float[n];
+    orbitHeight = new float[n];
+    orbitSpeed = new float[n];
+    tumble = new float[n];
+    tumbleSpeed = new float[n];
+    tumbleX = new float[n];
+    tumbleY = new float[n];
+    tumbleZ = new float[n];
 
     float bottom = body.minY();
     float span = Math.max(body.maxY() - bottom, 0.01f);
@@ -69,6 +94,22 @@ final class SwarmCloud {
       drift[i] = random.nextFloat() * Mth.TWO_PI;
       followRate[i] = 25f + random.nextFloat() * 20f; // a little uneven so it reads as pieces
       axisY[i] = 1f;
+      scatterDelay[i] = random.nextFloat() * SCATTER_SPREAD;
+      orbitAngle[i] = random.nextFloat() * Mth.TWO_PI;
+      orbitRadius[i] = (float) Math.sqrt(random.nextFloat()) * CLOUD_RADIUS;
+      orbitHeight[i] = random.nextFloat() * CLOUD_HEIGHT;
+      orbitSpeed[i] = 1.2f + random.nextFloat() * 1.6f;
+      tumbleSpeed[i] = 4f + random.nextFloat() * 8f;
+      float ax = random.nextFloat() - 0.5f,
+        ay = random.nextFloat() - 0.5f,
+        az = random.nextFloat() - 0.5f;
+      float length = Math.max(
+        (float) Math.sqrt(ax * ax + ay * ay + az * az),
+        1.0E-3f
+      );
+      tumbleX[i] = ax / length;
+      tumbleY[i] = ay / length;
+      tumbleZ[i] = az / length;
     }
   }
 
@@ -102,6 +143,13 @@ final class SwarmCloud {
     }
   }
 
+  void setScattered(boolean scattered) {
+    if (scattered != scatterGoal) {
+      scatterGoal = scattered;
+      scatterClock = 0;
+    }
+  }
+
   /** The shape whose skin directions this voxel uses */
   VoxelBody shapeOf(int i) {
     return pose;
@@ -113,7 +161,14 @@ final class SwarmCloud {
 
   void update(float dt, Vec3 feet) {
     time += dt;
+    scatterClock += dt;
     for (int i = 0; i < body.count; i++) {
+      if (scatterClock >= scatterDelay[i]) {
+        float step = dt / SCATTER_TIME;
+        scatter[i] = scatterGoal
+          ? Math.min(1f, scatter[i] + step)
+          : Math.max(0f, scatter[i] - step);
+      }
       float lift = 0; // pushed out along the skin
       float layer = 0; // extra lift for the second layer only
       switch (phase) {
@@ -128,7 +183,7 @@ final class SwarmCloud {
           loose[i] = Math.min(1f, loose[i] + dt / POP_TIME);
           lift = SHIMMER * Mth.sin(time * 3f + drift[i]);
           layer = LAYER_GAP + LAYER_BOB * Mth.sin(time * 2f + drift[i]);
-          spin[i] = 0;
+          tumbleSpin(i, dt);
         }
         case MORPH_OUT -> {
           float c = Mth.clamp((time - delay[i]) / POP_TIME, 0f, 1f);
@@ -146,6 +201,21 @@ final class SwarmCloud {
       float tx = (float) feet.x + pose.x[i] + pose.nx[i] * lift;
       float ty = (float) feet.y + pose.y[i] + pose.ny[i] * lift;
       float tz = (float) feet.z + pose.z[i] + pose.nz[i] * lift;
+      float s = scatter[i];
+      if (s > 0) {
+        float angle = orbitAngle[i] + time * orbitSpeed[i];
+        float e = s * s * (3 - 2 * s); // smoothstep
+        tx = Mth.lerp(e, tx, (float) feet.x + Mth.cos(angle) * orbitRadius[i]);
+        ty = Mth.lerp(
+          e,
+          ty,
+          (float) feet.y +
+            0.05f +
+            orbitHeight[i] +
+            Mth.sin(time * 2.5f + drift[i]) * 0.04f
+        );
+        tz = Mth.lerp(e, tz, (float) feet.z + Mth.sin(angle) * orbitRadius[i]);
+      }
       follow(i, dt, tx, ty, tz);
     }
     boolean rippling =
@@ -196,5 +266,14 @@ final class SwarmCloud {
     float pitch = crackle;
     crackle = 0;
     return pitch;
+  }
+
+  /** Tumble while in the cloud, unwinding as it rejoins the body */
+  private void tumbleSpin(int i, float dt) {
+    tumble[i] = (tumble[i] + tumbleSpeed[i] * dt) % Mth.TWO_PI;
+    spin[i] = tumble[i] * scatter[i];
+    axisX[i] = tumbleX[i];
+    axisY[i] = tumbleY[i];
+    axisZ[i] = tumbleZ[i];
   }
 }

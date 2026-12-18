@@ -681,4 +681,37 @@ public final class PowerTests {
       helper.succeed();
     });
   }
+
+  @GameTest(template = "empty")
+  @SuppressWarnings("removal")
+  public static void swarmScatterShrinksAndWaitsForRoom(GameTestHelper helper) {
+    ServerPlayer player = helper.makeMockServerPlayerInLevel();
+    player.getData(ModAttachments.POWERS).grant(Power.SWARM);
+    PowerActivation.setActive(player, Power.SWARM, true);
+    Vec3 start = helper.absoluteVec(new Vec3(0.5, 1, 0.5));
+    player.teleportTo(start.x, start.y, start.z);
+
+    SwarmForm.toggle(player);
+    helper.assertTrue(SwarmForm.isScattered(player), "H should scatter");
+    helper.assertTrue(
+      player.getBbHeight() < 0.6f,
+      "Scattered hitbox should be tiny"
+    );
+
+    helper.setBlock(new BlockPos(0, 2, 0), Blocks.STONE); // a ceiling 1 block up
+    SwarmForm.toggle(player);
+    helper.assertTrue(
+      SwarmForm.isScattered(player),
+      "Can't reform without room"
+    );
+
+    helper.setBlock(new BlockPos(0, 2, 0), Blocks.AIR);
+    SwarmForm.tick(player);
+    helper.assertTrue(
+      !SwarmForm.isScattered(player),
+      "Reforms once there's room"
+    );
+    helper.assertTrue(player.getBbHeight() > 1.5f, "Full size again");
+    helper.succeed();
+  }
 }

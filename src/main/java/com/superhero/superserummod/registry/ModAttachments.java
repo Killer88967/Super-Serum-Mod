@@ -9,6 +9,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 public final class ModAttachments {
+
   public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES =
     DeferredRegister.create(
       NeoForgeRegistries.Keys.ATTACHMENT_TYPES,
@@ -25,6 +26,11 @@ public final class ModAttachments {
 
   public static final Supplier<AttachmentType<Boolean>> STREAMLINED =
     ATTACHMENT_TYPES.register("streamlined", () ->
+      AttachmentType.builder(() -> false).build()
+    );
+
+  public static final Supplier<AttachmentType<Boolean>> SCATTERED =
+    ATTACHMENT_TYPES.register("scattered", () ->
       AttachmentType.builder(() -> false).build()
     );
 

@@ -61,6 +61,16 @@ public final class ModNetworking {
       RemnantSwitchPayload.STREAM_CODEC,
       RemnantSwitchPayload::handle
     );
+    registrar.playToClient(
+      SwarmStatePayload.TYPE,
+      SwarmStatePayload.STREAM_CODEC,
+      SwarmStatePayload::handle
+    );
+    registrar.playToServer(
+      SwarmScatterPayload.TYPE,
+      SwarmScatterPayload.STREAM_CODEC,
+      SwarmScatterPayload::handle
+    );
   }
 
   public static SyncPowersPayload powersPayload(Player player) {
@@ -86,6 +96,7 @@ public final class ModNetworking {
       sendIfSupported(viewer, payload);
     }
     sendIfSupported(player, payload); // in case they aren't in the list yet (just logged in)
+    syncSwarm(player);
   }
 
   /** Only sends to connections that have our mod (skips mock/fake players and vanilla clients) */
@@ -96,5 +107,24 @@ public final class ModNetworking {
     if (player.connection != null && player.connection.hasChannel(payload)) {
       PacketDistributor.sendToPlayer(player, payload);
     }
+  }
+
+  public static SwarmStatePayload swarmPayload(Player player) {
+    return new SwarmStatePayload(
+      player.getId(),
+      player.getData(ModAttachments.SCATTERED)
+    );
+  }
+
+  /** Sends a player's swarm state to themselves and everyone who can see them */
+  public static void syncSwarm(ServerPlayer player) {
+    SwarmStatePayload payload = swarmPayload(player);
+    for (ServerPlayer viewer : player
+      .serverLevel()
+      .getChunkSource()
+      .chunkMap.getPlayers(player.chunkPosition(), false)) {
+      sendIfSupported(viewer, payload);
+    }
+    sendIfSupported(player, payload);
   }
 }

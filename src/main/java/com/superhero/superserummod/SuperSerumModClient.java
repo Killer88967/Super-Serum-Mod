@@ -90,6 +90,9 @@ public class SuperSerumModClient {
     NeoForge.EVENT_BUS.addListener(RemnantWheel::onClientTick);
     NeoForge.EVENT_BUS.addListener(SwitchWalk::onMovementInput);
     NeoForge.EVENT_BUS.addListener(SwitchWalk::onClientTick);
+    NeoForge.EVENT_BUS.addListener(SwarmControls::onClientTick);
+    NeoForge.EVENT_BUS.addListener(SwarmControls::onPlayerTick);
+    NeoForge.EVENT_BUS.addListener(SwarmControls::onInteract);
   }
 
   private static void registerScreens(RegisterMenuScreensEvent event) {

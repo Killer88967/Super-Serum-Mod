@@ -48,6 +48,7 @@ public final class PowerEvents {
       SuperJumpBehavior.tick(player);
       StrengthCarry.tickCarrier(player);
       LaserEyes.tick(player);
+      SwarmForm.tick(player);
     }
   }
 
@@ -89,6 +90,7 @@ public final class PowerEvents {
       LaserEyes.clear(player);
       TimeRewind.clear(player);
       TimeRemnants.clear(player);
+      SwarmForm.clear(player);
     }
   }
 
@@ -119,6 +121,16 @@ public final class PowerEvents {
         viewer,
         ModNetworking.powersPayload(target)
       );
+
+      if (
+        event.getTarget() instanceof Player target2 &&
+        event.getEntity() instanceof ServerPlayer viewer2
+      ) {
+        ModNetworking.sendIfSupported(
+          viewer2,
+          ModNetworking.swarmPayload(target2)
+        );
+      }
     }
   }
 

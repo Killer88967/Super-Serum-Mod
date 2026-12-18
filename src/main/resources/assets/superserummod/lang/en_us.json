@@ -51,6 +51,7 @@
   "key.superserummod.speed_scroll": "Speed Level (hold + scroll)",
   "key.superserummod.speed_wheel": "Speedster Wheel (hold / tap)",
   "key.superserummod.remnant_wheel": "Time Remnant Commands",
+  "key.superserummod.swarm_scatter": "Swarm Scatter",
 
   "hud.superserummod.speed_level": "Speed Lv %s/%s",
 
@@ -78,6 +79,8 @@
   "message.superserummod.no_remnant": "No Time Remnant out",
   "message.superserummod.remnant_evil": "Something came through the portal... and it isn't on your side",
   "message.superserummod.remnant_evil_refuses": "Your Evil Remnant won't listen!",
+  "message.superserummod.swarm_needs_power": "Turn on Swarm first",
+  "message.superserummod.swarm_no_room": "No room to pull yourself together",
 
   "speed_ability.superserummod.phasing": "Phasing",
   "speed_ability.superserummod.time_remnant": "Time Remnant",

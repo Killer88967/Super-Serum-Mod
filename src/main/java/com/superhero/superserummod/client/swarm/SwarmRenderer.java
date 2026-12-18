@@ -64,6 +64,9 @@ public final class SwarmRenderer {
       return;
     }
     event.setCanceled(true);
+    if (player.getData(ModAttachments.SCATTERED)) {
+      return; // no arm in a cloud
+    }
     VoxelBody arm = BodyScanner.scanArm(player, event.getArm());
     if (arm != null) {
       VertexConsumer vertices = event
@@ -114,8 +117,10 @@ public final class SwarmRenderer {
     for (AbstractClientPlayer player : level.players()) {
       UUID id = player.getUUID();
       present.add(id);
+      boolean scattered = player.getData(ModAttachments.SCATTERED);
       boolean active =
-        player.getData(ModAttachments.POWERS).isActive(Power.SWARM) &&
+        (player.getData(ModAttachments.POWERS).isActive(Power.SWARM) ||
+          scattered) &&
         !player.isSpectator();
       SwarmCloud cloud = CLOUDS.get(id);
       if (cloud != null && cloud.phase == SwarmCloud.Phase.DONE) {
@@ -165,6 +170,7 @@ public final class SwarmRenderer {
       if (cloud == null) {
         continue;
       }
+      cloud.setScattered(scattered);
       if (cloud.scannedTick != player.tickCount) {
         // re-scan the pose once per game tick
         cloud.scannedTick = player.tickCount;
