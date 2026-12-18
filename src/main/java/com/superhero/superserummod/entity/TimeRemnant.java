@@ -10,6 +10,8 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -32,11 +34,28 @@ public class TimeRemnant extends PathfinderMob {
   public static final int LIFETIME = 1200; // 60 s
   private static final double DEFEND_RANGE = 16;
 
+  // scripted sequences
+  public static final int PORTAL_OPEN = TimePortal.OPEN_TICKS;
+  public static final int WAVE_TICKS = 24;
+  public static final double RUN_SPEED = 0.45;
+  public static final double WALK_SPEED = 0.21;
+  public static final double SWITCH_PORTAL_DIST = 1.5;
+  public static final int SWITCH_WALK_START = 6;
+  public static final int SWITCH_SWAP = 13;
+  public static final int SWITCH_END = 21;
+
   public enum Mode {
     FOLLOW,
     GO_TO,
     ATTACK,
     DEFEND,
+  }
+
+  public enum Script {
+    NONE,
+    ENTER,
+    EXIT,
+    SWITCH,
   }
 
   private static final EntityDataAccessor<Optional<UUID>> OWNER =
@@ -46,11 +65,25 @@ public class TimeRemnant extends PathfinderMob {
     );
   private static final EntityDataAccessor<Byte> MODE =
     SynchedEntityData.defineId(TimeRemnant.class, EntityDataSerializers.BYTE);
+  private static final EntityDataAccessor<Byte> SCRIPT =
+    SynchedEntityData.defineId(TimeRemnant.class, EntityDataSerializers.BYTE);
 
   private int age;
 
   @Nullable
   private BlockPos goToPos;
+
+  // script state (server)
+  private int scriptAge;
+  private float scriptYaw;
+  private float scriptSwapYaw;
+  private Vec3 scriptGoal = Vec3.ZERO;
+
+  @Nullable
+  private TimePortal scriptPortal;
+
+  // script start as the client saw it
+  private int clientScriptStart;
 
   public TimeRemnant(EntityType<? extends TimeRemnant> type, Level level) {
     super(type, level);
@@ -70,6 +103,7 @@ public class TimeRemnant extends PathfinderMob {
     super.defineSynchedData(builder);
     builder.define(OWNER, Optional.empty());
     builder.define(MODE, (byte) Mode.FOLLOW.ordinal());
+    builder.define(SCRIPT, (byte) Script.NONE.ordinal());
   }
 
   @Override
@@ -136,6 +170,202 @@ public class TimeRemnant extends PathfinderMob {
     setTarget(target);
   }
 
+  // ---- scripts ----
+
+  public Script script() {
+    Script[] all = Script.values();
+    int i = entityData.get(SCRIPT);
+    return i >= 0 && i < all.length ? all[i] : Script.NONE;
+  }
+
+  /** Ticks since the current script started (smooth on the client) */
+  public float scriptAge(float partialTick) {
+    return level().isClientSide
+      ? tickCount - clientScriptStart + partialTick
+      : scriptAge;
+  }
+
+  private void setScript(Script script) {
+    entityData.set(SCRIPT, (byte) script.ordinal());
+    scriptAge = 0;
+    boolean locked = script != Script.NONE;
+    for (Goal.Flag flag : Goal.Flag.values()) {
+      if (locked) {
+        goalSelector.disableControlFlag(flag);
+        targetSelector.disableControlFlag(flag);
+      } else {
+        goalSelector.enableControlFlag(flag);
+        targetSelector.enableControlFlag(flag);
+      }
+    }
+    if (locked) {
+      getNavigation().stop();
+      setTarget(null);
+    } else {
+      setSprinting(false);
+      stopMoving();
+    }
+  }
+
+  @Override
+  public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+    super.onSyncedDataUpdated(key);
+    if (SCRIPT.equals(key)) {
+      clientScriptStart = tickCount;
+    }
+  }
+
+  /** Sprint out of the portal to the spot beside the owner */
+  public void startEnter(Vec3 spot, float yaw, @Nullable TimePortal portal) {
+    setScript(Script.ENTER);
+    scriptGoal = spot;
+    scriptYaw = yaw;
+    scriptPortal = portal;
+    face(yaw);
+  }
+
+  /** Wave goodbye, then run into a portal */
+  public void startExit() {
+    if (script() == Script.NONE) {
+      setScript(Script.EXIT);
+    }
+  }
+
+  /** Walk forward into a portal, come out of the owner's at swapTo facing swapYaw */
+  public void startSwitch(float walkYaw, Vec3 swapTo, float swapYaw) {
+    setScript(Script.SWITCH);
+    scriptYaw = walkYaw;
+    scriptGoal = swapTo;
+    scriptSwapYaw = swapYaw;
+    face(walkYaw);
+  }
+
+  private void tickScript(Player owner) {
+    switch (script()) {
+      case ENTER -> {
+        face(scriptYaw);
+        if (scriptAge < PORTAL_OPEN) {
+          stopMoving(); // hidden while the portal opens
+          return;
+        }
+        setSprinting(true);
+        if (scriptAge == PORTAL_OPEN + 4 && scriptPortal != null) {
+          scriptPortal.closeSoon(); // it's through
+        }
+        if (!runToward(scriptGoal, RUN_SPEED) || scriptAge > PORTAL_OPEN + 40) {
+          closePortal();
+          setScript(Script.NONE);
+        }
+      }
+      case EXIT -> {
+        if (scriptAge < WAVE_TICKS) {
+          stopMoving();
+          faceToward(owner.position());
+        } else if (scriptAge == WAVE_TICKS) {
+          float yaw = getYRot() + 180;
+          face(yaw);
+          scriptYaw = yaw;
+          Vec3 dir = Vec3.directionFromRotation(0, yaw);
+          double distance = clearDistance(dir, 3);
+          scriptGoal = position().add(dir.scale(distance + 0.6));
+          if (level() instanceof ServerLevel server) {
+            scriptPortal = TimePortal.open(
+              server,
+              position().add(dir.scale(distance)),
+              yaw,
+              60,
+              false
+            );
+          }
+        } else if (scriptAge < WAVE_TICKS + PORTAL_OPEN) {
+          face(scriptYaw);
+          stopMoving();
+        } else {
+          face(scriptYaw);
+          setSprinting(true);
+          if (
+            !runToward(scriptGoal, RUN_SPEED) ||
+            scriptAge > WAVE_TICKS + PORTAL_OPEN + 30
+          ) {
+            closePortal();
+            TimeRemnants.leave(this);
+          }
+        }
+      }
+      case SWITCH -> {
+        if (scriptAge == SWITCH_SWAP) {
+          moveTo(scriptGoal.x, scriptGoal.y, scriptGoal.z, scriptSwapYaw, 0);
+          scriptYaw = scriptSwapYaw;
+        }
+        face(scriptYaw);
+        if (scriptAge >= SWITCH_WALK_START && scriptAge < SWITCH_END) {
+          Vec3 step = Vec3.directionFromRotation(0, scriptYaw).scale(
+            WALK_SPEED
+          );
+          setDeltaMovement(step.x, getDeltaMovement().y, step.z);
+        } else {
+          stopMoving();
+        }
+        if (scriptAge >= SWITCH_END) {
+          setScript(Script.NONE);
+        }
+      }
+      default -> {
+      }
+    }
+  }
+
+  private void closePortal() {
+    if (scriptPortal != null) {
+      scriptPortal.closeSoon();
+      scriptPortal = null;
+    }
+  }
+
+  /** Move toward goal (horizontally); false once there */
+  private boolean runToward(Vec3 goal, double speed) {
+    double dx = goal.x - getX();
+    double dz = goal.z - getZ();
+    double distance = Math.sqrt(dx * dx + dz * dz);
+    if (distance < 0.3) {
+      stopMoving();
+      return false;
+    }
+    double step = Math.min(speed, distance);
+    setDeltaMovement(
+      (dx / distance) * step,
+      getDeltaMovement().y,
+      (dz / distance) * step
+    );
+    return true;
+  }
+
+  private void stopMoving() {
+    setDeltaMovement(0, getDeltaMovement().y, 0);
+  }
+
+  private void face(float yaw) {
+    setYRot(yaw);
+    setYBodyRot(yaw);
+    setYHeadRot(yaw);
+  }
+
+  private void faceToward(Vec3 target) {
+    double dx = target.x - getX();
+    double dz = target.z - getZ();
+    face((float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90f);
+  }
+
+  /** How far it can go in dir (up to max) without hitting a wall */
+  private double clearDistance(Vec3 dir, double max) {
+    for (double d = max; d >= 1; d -= 0.5) {
+      if (level().noCollision(this, getBoundingBox().move(dir.scale(d)))) {
+        return d;
+      }
+    }
+    return 1;
+  }
+
   // ---- ticking ----
 
   @Override
@@ -157,8 +387,16 @@ public class TimeRemnant extends PathfinderMob {
     }
     age++;
     Player owner = getOwner();
-    if (owner == null || !owner.isAlive() || age >= LIFETIME) {
+    if (owner == null || !owner.isAlive() || age > LIFETIME + 200) {
       TimeRemnants.vanish(this);
+      return;
+    }
+    if (age >= LIFETIME) {
+      startExit(); // waits for any running script to finish
+    }
+    if (script() != Script.NONE) {
+      tickScript(owner);
+      scriptAge++;
       return;
     }
     updateTarget(owner);
@@ -244,7 +482,6 @@ public class TimeRemnant extends PathfinderMob {
   // ---- goals ----
 
   private static final class GoToGoal extends Goal {
-
     private final TimeRemnant remnant;
     private int retry;
 
@@ -292,7 +529,6 @@ public class TimeRemnant extends PathfinderMob {
   }
 
   private static final class FollowSummonerGoal extends Goal {
-
     private final TimeRemnant remnant;
     private int repath;
 

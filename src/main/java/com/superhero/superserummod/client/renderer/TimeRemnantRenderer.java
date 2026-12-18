@@ -46,6 +46,12 @@ public class TimeRemnantRenderer
     MultiBufferSource buffers,
     int light
   ) {
+    if (
+      remnant.script() == TimeRemnant.Script.ENTER &&
+      remnant.scriptAge(partialTick) < TimeRemnant.PORTAL_OPEN
+    ) {
+      return;
+    }
     model = skin(remnant).model() == PlayerSkin.Model.SLIM ? slim : wide;
     model.tint = tint(remnant, partialTick);
     super.render(remnant, yaw, partialTick, pose, buffers, light);
@@ -111,11 +117,38 @@ public class TimeRemnantRenderer
   }
 
   public static class RemnantModel extends PlayerModel<TimeRemnant> {
-
     int tint = -1;
 
     public RemnantModel(ModelPart root, boolean slim) {
       super(root, slim);
+    }
+
+    @Override
+    public void setupAnim(
+      TimeRemnant remnant,
+      float limbSwing,
+      float limbSwingAmount,
+      float ageInTicks,
+      float netHeadYaw,
+      float headPitch
+    ) {
+      super.setupAnim(
+        remnant,
+        limbSwing,
+        limbSwingAmount,
+        ageInTicks,
+        netHeadYaw,
+        headPitch
+      );
+      if (remnant.script() == TimeRemnant.Script.EXIT) {
+        float t = remnant.scriptAge(ageInTicks - remnant.tickCount);
+        if (t < TimeRemnant.WAVE_TICKS) {
+          rightArm.xRot = 0;
+          rightArm.yRot = 0;
+          rightArm.zRot = 2.6f + Mth.sin(t * 0.8f) * 0.35f; // raised, waving side to side
+          rightSleeve.copyFrom(rightArm);
+        }
+      }
     }
 
     @Override

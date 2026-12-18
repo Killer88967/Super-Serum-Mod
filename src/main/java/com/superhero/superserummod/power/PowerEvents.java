@@ -54,6 +54,7 @@ public final class PowerEvents {
   @SubscribeEvent
   public static void onServerTick(ServerTickEvent.Post event) {
     StrengthCarry.tick();
+    TimeRemnants.tickSwaps();
   }
 
   @SubscribeEvent

@@ -56,6 +56,11 @@ public final class ModNetworking {
       RemnantCommandPayload.STREAM_CODEC,
       RemnantCommandPayload::handle
     );
+    registrar.playToClient(
+      RemnantSwitchPayload.TYPE,
+      RemnantSwitchPayload.STREAM_CODEC,
+      RemnantSwitchPayload::handle
+    );
   }
 
   public static SyncPowersPayload powersPayload(Player player) {
