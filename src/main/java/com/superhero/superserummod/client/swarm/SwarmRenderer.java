@@ -122,13 +122,13 @@ public final class SwarmRenderer {
         (cloud.phase == SwarmCloud.Phase.MORPH_IN ||
           cloud.phase == SwarmCloud.Phase.SWARM)
       ) {
-        VoxelBody shape = BodyScanner.scan(player, partial);
-        cloud.startReturn(shape != null ? shape : cloud.body);
+        cloud.startReturn();
       }
 
       if (cloud == null) {
         continue;
       }
+      cloud.setPose(BodyScanner.scan(player, partial)); // copy this frame's animation
       cloud.update(dt, feet);
       boolean firstPerson =
         player == mc.player && mc.options.getCameraType().isFirstPerson();

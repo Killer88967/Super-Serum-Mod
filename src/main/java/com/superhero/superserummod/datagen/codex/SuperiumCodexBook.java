@@ -457,7 +457,7 @@ public class SuperiumCodexBook extends SingleBookSubProvider {
             .after(keys)
             .text(
               "Swarm",
-              "Toggle Swarm to break apart into a cloud of tiny cubes made from your own skin. Toggle it again to pull yourself back together.\\\\Moving as a swarm and squeezing through gaps are still in the works."
+              "Toggle Swarm and your skin pops out into cubes: you become a living voxel version of yourself. Toggle it again and the cubes settle back into skin.\\\\Scattering into a swarm and squeezing through gaps are still in the works."
             )
             .generate('w');
         }

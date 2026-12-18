@@ -166,8 +166,10 @@ Notes:
 ======================================================================
 10. SWARM (toggle) - stage 1 is visual only
 ======================================================================
-[ ] Turn ON: your body breaks into tumbling voxel cubes using YOUR skin
-[ ] Turn OFF: cubes fly back and form your body again (no blink at the end)
+[ ] Turn ON: a ripple runs head to feet and your skin pops out into 3D cubes;
+    you keep your shape and walk around as a voxel version of yourself
+[ ] Walking, swinging, crouching, flying and power animations all show on the voxel body
+[ ] Turn OFF: the cubes flatten back into skin feet first, no blink at the end
 [ ] Crouching while in swarm form looks right
 [ ] Works with Phasing on at the same time (no glitched rendering)
 [ ] Other players see it too
