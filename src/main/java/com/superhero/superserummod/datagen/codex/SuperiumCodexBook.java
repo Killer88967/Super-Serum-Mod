@@ -348,7 +348,7 @@ public class SuperiumCodexBook extends SingleBookSubProvider {
             )
             .after(serum)
             .crafting(
-              "The Swarm Catalyst needs a **Nehter Star**, six **Echo Shards** and two **Totems of Undying**.",
+              "The Swarm Catalyst needs a **Nether Star**, six **Echo Shards** and two **Totems of Undying**.",
               "swarm_catalyst"
             )
             .text(
@@ -407,7 +407,7 @@ public class SuperiumCodexBook extends SingleBookSubProvider {
             .after(speed)
             .text(
               "The Wheel",
-              "Hold **R** to open the wheel and pick an ability. Tap **R** to use it again.\\\\- **Phasing**: run through blocks\\\\\\\\- **Time Remnant**: call a copy of yourself from the future\\\\- Carfull: now and then something *else* comes through the portal\\\\- **Lightning**: throw a bolt\\\\- **Tornado**: whip up a vortex\\\\- **Rewind**: race back through the last 5 seconds and heal"
+              "Hold **R** to open the wheel and pick an ability. Tap **R** to use it again.\\\\- **Phasing**: run through blocks\\\\- **Time Remnant**: call a copy of yourself from the future. *Careful: now and then something else comes through the portal*\\\\- **Lightning**: throw a bolt\\\\- **Tornado**: whip up a vortex\\\\- **Rewind**: race back through the last 5 seconds and heal"
             )
             .generate('a');
           c

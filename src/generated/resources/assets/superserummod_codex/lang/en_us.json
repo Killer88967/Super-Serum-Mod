@@ -62,7 +62,7 @@
   "book.superserummod.superium_codex.name": "The Superium Codex",
   "book.superserummod.superium_codex.powers.abilities.description": "The speed wheel",
   "book.superserummod.superium_codex.powers.abilities.name": "Speed Abilities",
-  "book.superserummod.superium_codex.powers.abilities.page0.text": "Hold **R** to open the wheel and pick an ability. Tap **R** to use it again.\\\\- **Phasing**: run through blocks\\\\\\\\- **Time Remnant**: call a copy of yourself from the future\\\\- Carfull: now and then something *else* comes through the portal\\\\- **Lightning**: throw a bolt\\\\- **Tornado**: whip up a vortex\\\\- **Rewind**: race back through the last 5 seconds and heal",
+  "book.superserummod.superium_codex.powers.abilities.page0.text": "Hold **R** to open the wheel and pick an ability. Tap **R** to use it again.\\\\- **Phasing**: run through blocks\\\\- **Time Remnant**: call a copy of yourself from the future. *Careful: now and then something else comes through the portal*\\\\- **Lightning**: throw a bolt\\\\- **Tornado**: whip up a vortex\\\\- **Rewind**: race back through the last 5 seconds and heal",
   "book.superserummod.superium_codex.powers.abilities.page0.title": "The Wheel",
   "book.superserummod.superium_codex.powers.flight.description": "Take to the skies",
   "book.superserummod.superium_codex.powers.flight.name": "Flight",
@@ -119,7 +119,7 @@
   "book.superserummod.superium_codex.serums.serum.page3.text": "",
   "book.superserummod.superium_codex.serums.swarm.description": "The rarest serum",
   "book.superserummod.superium_codex.serums.swarm.name": "Swarm Serum",
-  "book.superserummod.superium_codex.serums.swarm.page0.text": "The Swarm Catalyst needs a **Nehter Star**, six **Echo Shards** and two **Totems of Undying**.",
+  "book.superserummod.superium_codex.serums.swarm.page0.text": "The Swarm Catalyst needs a **Nether Star**, six **Echo Shards** and two **Totems of Undying**.",
   "book.superserummod.superium_codex.serums.swarm.page1.text": "Centrifuge Refined Superium with a **Swarm Catalyst** as the modifier. It botches far more often than other serums, so a failed batch costs you the catalyst.",
   "book.superserummod.superium_codex.serums.swarm.page1.title": "Swarm Serum",
   "book.superserummod.superium_codex.tooltip": "Everything known about Superium and the serums made from it."
