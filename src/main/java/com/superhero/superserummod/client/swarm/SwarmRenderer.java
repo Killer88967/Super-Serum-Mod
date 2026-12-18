@@ -59,6 +59,9 @@ public final class SwarmRenderer {
 
   /** First person: the bare arm as voxels (held items still draw normally) */
   public static void onRenderArm(RenderArmEvent event) {
+    if (BodyScanner.isScanning()) {
+      return;
+    }
     AbstractClientPlayer player = event.getPlayer();
     if (!hides(player)) {
       return;
