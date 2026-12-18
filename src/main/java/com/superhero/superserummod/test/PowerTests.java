@@ -15,10 +15,14 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.damagesource.DamageContainer;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -682,36 +686,123 @@ public final class PowerTests {
     });
   }
 
-  @GameTest(template = "empty")
   @SuppressWarnings("removal")
-  public static void swarmScatterShrinksAndWaitsForRoom(GameTestHelper helper) {
+  private static ServerPlayer swarmPlayer(GameTestHelper helper) {
     ServerPlayer player = helper.makeMockServerPlayerInLevel();
     player.getData(ModAttachments.POWERS).grant(Power.SWARM);
     PowerActivation.setActive(player, Power.SWARM, true);
     Vec3 start = helper.absoluteVec(new Vec3(0.5, 1, 0.5));
     player.teleportTo(start.x, start.y, start.z);
+    return player;
+  }
 
-    SwarmForm.toggle(player);
-    helper.assertTrue(SwarmForm.isScattered(player), "H should scatter");
+  @GameTest(template = "empty")
+  public static void swarmCubeWaitsForRoom(GameTestHelper helper) {
+    ServerPlayer player = swarmPlayer(helper);
+
+    player.setShiftKeyDown(true);
+    SwarmForm.tick(player);
     helper.assertTrue(
-      player.getBbHeight() < 0.6f,
-      "Scattered hitbox should be tiny"
+      SwarmForm.mode(player) == SwarmState.Mode.CUBE,
+      "Sneaking should fold into the cube"
+    );
+    helper.assertTrue(
+      player.getBbHeight() < 0.7f,
+      "The cube's hitbox should be small"
     );
 
     helper.setBlock(new BlockPos(0, 2, 0), Blocks.STONE); // a ceiling 1 block up
-    SwarmForm.toggle(player);
+    player.setShiftKeyDown(false);
+    SwarmForm.tick(player);
     helper.assertTrue(
-      SwarmForm.isScattered(player),
-      "Can't reform without room"
+      SwarmForm.mode(player) == SwarmState.Mode.CUBE,
+      "Can't unfold without room"
     );
 
     helper.setBlock(new BlockPos(0, 2, 0), Blocks.AIR);
     SwarmForm.tick(player);
     helper.assertTrue(
-      !SwarmForm.isScattered(player),
-      "Reforms once there's room"
+      SwarmForm.mode(player) == SwarmState.Mode.BODY,
+      "Unfolds once there's room"
     );
     helper.assertTrue(player.getBbHeight() > 1.5f, "Full size again");
+    helper.succeed();
+  }
+
+  @GameTest(template = "empty")
+  public static void swarmSmothersAMob(GameTestHelper helper) {
+    ServerPlayer player = swarmPlayer(helper);
+    Pig pig = helper.spawn(EntityType.PIG, new BlockPos(1, 1, 0));
+
+    SwarmForm.smother(player, pig.getId());
+    helper.assertTrue(
+      SwarmForm.mode(player) == SwarmState.Mode.SMOTHER,
+      "Left click on a mob should smother it"
+    );
+
+    helper.succeedWhen(() -> {
+      SwarmForm.tick(player); // mock players don't tick on their own
+      helper.assertTrue(
+        pig.getHealth() < pig.getMaxHealth(),
+        "The mob should be losing health"
+      );
+    });
+  }
+
+  @GameTest(template = "empty")
+  public static void swarmTransferRebuildsThere(GameTestHelper helper) {
+    ServerPlayer player = swarmPlayer(helper);
+    BlockPos dest = helper.absolutePos(new BlockPos(3, 1, 0));
+
+    SwarmForm.startTransfer(player, dest);
+    helper.assertTrue(
+      SwarmForm.mode(player) == SwarmState.Mode.TRANSFER,
+      "Transfer should start"
+    );
+
+    helper.succeedWhen(() -> {
+      SwarmForm.tick(player);
+      helper.assertTrue(
+        SwarmForm.mode(player) == SwarmState.Mode.BODY,
+        "The body should rebuild"
+      );
+      helper.assertTrue(
+        player.position().distanceTo(Vec3.atBottomCenterOf(dest)) < 0.01,
+        "...at the transfer spot"
+      );
+    });
+  }
+
+  @GameTest(template = "empty")
+  public static void swarmFallsAndBlastsNeverKill(GameTestHelper helper) {
+    ServerPlayer player = swarmPlayer(helper);
+    player.setHealth(4f);
+
+    // a fresh mock player is spawn-protected, so feed the damage events straight to the swarm
+    DamageContainer fall = new DamageContainer(
+      player.damageSources().fall(),
+      100f
+    );
+    LivingIncomingDamageEvent incoming = new LivingIncomingDamageEvent(
+      player,
+      fall
+    );
+    SwarmForm.onIncomingDamage(player, incoming);
+    helper.assertTrue(incoming.getAmount() == 50f, "Falls do half damage");
+    LivingDamageEvent.Pre hit = new LivingDamageEvent.Pre(player, fall);
+    SwarmForm.onDamage(player, hit);
+    helper.assertTrue(hit.getNewDamage() <= 3f, "A fall leaves half a heart");
+
+    DamageContainer arrow = new DamageContainer(
+      player.damageSources().arrow(null, null),
+      5f
+    );
+    LivingIncomingDamageEvent shot = new LivingIncomingDamageEvent(
+      player,
+      arrow
+    );
+    SwarmForm.onIncomingDamage(player, shot);
+    helper.assertTrue(shot.isCanceled(), "Projectiles pass through the swarm");
     helper.succeed();
   }
 }

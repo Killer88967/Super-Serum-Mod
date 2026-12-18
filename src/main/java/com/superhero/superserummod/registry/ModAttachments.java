@@ -2,6 +2,7 @@ package com.superhero.superserummod.registry;
 
 import com.superhero.superserummod.SuperSerumMod;
 import com.superhero.superserummod.power.PlayerPowers;
+import com.superhero.superserummod.power.SwarmState;
 import java.util.function.Supplier;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
@@ -9,7 +10,6 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 public final class ModAttachments {
-
   public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES =
     DeferredRegister.create(
       NeoForgeRegistries.Keys.ATTACHMENT_TYPES,
@@ -29,9 +29,10 @@ public final class ModAttachments {
       AttachmentType.builder(() -> false).build()
     );
 
-  public static final Supplier<AttachmentType<Boolean>> SCATTERED =
-    ATTACHMENT_TYPES.register("scattered", () ->
-      AttachmentType.builder(() -> false).build()
+  /** Swarm form state (not saved: everyone logs in as a normal body) */
+  public static final Supplier<AttachmentType<SwarmState>> SWARM =
+    ATTACHMENT_TYPES.register("swarm", () ->
+      AttachmentType.builder(SwarmState::new).build()
     );
 
   private ModAttachments() {}

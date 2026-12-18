@@ -20,6 +20,8 @@ Default keys:
   G ................ Time Remnant commands (hold, point, release)
   = / - ............ Speed level up / down
   Left Alt + scroll  Speed level
+  H ................ Swarm climb (blob)
+  J ................ Swarm transfer (aim, then J again)
   F6 ............... Debug menu (only works for allowed accounts)
 
 Handy command (needs cheats/op):
@@ -164,17 +166,42 @@ Notes:
 
 
 ======================================================================
-10. SWARM (toggle) - stage 1 is visual only
+10. SWARM (toggle)
 ======================================================================
-[ ] Turn ON: a ripple runs head to feet and your skin pops out into 3D cubes;
+Body
+[ ] Turn ON: a ripple runs head to feet, tiles flip off and become 3D cubes;
     you keep your shape and walk around as a voxel version of yourself
-[ ] Walking, swinging, crouching, flying and power animations all show on the voxel body
+[ ] Second layer (hat, jacket, sleeves) floats a little off the body
+[ ] Walking, swinging, flying and power animations all show on the voxel body
+[ ] Sprinting: voxels peel off your arms, legs and head and catch up again
+[ ] Big fall (6+ blocks): voxels splash across the ground and flow back
+[ ] Getting hit knocks voxels off the side you were hit from
+[ ] Explosion (TNT/creeper): the whole body bursts apart and rebuilds
 [ ] Turn OFF: the cubes flatten back into skin feet first, no blink at the end
-[ ] Crouching while in swarm form looks right
-[ ] Works with Phasing on at the same time (no glitched rendering)
-[ ] Other players see it too
-[ ] (Hitbox and squeezing through gaps are NOT done yet - don't report those)
+[ ] First person: your empty hand is voxels; held items still show
 
+Getting around
+[ ] SNEAK: folds into a small cube (head on top); fits through a 1-block hole
+[ ] Stop sneaking in a 1-block tunnel -> "No room..."; it unfolds when you get out
+[ ] Walk into iron bars / a fence / a closed door / a trapdoor / a slab / a chest:
+    you stream through to the other side
+[ ] H: blob form - crawl up walls and along ceilings where you look
+    (jump = up, sneak = down), no fall damage; H again to stand back up
+[ ] J: sparkles show where you'd land (red = can't); J again: voxels fly in arcs
+    and rebuild you there (up to 50 blocks). Left click while aiming cancels
+
+Fighting and protection
+[ ] Left click a mob: the voxels wrap around it, it can't move or hit you,
+    loses a heart every 2 s; left click again to let go
+[ ] Can't smother the Ender Dragon, Wither or Warden
+[ ] Arrows, tridents, snowballs, fireballs fly straight through you
+[ ] Falls do half damage and never kill (you keep half a heart)
+[ ] Explosions never kill you either
+
+Other
+[ ] Works with Phasing on at the same time (no glitched rendering)
+[ ] Other players see every form and effect
+[ ] Turning Swarm off as a cube/blob/smothering turns you back into a player
 
 ======================================================================
 11. ANIMATIONS (general)
@@ -247,6 +274,6 @@ Edge cases
 ======================================================================
 KNOWN / NOT DONE YET (don't report these)
 ======================================================================
-  - Swarm stage 2 (small hitbox, moving through gaps)
+  - Swarm evolution (mob forms, disguises, boat, carrying blocks, wings)
   - Final serum liquid colours (waiting on new textures)
   - Some placeholder models/textures (see placeholder-models.txt / missing-texutres.txt)

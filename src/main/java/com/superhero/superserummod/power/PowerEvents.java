@@ -10,6 +10,8 @@ import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
@@ -65,7 +67,20 @@ public final class PowerEvents {
       SpeedPassives.blockFire(player, event);
       Phasing.onIncomingDamage(player, event);
       TimeRewind.onIncomingDamage(player, event);
+      SwarmForm.onIncomingDamage(player, event);
     }
+  }
+
+  @SubscribeEvent
+  public static void onDamage(LivingDamageEvent.Pre event) {
+    if (event.getEntity() instanceof ServerPlayer player) {
+      SwarmForm.onDamage(player, event);
+    }
+  }
+
+  @SubscribeEvent
+  public static void onProjectileImpact(ProjectileImpactEvent event) {
+    SwarmForm.onProjectileImpact(event);
   }
 
   @SubscribeEvent
@@ -121,16 +136,7 @@ public final class PowerEvents {
         viewer,
         ModNetworking.powersPayload(target)
       );
-
-      if (
-        event.getTarget() instanceof Player target2 &&
-        event.getEntity() instanceof ServerPlayer viewer2
-      ) {
-        ModNetworking.sendIfSupported(
-          viewer2,
-          ModNetworking.swarmPayload(target2)
-        );
-      }
+      ModNetworking.sendIfSupported(viewer, ModNetworking.swarmPayload(target));
     }
   }
 

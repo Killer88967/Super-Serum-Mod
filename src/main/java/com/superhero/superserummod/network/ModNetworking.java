@@ -1,6 +1,7 @@
 package com.superhero.superserummod.network;
 
 import com.superhero.superserummod.power.PlayerPowers;
+import com.superhero.superserummod.power.SwarmState;
 import com.superhero.superserummod.registry.ModAttachments;
 import java.util.List;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -66,10 +67,15 @@ public final class ModNetworking {
       SwarmStatePayload.STREAM_CODEC,
       SwarmStatePayload::handle
     );
+    registrar.playToClient(
+      SwarmBurstPayload.TYPE,
+      SwarmBurstPayload.STREAM_CODEC,
+      SwarmBurstPayload::handle
+    );
     registrar.playToServer(
-      SwarmScatterPayload.TYPE,
-      SwarmScatterPayload.STREAM_CODEC,
-      SwarmScatterPayload::handle
+      SwarmActionPayload.TYPE,
+      SwarmActionPayload.STREAM_CODEC,
+      SwarmActionPayload::handle
     );
   }
 
@@ -110,10 +116,28 @@ public final class ModNetworking {
   }
 
   public static SwarmStatePayload swarmPayload(Player player) {
+    SwarmState state = player.getData(ModAttachments.SWARM);
     return new SwarmStatePayload(
       player.getId(),
-      player.getData(ModAttachments.SCATTERED)
+      state.mode.ordinal(),
+      state.target,
+      state.pos,
+      state.duration
     );
+  }
+
+  /** An explosion just burst this swarm apart (everyone who can see it) */
+  public static void sendSwarmBurst(ServerPlayer player) {
+    SwarmBurstPayload payload = new SwarmBurstPayload(player.getId());
+    for (ServerPlayer viewer : player
+      .serverLevel()
+      .getChunkSource()
+      .chunkMap.getPlayers(player.chunkPosition(), false)) {
+      if (viewer != player) {
+        sendIfSupported(viewer, payload);
+      }
+    }
+    sendIfSupported(player, payload);
   }
 
   /** Sends a player's swarm state to themselves and everyone who can see them */
@@ -123,7 +147,9 @@ public final class ModNetworking {
       .serverLevel()
       .getChunkSource()
       .chunkMap.getPlayers(player.chunkPosition(), false)) {
-      sendIfSupported(viewer, payload);
+      if (viewer != player) {
+        sendIfSupported(viewer, payload);
+      }
     }
     sendIfSupported(player, payload);
   }

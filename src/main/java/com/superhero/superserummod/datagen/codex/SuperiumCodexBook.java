@@ -457,7 +457,7 @@ public class SuperiumCodexBook extends SingleBookSubProvider {
             .after(keys)
             .text(
               "Swarm",
-              "Toggle Swarm and your skin pops out into cubes: you become a living voxel version of yourself. Toggle it again and the cubes settle back into skin.\\\\Scattering into a swarm and squeezing through gaps are still in the works."
+              "Toggle Swarm and your skin pops out into cubes: you become a living voxel version of yourself. Run and you shed voxels, land hard and you splash.\\\\- **Sneak**: fold into a cube that fits through 1-block holes\\\\- Walk into bars, fences, doors or slabs to **squeeze** through\\\\- **H**: crawl along walls and ceilings\\\\- **J**, aim, **J**: fly up to 50 blocks and rebuild there\\\\- **Left click** a mob: smother it\\\\Arrows pass through you, falls do half damage, and neither falls nor explosions can kill you."
             )
             .generate('w');
         }

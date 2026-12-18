@@ -4,6 +4,8 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.superhero.superserummod.SuperSerumMod;
 import com.superhero.superserummod.power.Power;
+import com.superhero.superserummod.power.SwarmForm;
+import com.superhero.superserummod.power.SwarmState;
 import com.superhero.superserummod.registry.ModAttachments;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -18,6 +20,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
@@ -43,7 +46,18 @@ public final class SwarmRenderer {
     SwarmCloud cloud = CLOUDS.get(player.getUUID());
     return cloud == null
       ? "none"
-      : cloud.phase + ", " + cloud.body.count + "voxels";
+      : cloud.phase + ", " + cloud.mode() + ", " + cloud.body.count + " voxels";
+  }
+
+  /** An explosion hit this player: burst their voxels apart */
+  public static void burst(int entityId) {
+    ClientLevel level = Minecraft.getInstance().level;
+    if (level != null && level.getEntity(entityId) instanceof Player player) {
+      SwarmCloud cloud = CLOUDS.get(player.getUUID());
+      if (cloud != null) {
+        cloud.burst();
+      }
+    }
   }
 
   public static boolean hides(Player player) {
@@ -67,8 +81,8 @@ public final class SwarmRenderer {
       return;
     }
     event.setCanceled(true);
-    if (player.getData(ModAttachments.SCATTERED)) {
-      return; // no arm in a cloud
+    if (SwarmForm.mode(player) != SwarmState.Mode.BODY) {
+      return; // no arm as a cube, a blob, in flight or around a mob
     }
     VoxelBody arm = BodyScanner.scanArm(player, event.getArm());
     if (arm != null) {
@@ -120,10 +134,10 @@ public final class SwarmRenderer {
     for (AbstractClientPlayer player : level.players()) {
       UUID id = player.getUUID();
       present.add(id);
-      boolean scattered = player.getData(ModAttachments.SCATTERED);
+      SwarmState.Mode mode = SwarmForm.mode(player);
       boolean active =
         (player.getData(ModAttachments.POWERS).isActive(Power.SWARM) ||
-          scattered) &&
+          mode != SwarmState.Mode.BODY) &&
         !player.isSpectator();
       SwarmCloud cloud = CLOUDS.get(id);
       if (cloud != null && cloud.phase == SwarmCloud.Phase.DONE) {
@@ -173,13 +187,13 @@ public final class SwarmRenderer {
       if (cloud == null) {
         continue;
       }
-      cloud.setScattered(scattered);
+      cloud.setState(SwarmForm.state(player), feet);
       if (cloud.scannedTick != player.tickCount) {
         // re-scan the pose once per game tick
         cloud.scannedTick = player.tickCount;
         cloud.setPose(BodyScanner.scan(player, partial));
       }
-      cloud.update(dt, feet);
+      cloud.update(dt, player, feet);
       float crackle = cloud.takeCrackle();
       if (crackle > 0) {
         level.playLocalSound(
@@ -193,8 +207,25 @@ public final class SwarmRenderer {
           false
         );
       }
+      SoundEvent effect = cloud.takeSound();
+      if (effect != null) {
+        level.playLocalSound(
+          feet.x,
+          feet.y + 0.5,
+          feet.z,
+          effect,
+          SoundSource.PLAYERS,
+          0.7f,
+          cloud.soundPitch(),
+          false
+        );
+      }
+      // in first person your own voxels would fill the camera, except when they're away from you
       boolean firstPerson =
-        player == mc.player && mc.options.getCameraType().isFirstPerson();
+        player == mc.player &&
+        mc.options.getCameraType().isFirstPerson() &&
+        mode != SwarmState.Mode.TRANSFER &&
+        mode != SwarmState.Mode.SMOTHER;
       if (!firstPerson) {
         if (vertices == null) {
           vertices = buffers.getBuffer(type);

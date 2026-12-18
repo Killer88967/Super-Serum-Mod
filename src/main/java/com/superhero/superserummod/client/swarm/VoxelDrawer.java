@@ -33,6 +33,15 @@ final class VoxelDrawer {
       U[0] = shape.ux[j];
       U[1] = shape.uy[j];
       U[2] = shape.uz[j];
+      if (cloud.aligned[i] > 0.5f) {
+        // packed into the cube: lined up with the world
+        N[0] = 0;
+        N[1] = 1;
+        N[2] = 0;
+        U[0] = 1;
+        U[1] = 0;
+        U[2] = 0;
+      }
       W[0] = N[1] * U[2] - N[2] * U[1];
       W[1] = N[2] * U[0] - N[0] * U[2];
       W[2] = N[0] * U[1] - N[1] * U[0];
@@ -44,7 +53,7 @@ final class VoxelDrawer {
         rotate(N, cloud.axisX[i], cloud.axisY[i], cloud.axisZ[i], angle);
       }
 
-      float h = body.size[i] / 2;
+      float h = (body.size[i] / 2) * cloud.scale[i];
       float hn = h * Mth.lerp(loose, TILE_THICKNESS, 1f);
       int argb = body.color[i];
       int r = (argb >> 16) & 0xFF,
