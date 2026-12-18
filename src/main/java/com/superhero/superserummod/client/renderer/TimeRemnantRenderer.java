@@ -23,6 +23,7 @@ public class TimeRemnantRenderer
   extends HumanoidMobRenderer<TimeRemnant, TimeRemnantRenderer.RemnantModel>
 {
   private static final int GLOW_RGB = 0xA8D8FF;
+  private static final int EVIL_RGB = 0xFF6A5A;
 
   private final RemnantModel wide;
   private final RemnantModel slim;
@@ -113,7 +114,9 @@ public class TimeRemnantRenderer
       ? 0.25f
       : 0.7f + 0.1f * Mth.sin(time * 0.3f);
     alpha *= Math.min(1f, time / 20f); // fade in over 1 s
-    return ((int) (alpha * 255) << 24) | GLOW_RGB;
+    return (
+      ((int) (alpha * 255) << 24) | (remnant.isEvil() ? EVIL_RGB : GLOW_RGB)
+    );
   }
 
   public static class RemnantModel extends PlayerModel<TimeRemnant> {

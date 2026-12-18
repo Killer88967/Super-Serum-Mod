@@ -30,6 +30,7 @@ public final class TimeRemnants {
   private static final double COMMAND_RANGE = 80;
   private static final double TARGET_RANGE = 40;
   private static final double ENTER_DISTANCE = 5;
+  private static final float EVIL_CHANCE = 0.10f;
 
   private static final Map<UUID, TimeRemnant> ACTIVE = new HashMap<>();
   private static final Map<UUID, Long> READY_AT = new HashMap<>();
@@ -50,7 +51,14 @@ public final class TimeRemnants {
   public static void use(ServerPlayer player) {
     TimeRemnant current = get(player);
     if (current != null) {
-      current.startExit();
+      if (current.isEvil()) {
+        player.displayClientMessage(
+          Component.translatable("message.superserummod.remnant_evil_refuses"),
+          true
+        );
+      } else {
+        current.startExit();
+      }
       return;
     }
     long now = player.level().getGameTime();
@@ -65,6 +73,12 @@ public final class TimeRemnants {
       );
       return;
     }
+
+    summon(player, player.getRandom().nextFloat() < EVIL_CHANCE);
+  }
+
+  /** Opens the portal and sends the remnant (or the evil one) through */
+  public static void summon(ServerPlayer player, boolean evil) {
     ServerLevel level = player.serverLevel();
     TimeRemnant remnant = ModEntities.TIME_REMNANT.get().create(level);
     if (remnant == null) {
@@ -94,7 +108,14 @@ public final class TimeRemnants {
     remnant.setOwner(player.getUUID());
     level.addFreshEntity(remnant);
     ACTIVE.put(player.getUUID(), remnant);
-    TimePortal portal = TimePortal.open(level, from, yaw, 60, false);
+    if (evil) {
+      remnant.setEvil(true);
+      player.displayClientMessage(
+        Component.translatable("message.superserummod.remnant_evil"),
+        true
+      );
+    }
+    TimePortal portal = TimePortal.open(level, from, yaw, 60, evil);
     remnant.startEnter(spot, yaw, portal);
   }
 
@@ -128,7 +149,8 @@ public final class TimeRemnants {
     if (
       remnant == null ||
       remnant.level() != player.level() ||
-      remnant.script() != TimeRemnant.Script.NONE
+      remnant.script() != TimeRemnant.Script.NONE ||
+      remnant.isEvil()
     ) {
       return;
     }

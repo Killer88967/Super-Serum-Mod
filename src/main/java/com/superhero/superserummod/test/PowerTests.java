@@ -525,8 +525,10 @@ public final class PowerTests {
     ServerPlayer player = helper.makeMockServerPlayerInLevel();
     player.getData(ModAttachments.POWERS).grant(Power.SUPER_SPEED);
     PowerActivation.setActive(player, Power.SUPER_SPEED, true);
+    Vec3 start = helper.absoluteVec(new Vec3(0.5, 1, 0.5));
+    player.teleportTo(start.x, start.y, start.z);
 
-    SpeedAbilities.use(player, SpeedAbility.TIME_REMNANT);
+    TimeRemnants.summon(player, false);
     TimeRemnant remnant = TimeRemnants.get(player);
     helper.assertTrue(remnant != null, "Time Remnant should appear");
     helper.assertTrue(
@@ -638,6 +640,45 @@ public final class PowerTests {
         );
         helper.succeed();
       });
+    });
+  }
+
+  @GameTest(template = "empty", timeoutTicks = 100)
+  @SuppressWarnings("removal")
+  public static void evilRemnantHuntsItsSummoner(GameTestHelper helper) {
+    ServerPlayer player = helper.makeMockServerPlayerInLevel();
+    player.getData(ModAttachments.POWERS).grant(Power.SUPER_SPEED);
+    PowerActivation.setActive(player, Power.SUPER_SPEED, true);
+    Vec3 start = helper.absoluteVec(new Vec3(0.5, 1, 0.5));
+    player.teleportTo(start.x, start.y, start.z);
+
+    TimeRemnants.summon(player, true);
+    TimeRemnant remnant = TimeRemnants.get(player);
+    helper.assertTrue(
+      remnant != null && remnant.isEvil(),
+      "An evil remnant should appear"
+    );
+    helper.assertTrue(remnant.getMaxHealth() == 30, "It should have 30 health");
+
+    helper.runAfterDelay(50, () -> {
+      helper.assertTrue(
+        remnant.getTarget() == player,
+        "It should go after its summoner"
+      );
+
+      TimeRemnants.command(player, RemnantCommand.DISMISS, -1, BlockPos.ZERO);
+      SpeedAbilities.use(player, SpeedAbility.TIME_REMNANT);
+      helper.assertTrue(
+        remnant.script() == TimeRemnant.Script.NONE,
+        "It must ignore orders and dismissal"
+      );
+
+      remnant.hurt(player.damageSources().playerAttack(player), 100);
+      helper.assertTrue(
+        remnant.isDeadOrDying(),
+        "Its summoner should be able to kill it"
+      );
+      helper.succeed();
     });
   }
 }

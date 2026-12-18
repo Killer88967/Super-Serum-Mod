@@ -54,6 +54,7 @@ public final class RemnantWheel {
     for (Entity entity : mc.level.entitiesForRendering()) {
       if (
         entity instanceof TimeRemnant remnant &&
+        !remnant.isEvil() &&
         mc.player.getUUID().equals(remnant.getOwnerUUID())
       ) {
         return remnant;

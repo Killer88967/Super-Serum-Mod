@@ -1,12 +1,14 @@
 package com.superhero.superserummod.entity;
 
 import com.superhero.superserummod.power.TimeRemnants;
+import com.superhero.superserummod.registry.ModItems;
 import java.util.EnumSet;
 import java.util.Optional;
 import java.util.UUID;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -26,6 +28,7 @@ import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
@@ -67,6 +70,12 @@ public class TimeRemnant extends PathfinderMob {
     SynchedEntityData.defineId(TimeRemnant.class, EntityDataSerializers.BYTE);
   private static final EntityDataAccessor<Byte> SCRIPT =
     SynchedEntityData.defineId(TimeRemnant.class, EntityDataSerializers.BYTE);
+  private static final EntityDataAccessor<Boolean> EVIL =
+    SynchedEntityData.defineId(
+      TimeRemnant.class,
+      EntityDataSerializers.BOOLEAN
+    );
+  private static final double EVIL_HEALTH = 30;
 
   private int age;
 
@@ -104,6 +113,7 @@ public class TimeRemnant extends PathfinderMob {
     builder.define(OWNER, Optional.empty());
     builder.define(MODE, (byte) Mode.FOLLOW.ordinal());
     builder.define(SCRIPT, (byte) Script.NONE.ordinal());
+    builder.define(EVIL, false);
   }
 
   @Override
@@ -132,6 +142,25 @@ public class TimeRemnant extends PathfinderMob {
   public Player getOwner() {
     UUID id = getOwnerUUID();
     return id == null ? null : level().getPlayerByUUID(id);
+  }
+
+  public boolean isEvil() {
+    return entityData.get(EVIL);
+  }
+
+  public void setEvil(boolean evil) {
+    entityData.set(EVIL, evil);
+    if (evil) {
+      getAttribute(Attributes.MAX_HEALTH).setBaseValue(EVIL_HEALTH);
+      setHealth((float) EVIL_HEALTH);
+    }
+  }
+
+  @Override
+  protected Component getTypeName() {
+    return isEvil()
+      ? Component.translatable("entity.superserummod.evil_time_remnant")
+      : super.getTypeName();
   }
 
   // ---- commands ----
@@ -274,7 +303,7 @@ public class TimeRemnant extends PathfinderMob {
               position().add(dir.scale(distance)),
               yaw,
               60,
-              false
+              isEvil()
             );
           }
         } else if (scriptAge < WAVE_TICKS + PORTAL_OPEN) {
@@ -403,6 +432,13 @@ public class TimeRemnant extends PathfinderMob {
   }
 
   private void updateTarget(Player owner) {
+    if (isEvil()) {
+      LivingEntity target = getTarget();
+      if (target == null || !target.isAlive()) {
+        setTarget(owner); // it's here for you
+      }
+      return;
+    }
     LivingEntity target = getTarget();
     if (target != null && (!target.isAlive() || target == owner)) {
       setTarget(null);
@@ -444,6 +480,7 @@ public class TimeRemnant extends PathfinderMob {
   @Override
   public boolean hurt(DamageSource source, float amount) {
     if (
+      !isEvil() &&
       source.getEntity() != null &&
       source.getEntity().getUUID().equals(getOwnerUUID())
     ) {
@@ -467,6 +504,28 @@ public class TimeRemnant extends PathfinderMob {
     if (!level().isClientSide) {
       TimeRemnants.onDied(this);
     }
+  }
+
+  @Override
+  protected void dropCustomDeathLoot(
+    ServerLevel level,
+    DamageSource source,
+    boolean recentlyHit
+  ) {
+    super.dropCustomDeathLoot(level, source, recentlyHit);
+    if (isEvil()) {
+      spawnAtLocation(
+        new ItemStack(
+          ModItems.REFINED_SUPERIUM.getDelegate(),
+          1 + random.nextInt(3)
+        )
+      );
+    }
+  }
+
+  @Override
+  protected int getBaseExperienceReward() {
+    return isEvil() ? 15 : 0;
   }
 
   @Override
@@ -539,7 +598,7 @@ public class TimeRemnant extends PathfinderMob {
 
     private boolean following() {
       Mode mode = remnant.mode();
-      return mode == Mode.FOLLOW || mode == Mode.DEFEND;
+      return !remnant.isEvil() && (mode == Mode.FOLLOW || mode == Mode.DEFEND);
     }
 
     @Override

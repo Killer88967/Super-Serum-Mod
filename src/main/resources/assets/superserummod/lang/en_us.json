@@ -76,6 +76,8 @@
   "message.superserummod.rewind_cooldown": "Rewind recharging: %s s",
   "message.superserummod.remnant_cooldown": "Time Remnant recharging: %s s",
   "message.superserummod.no_remnant": "No Time Remnant out",
+  "message.superserummod.remnant_evil": "Something came through the portal... and it isn't on your side",
+  "message.superserummod.remnant_evil_refuses": "Your Evil Remnant won't listen!",
 
   "speed_ability.superserummod.phasing": "Phasing",
   "speed_ability.superserummod.time_remnant": "Time Remnant",
@@ -92,5 +94,6 @@
   "remnant_command.superserummod.dismiss": "Dismiss",
 
   "entity.superserummod.time_remnant": "Time Remnant",
-  "entity.superserummod.time_portal": "Time Portal"
+  "entity.superserummod.time_portal": "Time Portal",
+  "entity.superserummod.evil_time_remnant": "Evil Time Remnant"
 }
